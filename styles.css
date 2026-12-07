@@ -48,6 +48,16 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+audio {
+  width: 100%;
+  max-width: 100%;
+}
+
+.button,
+.nav-toggle {
+  touch-action: manipulation;
+}
+
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
@@ -213,7 +223,7 @@ h1 {
 
 .search-form > label {
   position: absolute;
-n  width: 1px;
+  width: 1px;
   height: 1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
@@ -567,11 +577,16 @@ n  width: 1px;
     border-left: 1px solid var(--line);
     box-shadow: -18px 20px 40px rgba(31, 42, 68, 0.14);
     transform: translateX(105%);
-    transition: transform 0.2s ease;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.2s ease, visibility 0s linear 0.2s;
   }
 
   .primary-nav.is-open {
     transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
   }
 
   .primary-nav a {

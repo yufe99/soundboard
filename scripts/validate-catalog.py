@@ -266,11 +266,20 @@ def validate_attribution(sounds: list[dict], errors: list[str]) -> None:
         slug = sound.get("slug")
         if not isinstance(slug, str):
             continue
-        for field in ("slug", "sourceUrl", "licenseType", "attributionText"):
-            value = sound.get(field)\n            if not nonempty_string(value):
-                continue
-            if value not in text:
-                fail(errors, f"soundboard-attribution.md: {slug} is missing {field} record")
+        for field in (
+                "slug",
+                "name",
+                "sourceType",
+                "sourceUrl",
+                "licenseType",
+                "licenseUrl",
+                "attributionText",
+            ):
+                value = sound.get(field)
+                if not nonempty_string(value):
+                    continue
+                if value not in text:
+                    fail(errors, f"soundboard-attribution.md: {slug} is missing {field} record")
 
 
 def main() -> int:
