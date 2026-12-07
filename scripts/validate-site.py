@@ -93,13 +93,20 @@ class PageParser(HTMLParser):
         self.meta_descriptions = []
         self.canonicals = []
         self.audio_sources = []
+        self.audio_controls = []
         self.links = []
         self.download_hrefs = []
         self.copy_urls = []
         self.script_sources = []
         self.stylesheet_hrefs = []
+        self.viewports = []
+        self.skip_links = []
+        self.nav_toggles = []
+        self.ids = set()
+        self.labels = set()
         self.has_search_form = False
         self.has_search_input = False
+        self.search_input_ids = set()
         self.has_trending = False
         self.has_new_sounds = False
         self.collection_mode = None
@@ -109,13 +116,21 @@ class PageParser(HTMLParser):
         attrs = dict(attrs)
         tag = tag.lower()
 
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+
         if tag == "title":
             self.in_title = True
-        elif tag in ("script", "style"):
+        elif tag == "script":
+            self.script_sources.append(attrs.get("src", "").strip())
+            self.skip_depth += 1
+        elif tag == "style":
             self.skip_depth += 1
         elif tag == "meta":
             if attrs.get("name", "").strip().lower() == "description":
                 self.meta_descriptions.append(attrs.get("content", "").strip())
+            if attrs.get("name", "").strip().lower() == "viewport":
+                self.viewports.append(attrs.get("content", "").strip())
         elif tag == "link":
             rel = attrs.get("rel", "").lower().split()
             if "canonical" in rel:
@@ -124,20 +139,31 @@ class PageParser(HTMLParser):
                 self.stylesheet_hrefs.append(attrs.get("href", "").strip())
         elif tag == "audio":
             self.audio_sources.append(attrs.get("src", "").strip())
+            self.audio_controls.append("controls" in attrs)
         elif tag == "a":
             href = attrs.get("href", "").strip()
             self.links.append(href)
+            if "skip-link" in attrs.get("class", "").split():
+                self.skip_links.append(href)
             if "download" in attrs:
                 self.download_hrefs.append(href)
         elif tag == "button":
             if "data-copy-url" in attrs:
                 self.copy_urls.append(attrs.get("data-copy-url", "").strip())
+            classes = attrs.get("class", "").split()
+            if "nav-toggle" in classes:
+                self.nav_toggles.append(attrs)
+        elif tag == "label":
+            if attrs.get("for"):
+                self.labels.add(attrs["for"])
         elif tag == "script":
             self.script_sources.append(attrs.get("src", "").strip())
         elif tag == "form" and "data-sound-search" in attrs:
             self.has_search_form = True
         elif tag == "input" and attrs.get("type", "").lower() == "search":
             self.has_search_input = True
+            if attrs.get("id"):
+                self.search_input_ids.add(attrs["id"])
 
         if "data-trending-sounds" in attrs:
             self.has_trending = True
@@ -381,6 +407,65 @@ def validate_dependencies(pages, errors):
                 fail(errors, "%s: third-party CDN dependency is not allowed: %s" % (relative, dependency))
 
 
+def validate_mobile_and_shared_styles(pages, errors):
+    css_path = ROOT / "styles.css"
+    try:
+        css = css_path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        fail(errors, "styles.css: cannot read shared stylesheet: %s" % exc)
+        css = ""
+
+    required_css_markers = (
+        "@media (max-width: 700px)",
+        ".sound-grid",
+        ".container",
+        ".skip-link",
+        ":focus-visible",
+        "prefers-reduced-motion",
+    )
+    for marker in required_css_markers:
+        if marker not in css:
+            fail(errors, "styles.css: missing shared responsive/accessibility rule %r" % marker)
+
+    for relative, page in pages.items():
+        if not any("width=device-width" in value.lower() for value in page.viewports):
+            fail(errors, "%s: missing responsive viewport metadata" % relative)
+        if not page.skip_links:
+            fail(errors, "%s: missing skip-to-content link" % relative)
+        if len(page.stylesheet_hrefs) != 1:
+            fail(errors, "%s: expected one shared stylesheet, found %d" % (relative, len(page.stylesheet_hrefs)))
+        else:
+            href = page.stylesheet_hrefs[0]
+            if href.startswith(("http://", "https://", "//")):
+                fail(errors, "%s: stylesheet must be local: %s" % (relative, href))
+            else:
+                if href.startswith("/"):
+                    resolved = ROOT / href.lstrip("/")
+                else:
+                    resolved = (ROOT / relative).parent / href
+                try:
+                    resolved = resolved.resolve()
+                except OSError:
+                    resolved = resolved.absolute()
+                if resolved != css_path.resolve():
+                    fail(errors, "%s: expected shared stylesheet styles.css, found %s" % (relative, href))
+
+        if page.has_search_input and not (page.search_input_ids & page.labels):
+            fail(errors, "%s: search input is missing an associated label" % relative)
+        if len(page.audio_sources) != len(page.audio_controls):
+            fail(errors, "%s: could not determine native audio controls" % relative)
+        for index, has_controls in enumerate(page.audio_controls):
+            if not has_controls:
+                fail(errors, "%s: audio source %d is missing native controls" % (relative, index + 1))
+
+        for toggle in page.nav_toggles:
+            controls = toggle.get("aria-controls", "").strip()
+            if toggle.get("aria-expanded", "").strip() not in {"true", "false"}:
+                fail(errors, "%s: navigation toggle is missing aria-expanded" % relative)
+            if not controls or controls not in page.ids:
+                fail(errors, "%s: navigation toggle aria-controls does not reference an element" % relative)
+
+
 def validate_language(pages, errors):
     metric_patterns = (
         re.compile(r"\d+(?:\.\d+)?\s*(?:万|亿)?\s*(?:次访问|访客|访问量|下载量|月搜索|搜索量|搜索次数|流量)", re.I),
@@ -463,6 +548,7 @@ def main():
     validate_sound_pages(pages, sounds, errors)
     validate_attribution_records(sounds, errors)
     validate_dependencies(pages, errors)
+    validate_mobile_and_shared_styles(pages, errors)
     validate_language(pages, errors)
     validate_sitemap(pages, errors)
     validate_robots(errors)
