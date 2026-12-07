@@ -1,3 +1,4 @@
+# Soundboard is a public static site.
 User-agent: *
 Allow: /
 
