@@ -1,0 +1,9 @@
+{
+  "name": "soundboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static Soundboard site for browsing, previewing, and downloading MP3 sound effects.",
+  "scripts": {
+    "test": "python3 scripts/validate-catalog.py && python3 scripts/validate-site.py"
+  }
+}
