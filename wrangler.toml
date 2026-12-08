@@ -1,0 +1,10 @@
+name = "soundboard"
+main = "_worker.js"
+compatibility_date = "2024-11-01"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+not_found_handling = "none"
+html_handling = "auto-trailing-slash"
+run_worker_first = true
