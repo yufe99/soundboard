@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>法务与素材许可 — Soundboard</title>
+  <meta name="description" content="Soundboard 法务页：素材仅收录允许再分发与下载的许可，提供完整署名清单入口、权利保留说明与权利问题处理路径。">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <p class="brand"><a href="../index.html">Soundboard</a></p>
+    <nav class="scene-nav" aria-label="站点导航">
+      <a href="../index.html">首页</a>
+      <a href="../discord/">Discord 语音</a>
+      <a href="../tiktok/">TikTok</a>
+      <a href="../streaming/">直播</a>
+      <a href="../editing/">剪辑</a>
+      <a href="../legal/">法务</a>
+      <a href="../contact/">联系</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1>法务与素材许可</h1>
+      <p class="hero-sub">Soundboard 只收录允许再分发与下载的素材。本页说明素材许可原则、署名记录入口、权利保留与潜在权利问题的处理路径。</p>
+    </section>
+
+    <section class="section" id="license-principles">
+      <h2>素材许可原则</h2>
+      <p>一个声音素材必须同时满足以下条件才会被收录并出现在站点页面上：</p>
+      <ul>
+        <li>来源 URL、许可类型与署名要求在仓库署名记录中有明确条目；</li>
+        <li>许可允许该素材在站点内再分发与下载；</li>
+        <li>需要第三方署名的素材，署名文本随素材一起在落地页展示，不省略、不改写。</li>
+      </ul>
+      <p>无法确认再分发与下载许可的素材不会入库，也不会出现在任何页面中。当前目录内全部条目均为项目自编原始音频（self-authored），可在站点内再分发与下载，无需第三方署名。</p>
+    </section>
+
+    <section class="section" id="attribution-record">
+      <h2>署名记录入口</h2>
+      <p>完整的素材来源与许可署名清单（逐项记录来源 URL、许可类型、署名要求、署名文本与对应 slug）维护在仓库文件 <a href="../docs/shipsite/changes/soundboard-attribution.md">docs/shipsite/changes/soundboard-attribution.md</a>，并与 <code>data/sounds.json</code> 中的字段逐项对应。</p>
+      <p>每个声音的落地页也会直接展示该声音的来源、许可类型与署名文本；发现页面展示与记录不一致时，可通过 <a href="../contact/">联系页</a> 提交核对请求。</p>
+      <p class="muted">当前条目（共 10 个）许可类型均为 self-authored，署名要求均为「否」，署名文本均为：Self-authored by Soundboard (soundboard.guru)。</p>
+      <ul class="sound-list">
+        <li><strong>discord-haha</strong> <span class="sound-meta">Discord 语音</span></li>
+        <li><strong>discord-bruh</strong> <span class="sound-meta">Discord 语音</span></li>
+        <li><strong>tiktok-ding</strong> <span class="sound-meta">TikTok</span></li>
+        <li><strong>tiktok-whoosh</strong> <span class="sound-meta">TikTok</span></li>
+        <li><strong>streaming-raid</strong> <span class="sound-meta">直播</span></li>
+        <li><strong>streaming-hype</strong> <span class="sound-meta">直播</span></li>
+        <li><strong>editing-whoosh</strong> <span class="sound-meta">剪辑</span></li>
+        <li><strong>editing-zoom</strong> <span class="sound-meta">剪辑</span></li>
+        <li><strong>classic-pepe-laugh</strong> <span class="sound-meta">经典梗</span></li>
+        <li><strong>classic-doge</strong> <span class="sound-meta">经典梗</span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="rights-reservation">
+      <h2>权利保留</h2>
+      <ul>
+        <li>站点页面文字、页面结构与品牌标识归 Soundboard 所有；</li>
+        <li>音频文件当前为最小合法 ID3v2.3 标签占位（有效 MP3 容器），正式授权片段将在生产阶段替换；</li>
+        <li>素材来源与许可信息以仓库署名记录为准确认，页面展示如有出入以记录为准并应及时修正。</li>
+      </ul>
+    </section>
+
+    <section class="section" id="rights-issues">
+      <h2>潜在权利问题处理</h2>
+      <p>如果你认为某个声音素材或页面内容侵犯了你的版权或其他权利，请通过 <a href="https://github.com/yufe99/soundboard/issues">GitHub Issues</a> 提交说明，建议包含：</p>
+      <ul>
+        <li>涉嫌侵权的声音名称或落地页链接；</li>
+        <li>你主张的权利依据与公开可用的联系方式；</li>
+        <li>你希望的处理方式（如移除、下架或补充署名）。</li>
+      </ul>
+      <p>提交后会进入仓库 Issue 列表公开可查；处理依据是署名记录中的来源 URL 与许可类型。</p>
+      <p><a class="btn" href="https://github.com/yufe99/soundboard/issues">在 GitHub Issues 提交权利问题</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="../index.html">Soundboard</a> — 站内搜索、分类与单声音落地页。</p>
+    <p><a href="../legal/">法务</a> · <a href="../contact/">联系</a></p>
+  </footer>
+</body>
+</html>

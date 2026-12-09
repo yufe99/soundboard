@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TikTok Whoosh — Soundboard</title>
+  <meta name="description" content="TikTok 转场用的 Whoosh 风声，适合快速切换画面时铺底。">
+  <link rel="canonical" href="https://soundboard.guru/sounds/tiktok-whoosh/">
+  <meta property="og:title" content="TikTok Whoosh — Soundboard">
+  <meta property="og:description" content="TikTok 转场用的 Whoosh 风声，适合快速切换画面时铺底。">
+  <meta property="og:url" content="https://soundboard.guru/sounds/tiktok-whoosh/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <p class="brand"><a href="/">Soundboard</a></p>
+    <nav class="scene-nav">
+      <a href="/discord">Discord</a>
+      <a href="/tiktok">TikTok</a>
+      <a href="/streaming">直播</a>
+      <a href="/editing">剪辑</a>
+      <a href="/classic">经典梗</a>
+    </nav>
+  </header>
+  <main id="main" class="section">
+    <p><a href="/">← 返回首页</a></p>
+    <h1>TikTok Whoosh</h1>
+    <p class="hero-sub">TikTok 转场用的 Whoosh 风声，适合快速切换画面时铺底。</p>
+    <audio controls src="../../assets/audio/tiktok-whoosh.mp3" preload="metadata"></audio>
+    <p style="display:flex;gap:0.6rem;flex-wrap:wrap;margin:1rem 0;">
+      <a class="btn" download href="../../assets/audio/tiktok-whoosh.mp3">下载 MP3</a>
+      <button class="btn btn-ghost" data-copy-link data-share-url="https://soundboard.guru/sounds/tiktok-whoosh/">复制本页分享链接</button>
+      <button class="btn btn-ghost" id="synthesis-play">在线试听（合成）</button>
+    </p>
+    <dl style="display:grid;grid-template-columns:auto 1fr;gap:0.5rem 1rem;margin-top:1.5rem;">
+      <dt>时长</dt><dd>1.4 秒</dd>
+      <dt>标签</dt><dd>tiktok, edit, whoosh, transition</dd>
+      <dt>场景</dt><dd>TikTok</dd>
+      <dt>来源</dt><dd><a href="https://soundboard.guru/sounds/tiktok-whoosh">https://soundboard.guru/sounds/tiktok-whoosh</a></dd>
+      <dt>许可类型</dt><dd>self-authored</dd>
+      <dt>署名要求</dt><dd>否</dd>
+      <dt>署名文本</dt><dd>Self-authored by Soundboard (soundboard.guru).</dd>
+    </dl>
+  </main>
+  <footer class="site-footer">
+    <p><a href="/">Soundboard</a> — 声音素材库</p>
+    <p><a href="/legal">法务</a> · <a href="/contact">联系</a></p>
+  </footer>
+  <script src="../../assets/catalog.js"></script>
+  <script src="../../scripts/soundboard.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var btn = document.getElementById('synthesis-play');
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var sound = null;
+          for (var i = 0; i < SOUNDS.length; i++) {
+            if (SOUNDS[i].id === 'tiktok-whoosh') { sound = SOUNDS[i]; break; }
+          }
+          if (sound && window.Soundboard) {
+            window.Soundboard.playSound(sound);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "soundboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Soundboard — static soundboard site: search, categories, trending sounds and per-sound landing pages.",
+  "homepage": "https://soundboard.guru/"
+}
