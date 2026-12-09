@@ -35,7 +35,11 @@ async function serveCatalog(request, env) {
   const response = await env.ASSETS.fetch(request);
 
   if (!response.ok) {
-    return withContentType(response, 'application/javascript');
+    return new Response('', {
+      status: response.status,
+      statusText: response.statusText,
+      headers: { 'Content-Type': 'application/javascript' }
+    });
   }
 
   const headers = new Headers(response.headers);
@@ -63,13 +67,22 @@ export default {
     const isConfiguredStaticFile = pathname === '/styles.css' || pathname === '/scripts/soundboard.js';
 
     if (isAssetRequest || isConfiguredStaticFile) {
-      const response = await env.ASSETS.fetch(request);
-
       if (pathname === '/assets/catalog.js') {
         return serveCatalog(request, env);
       }
 
-      return withContentType(response, staticContentType(pathname));
+      const response = await env.ASSETS.fetch(request);
+      const contentType = staticContentType(pathname);
+
+      if (!response.ok) {
+        return new Response('', {
+          status: response.status,
+          statusText: response.statusText,
+          headers: contentType ? { 'Content-Type': contentType } : {}
+        });
+      }
+
+      return withContentType(response, contentType);
     }
 
     const indexRequest = new Request(new URL(INDEX_PATH, url).toString(), {
