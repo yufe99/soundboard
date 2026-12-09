@@ -185,8 +185,24 @@ def check_sound_pages(pages, by_slug):
             error("%s 未展示署名文本" % rel)
 
 
+# 分类目录名 → 场景名：categories/<目录名>/index.html 必须映射到已知场景
+CATEGORY_SCENES = {
+    "discord": "discord",
+    "tiktok": "tiktok",
+    "streaming": "streaming",
+    "editing": "editing",
+    "classic-memes": "classic",
+}
+
+
 def check_directories(pages, sounds, by_slug):
+    # 场景页与分类页统一按「页面 → 场景」映射做覆盖与串场检查
+    scene_pages = {}
     for scene, rel in SCENE_PAGES.items():
+        scene_pages[rel] = scene
+    for category, scene in CATEGORY_SCENES.items():
+        scene_pages["categories/%s/index.html" % category] = scene
+    for rel, scene in scene_pages.items():
         text = pages.get(rel)
         if text is None:
             continue
@@ -205,7 +221,7 @@ def check_directories(pages, sounds, by_slug):
             elif scene not in entry.get("scenes", []):
                 error("%s 串场列出非本场景声音 %s" % (rel, slug))
     for rel in pages:
-        if rel.startswith("categories/") and rel not in SCENE_PAGES.values():
+        if rel.startswith("categories/") and rel not in scene_pages:
             error("存在未映射到场景的分类页 %s" % rel)
 
 
