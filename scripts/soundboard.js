@@ -134,6 +134,7 @@
     var status = document.getElementById('search-status');
     var results = document.getElementById('search-results');
     var query = input.value.trim();
+    setShelfVisibility(!query);
     if (!query) {
       results.hidden = true;
       if (status) { status.hidden = true; }
@@ -150,15 +151,34 @@
     renderList(results, matches);
   }
 
+  /* Trending shelf: top 10 sounds ranked by pop (趋势榜热度排序值). */
+  function topTrending() {
+    return SOUNDS.slice()
+      .sort(function (a, b) { return (Number(b.pop) || 0) - (Number(a.pop) || 0); })
+      .slice(0, 10);
+  }
+
   function renderShelves() {
     var trending = document.getElementById('trending-list');
     var fresh = document.getElementById('new-list');
     if (trending) {
-      renderList(trending, SOUNDS.filter(function (s) { return s.featured; }));
+      renderList(trending, topTrending());
     }
     if (fresh) {
       renderList(fresh, SOUNDS.filter(function (s) { return s.newThisWeek; })
         .sort(function (a, b) { return String(b.added).localeCompare(String(a.added)); }));
+    }
+  }
+
+  /* Trending / New-this-week shelves hide while the visitor searches or
+     browses a category view; they reappear once the search clears. */
+  function setShelfVisibility(visible) {
+    var shelves = ['trending-list', 'new-list'];
+    for (var i = 0; i < shelves.length; i++) {
+      var list = document.getElementById(shelves[i]);
+      if (!list) { continue; }
+      var section = list.closest ? list.closest('.section') : null;
+      if (section) { section.hidden = !visible; }
     }
   }
 
