@@ -1,0 +1,231 @@
+/* ================================================================
+   Soundboard shared styles — static site, no build step.
+   Mobile-first layout, keyboard focus styles and clear
+   button / clickable states for mouse, touch and keyboard users.
+   ================================================================ */
+:root {
+  --bg: #0f1420;
+  --panel: #171e2e;
+  --panel-2: #1e2942;
+  --text: #e8ecf5;
+  --muted: #9aa7bd;
+  --accent: #5b8cff;
+  --accent-strong: #3f6fe0;
+  --focus: #ffd166;
+  --border: #2a3550;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+h1, h2 { line-height: 1.3; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0 0 0.5rem; }
+h2 { font-size: 1.25rem; margin: 0 0 0.9rem; }
+
+a { color: var(--accent); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 0 0 var(--radius) 0;
+  z-index: 20;
+}
+.skip-link:focus { left: 0; }
+
+/* ---------- header & scene nav ---------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand { margin: 0; font-size: 1.25rem; font-weight: 700; }
+.brand a { color: var(--text); text-decoration: none; }
+.brand a:hover { color: var(--accent); }
+
+.scene-nav { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; }
+.scene-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+.scene-nav a:hover { color: var(--text); background: var(--panel-2); }
+.scene-nav a:active { background: var(--accent-strong); color: #fff; }
+
+/* ---------- hero & search ---------- */
+.hero {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 1.5rem;
+}
+.hero-sub { color: var(--muted); max-width: 44rem; margin: 0 0 1.4rem; }
+
+.search-form {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.search-form input[type="search"] {
+  flex: 1 1 16rem;
+  min-width: 0;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.search-form input[type="search"]::placeholder { color: var(--muted); }
+
+.search-status { color: var(--muted); margin: 0.9rem 0 0; }
+
+/* ---------- sections ---------- */
+.section {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- scene cards ---------- */
+.scene-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.9rem;
+}
+.scene-card {
+  display: block;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  text-decoration: none;
+}
+.scene-card strong { display: block; font-size: 1.05rem; }
+.scene-card span { color: var(--muted); font-size: 0.9rem; }
+.scene-card:hover { border-color: var(--accent); background: var(--panel-2); }
+.scene-card:active { transform: scale(0.985); }
+
+/* ---------- sound lists ---------- */
+.sound-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.8rem;
+}
+.sound-list.trending { counter-reset: rank; }
+.sound-list.trending > li { counter-increment: rank; }
+.sound-list.trending > li::before {
+  content: counter(rank);
+  display: inline-block;
+  min-width: 1.7em;
+  margin-right: 0.5em;
+  text-align: center;
+  font-weight: 700;
+  color: var(--accent);
+}
+.sound-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  text-decoration: none;
+}
+.sound-name { font-weight: 600; }
+.sound-meta { color: var(--muted); font-size: 0.88rem; }
+.sound-card:hover { border-color: var(--accent); background: var(--panel-2); }
+.sound-card:active { transform: scale(0.99); }
+
+/* ---------- buttons ---------- */
+.btn {
+  appearance: none;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  padding: 0.7rem 1.3rem;
+  cursor: pointer;
+}
+.btn:hover { background: var(--accent-strong); }
+.btn:active { transform: translateY(1px); }
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.btn-ghost:hover { background: var(--panel-2); border-color: var(--accent); }
+
+/* ---------- keyboard focus ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+  padding: 1.4rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.site-footer p { margin: 0.4rem 0; }
+.site-footer a { text-decoration: underline; }
+.muted { color: var(--muted); }
+
+/* ---------- mobile ---------- */
+@media (max-width: 640px) {
+  .site-header { padding: 0.7rem 0.9rem; }
+  .scene-nav { gap: 0.25rem 0.6rem; width: 100%; }
+  .scene-nav a { padding: 0.3rem 0.45rem; font-size: 0.95rem; }
+  .hero { padding: 1.75rem 0.9rem 1rem; }
+  .search-form input[type="search"] { flex-basis: 100%; }
+  .section { padding: 1.4rem 0.9rem; }
+  .sound-list { grid-template-columns: 1fr; }
+}
