@@ -5,6 +5,7 @@
    - search: matches sound name, 梗说明 (description) and tags,
      results link to /sounds/<slug>/ landing pages
    - share link copy for any [data-copy-link] button
+   - event recording: 「用了工具」 on first use, 「拿到结果」 on play/save
    ================================================================ */
 (function () {
   'use strict';
@@ -81,6 +82,61 @@
     var c = audioCtx();
     if (!c || typeof sound.play !== 'function') { return; }
     sound.play(c, c.destination);
+    markResultGot(sound.slug || sound.id, 'play');
+  }
+
+  /* ---------- Event recording (data layer) ---------- */
+  /* 「用了工具」 fires when a visitor first uses the soundboard;
+     「拿到结果」 fires when a visitor successfully plays or saves a sound.
+     Events go through the site data layer when one exists
+     (window.recordEvent / window.dataLayer); otherwise they are kept in a
+     local queue so nothing is lost. Playback, download and share paths are
+     left untouched. */
+  var EVENT_USED_TOOL = '用了工具';
+  var EVENT_GOT_RESULT = '拿到结果';
+  var EVENT_QUEUE_KEY = 'soundboard-events';
+
+  function pushToDataLayer(entry) {
+    if (typeof window.recordEvent === 'function') {
+      try { window.recordEvent(entry); return; } catch (err) { /* fall through */ }
+    }
+    var layers = [];
+    if (Array.isArray(window.dataLayer)) { layers.push(window.dataLayer); }
+    if (window.SoundboardEvents && typeof window.SoundboardEvents.push === 'function') {
+      layers.push(window.SoundboardEvents);
+    }
+    layers.forEach(function (layer) {
+      try { layer.push(entry); } catch (err) {}
+    });
+    try {
+      var queue = JSON.parse(window.localStorage.getItem(EVENT_QUEUE_KEY) || '[]');
+      queue.push(entry);
+      window.localStorage.setItem(EVENT_QUEUE_KEY, JSON.stringify(queue.slice(-100)));
+    } catch (err) {}
+  }
+
+  function recordSoundboardEvent(name, payload) {
+    pushToDataLayer({
+      event: name,
+      site: 'soundboard',
+      path: window.location.pathname,
+      at: new Date().toISOString(),
+      payload: payload || {}
+    });
+  }
+
+  /* 「用了工具」 fires once per session, on first use of the soundboard. */
+  function markToolUsed(reason) {
+    try {
+      if (window.sessionStorage.getItem('soundboard:used-tool')) { return; }
+      window.sessionStorage.setItem('soundboard:used-tool', '1');
+    } catch (err) {}
+    recordSoundboardEvent(EVENT_USED_TOOL, { reason: reason });
+  }
+
+  /* 「拿到结果」 fires when a visitor successfully plays or saves a sound. */
+  function markResultGot(slug, action) {
+    recordSoundboardEvent(EVENT_GOT_RESULT, { sound: slug || null, action: action });
   }
 
   /* ---------- Search ---------- */
@@ -214,10 +270,29 @@
       form.addEventListener('submit', function (ev) {
         ev.preventDefault();
         runSearch(input);
+        markToolUsed('search');
       });
       input.addEventListener('input', function () {
         runSearch(input);
+        markToolUsed('search');
       });
+    }
+  });
+
+  /* Record 「用了工具」/「拿到结果」 without touching the existing
+     play/download/share handlers, URLs or behavior. */
+  document.addEventListener('click', function (ev) {
+    var target = ev.target;
+    if (!target || !target.closest) { return; }
+    var card = target.closest('.sound-card');
+    if (card) {
+      markToolUsed('browse');
+      return;
+    }
+    var saver = target.closest('[data-save], [data-download], a[download]');
+    if (saver) {
+      markToolUsed('save');
+      markResultGot(saver.getAttribute('data-sound') || saver.getAttribute('data-slug'), 'save');
     }
   });
 
