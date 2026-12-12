@@ -1,4 +1,20 @@
-const INDEX_PATH = '/index.html';
+/* Cloudflare's static assets answer a request for an .html file with a
+   redirect to its clean URL (/index.html → /, /about/index.html →
+   /about/, /about.html → /about). A Worker that answers a page by
+   fetching that .html file from env.ASSETS hands the redirect to the
+   browser, which asks the Worker again — so no page ever loads. Fetch
+   the page's clean URL instead: the directory form of the request, and
+   never the .html file. */
+function pageCleanPath(pathname) {
+  if (pathname === '/index.html') { return '/'; }
+  if (pathname.endsWith('.html')) {
+    return pathname.slice(0, -'.html'.length) + '/';
+  }
+  if (pathname === '/' || pathname.endsWith('/')) {
+    return pathname;
+  }
+  return pathname + '/';
+}
 
 const WORKER_ONLY_EVENT_NAMES = new Set([
   'purchase',
@@ -159,13 +175,14 @@ export default {
       return withContentType(response, staticContentType(pathname));
     }
 
-    const indexRequest = new Request(new URL(INDEX_PATH, url).toString(), {
+    const pageUrl = new URL(pageCleanPath(pathname), url);
+    const pageRequest = new Request(pageUrl.toString(), {
       method: request.method,
       headers: request.headers,
       redirect: request.redirect
     });
-    const indexResponse = await env.ASSETS.fetch(indexRequest);
+    const pageResponse = await env.ASSETS.fetch(pageRequest);
 
-    return withContentType(indexResponse, null);
+    return withContentType(pageResponse, null);
   }
 };
