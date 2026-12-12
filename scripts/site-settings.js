@@ -4,6 +4,6 @@
    written anywhere else in the site. */
 window.__siteSettings__ = {
   analyticsTags: {
-    clarity: "K7X2M9Q4"
+    clarity: "zlid6wkoa5"
   }
 };
