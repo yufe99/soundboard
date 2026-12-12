@@ -1,11 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>法务与素材许可 — Soundboard</title>
-  <meta name="description" content="Soundboard 法务页：素材仅收录允许再分发与下载的许可，提供完整署名清单入口、权利保留说明与权利问题处理路径。">
-  <link rel="stylesheet" href="../styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legal &amp; Sound Licensing — Soundboard</title>
+  <meta name="description" content="How Soundboard licenses its sounds: every effect is an original synthesized recording, listed with its source, license type and attribution text on its sound page.">
+  <link rel="canonical" href="https://soundboard.guru/legal/">
+  <meta property="og:title" content="Legal &amp; Sound Licensing — Soundboard">
+  <meta property="og:description" content="How Soundboard licenses its sounds: every effect is an original synthesized recording, listed with its source, license type and attribution text on its sound page.">
+  <meta property="og:url" content="https://soundboard.guru/legal/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/styles.css">
 <script src="/scripts/site-settings.js"></script>
 <script defer data-domain="soundboard.guru" src="https://plausible.shipsolo.io/js/script.js"></script>
 <script>
@@ -60,81 +65,149 @@
 </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到主要内容</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
   <header class="site-header">
-    <p class="brand"><a href="../index.html">Soundboard</a></p>
-    <nav class="scene-nav" aria-label="站点导航">
-      <a href="../index.html">首页</a>
-      <a href="../discord/">Discord 语音</a>
-      <a href="../tiktok/">TikTok</a>
-      <a href="../streaming/">直播</a>
-      <a href="../editing/">剪辑</a>
-      <a href="../legal/">法务</a>
-      <a href="../contact/">联系</a>
+    <p class="brand"><a href="/">Soundboard</a></p>
+    <nav class="scene-nav" aria-label="Browse by category">
+      <a href="/categories/meme/">Meme</a>
+      <a href="/categories/funny/">Funny</a>
+      <a href="/categories/discord/">Discord</a>
+      <a href="/categories/gaming/">Gaming</a>
+      <a href="/categories/classroom/">Classroom</a>
+      <a href="/categories/horror/">Horror</a>
+      <a href="/discord-soundboard/">Discord guide</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero">
-      <h1>法务与素材许可</h1>
-      <p class="hero-sub">Soundboard 只收录允许再分发与下载的素材。本页说明素材许可原则、署名记录入口、权利保留与潜在权利问题的处理路径。</p>
+      <p class="breadcrumb"><a href="/">Home</a> / Legal</p>
+      <h1>Legal &amp; sound licensing</h1>
+      <p class="hero-sub">Soundboard only lists sounds that may be redistributed and downloaded. This page explains the licensing principles, where the attribution record lives, and how rights questions are handled.</p>
     </section>
 
     <section class="section" id="license-principles">
-      <h2>素材许可原则</h2>
-      <p>一个声音素材必须同时满足以下条件才会被收录并出现在站点页面上：</p>
+      <h2>Licensing principles</h2>
+      <p>A sound is listed on this site only when all of the following hold:</p>
       <ul>
-        <li>来源 URL、许可类型与署名要求在仓库署名记录中有明确条目；</li>
-        <li>许可允许该素材在站点内再分发与下载；</li>
-        <li>需要第三方署名的素材，署名文本随素材一起在落地页展示，不省略、不改写。</li>
+        <li>Its source URL, license type and attribution requirement are recorded in the repository attribution record;</li>
+        <li>The license allows the sound to be redistributed and downloaded from this site;</li>
+        <li>Where third-party attribution is required, the attribution text is shown with the sound on its landing page, unshortened.</li>
       </ul>
-      <p>无法确认再分发与下载许可的素材不会入库，也不会出现在任何页面中。当前目录内全部条目均为项目自编原始音频（self-authored），可在站点内再分发与下载，无需第三方署名。</p>
+      <p>Sounds whose redistribution and download rights cannot be confirmed are not added and do not appear anywhere on the site. Every entry in the current catalog is an original effect synthesized for this project (self-authored), so it may be redistributed and downloaded here without third-party attribution.</p>
     </section>
 
     <section class="section" id="attribution-record">
-      <h2>署名记录入口</h2>
-      <p>完整的素材来源与许可署名清单（逐项记录来源 URL、许可类型、署名要求、署名文本与对应 slug）维护在仓库文件 <a href="../docs/shipsite/changes/soundboard-attribution.md">docs/shipsite/changes/soundboard-attribution.md</a>，并与 <code>data/sounds.json</code> 中的字段逐项对应。</p>
-      <p>每个声音的落地页也会直接展示该声音的来源、许可类型与署名文本；发现页面展示与记录不一致时，可通过 <a href="../contact/">联系页</a> 提交核对请求。</p>
-      <p class="muted">当前条目（共 10 个）许可类型均为 self-authored，署名要求均为「否」，署名文本均为：Self-authored by Soundboard (soundboard.guru)。</p>
+      <h2>Attribution record</h2>
+      <p>The full source and license record — source URL, license type, attribution requirement, attribution text and slug for every sound — is kept in the repository file <a href="https://github.com/yufe99/soundboard/blob/main/docs/shipsite/changes/soundboard-attribution.md">docs/shipsite/changes/soundboard-attribution.md</a> and matches the fields in <code>data/sounds.json</code> entry by entry.</p>
+      <p>Each sound page also shows that sound's source, license type and attribution text directly. If a page and the record ever disagree, please report it through the <a href="/contact/">contact page</a>.</p>
+      <p class="muted">All 56 current entries are licensed as self-authored, require no attribution, and carry the attribution text: Self-authored by Soundboard (soundboard.guru).</p>
+      <h3>Meme Sounds</h3>
       <ul class="sound-list">
-        <li><strong>discord-haha</strong> <span class="sound-meta">Discord 语音</span></li>
-        <li><strong>discord-bruh</strong> <span class="sound-meta">Discord 语音</span></li>
-        <li><strong>tiktok-ding</strong> <span class="sound-meta">TikTok</span></li>
-        <li><strong>tiktok-whoosh</strong> <span class="sound-meta">TikTok</span></li>
-        <li><strong>streaming-raid</strong> <span class="sound-meta">直播</span></li>
-        <li><strong>streaming-hype</strong> <span class="sound-meta">直播</span></li>
-        <li><strong>editing-whoosh</strong> <span class="sound-meta">剪辑</span></li>
-        <li><strong>editing-zoom</strong> <span class="sound-meta">剪辑</span></li>
-        <li><strong>classic-pepe-laugh</strong> <span class="sound-meta">经典梗</span></li>
-        <li><strong>classic-doge</strong> <span class="sound-meta">经典梗</span></li>
+        <li><a href="/sounds/airhorn/"><strong>airhorn</strong></a> <span class="sound-meta">Meme · Airhorn</span></li>
+        <li><a href="/sounds/vine-boom/"><strong>vine-boom</strong></a> <span class="sound-meta">Meme · Vine Boom</span></li>
+        <li><a href="/sounds/bruh/"><strong>bruh</strong></a> <span class="sound-meta">Meme · Bruh</span></li>
+        <li><a href="/sounds/sad-trombone/"><strong>sad-trombone</strong></a> <span class="sound-meta">Meme · Sad Trombone</span></li>
+        <li><a href="/sounds/record-scratch/"><strong>record-scratch</strong></a> <span class="sound-meta">Meme · Record Scratch</span></li>
+        <li><a href="/sounds/fart/"><strong>fart</strong></a> <span class="sound-meta">Meme · Fart</span></li>
+        <li><a href="/sounds/boing/"><strong>boing</strong></a> <span class="sound-meta">Meme · Cartoon Boing</span></li>
+        <li><a href="/sounds/dun-dun/"><strong>dun-dun</strong></a> <span class="sound-meta">Meme · Dun Dun Duuun</span></li>
+        <li><a href="/sounds/plot-twist/"><strong>plot-twist</strong></a> <span class="sound-meta">Meme · Plot Twist Sting</span></li>
+        <li><a href="/sounds/bass-drop/"><strong>bass-drop</strong></a> <span class="sound-meta">Meme · Bass Drop</span></li>
+      </ul>
+      <h3>Funny Sounds</h3>
+      <ul class="sound-list">
+        <li><a href="/sounds/applause/"><strong>applause</strong></a> <span class="sound-meta">Funny · Applause</span></li>
+        <li><a href="/sounds/laugh/"><strong>laugh</strong></a> <span class="sound-meta">Funny · Laugh Track</span></li>
+        <li><a href="/sounds/crickets/"><strong>crickets</strong></a> <span class="sound-meta">Funny · Crickets</span></li>
+        <li><a href="/sounds/drumroll/"><strong>drumroll</strong></a> <span class="sound-meta">Funny · Drumroll</span></li>
+        <li><a href="/sounds/rimshot/"><strong>rimshot</strong></a> <span class="sound-meta">Funny · Rimshot</span></li>
+        <li><a href="/sounds/slide-whistle/"><strong>slide-whistle</strong></a> <span class="sound-meta">Funny · Slide Whistle</span></li>
+        <li><a href="/sounds/party-horn/"><strong>party-horn</strong></a> <span class="sound-meta">Funny · Party Horn</span></li>
+        <li><a href="/sounds/duck-squeak/"><strong>duck-squeak</strong></a> <span class="sound-meta">Funny · Rubber Duck</span></li>
+        <li><a href="/sounds/clown-horn/"><strong>clown-horn</strong></a> <span class="sound-meta">Funny · Clown Horn</span></li>
+        <li><a href="/sounds/bubble-pop/"><strong>bubble-pop</strong></a> <span class="sound-meta">Funny · Bubble Pop</span></li>
+      </ul>
+      <h3>Discord Sounds</h3>
+      <ul class="sound-list">
+        <li><a href="/sounds/ping/"><strong>ping</strong></a> <span class="sound-meta">Discord · Notification Ping</span></li>
+        <li><a href="/sounds/message-pop/"><strong>message-pop</strong></a> <span class="sound-meta">Discord · Message Pop</span></li>
+        <li><a href="/sounds/voice-join/"><strong>voice-join</strong></a> <span class="sound-meta">Discord · Voice Join</span></li>
+        <li><a href="/sounds/voice-leave/"><strong>voice-leave</strong></a> <span class="sound-meta">Discord · Voice Leave</span></li>
+        <li><a href="/sounds/mute-blip/"><strong>mute-blip</strong></a> <span class="sound-meta">Discord · Mute Toggle</span></li>
+        <li><a href="/sounds/call-ring/"><strong>call-ring</strong></a> <span class="sound-meta">Discord · Incoming Call</span></li>
+        <li><a href="/sounds/typing/"><strong>typing</strong></a> <span class="sound-meta">Discord · Typing Clicks</span></li>
+        <li><a href="/sounds/ping-spam/"><strong>ping-spam</strong></a> <span class="sound-meta">Discord · Ping Spam</span></li>
+        <li><a href="/sounds/stream-start/"><strong>stream-start</strong></a> <span class="sound-meta">Discord · Stream Start</span></li>
+        <li><a href="/sounds/disconnect/"><strong>disconnect</strong></a> <span class="sound-meta">Discord · Disconnect</span></li>
+      </ul>
+      <h3>Gaming Sounds</h3>
+      <ul class="sound-list">
+        <li><a href="/sounds/coin/"><strong>coin</strong></a> <span class="sound-meta">Gaming · Coin Collect</span></li>
+        <li><a href="/sounds/power-up/"><strong>power-up</strong></a> <span class="sound-meta">Gaming · Power Up</span></li>
+        <li><a href="/sounds/game-over/"><strong>game-over</strong></a> <span class="sound-meta">Gaming · Game Over</span></li>
+        <li><a href="/sounds/victory/"><strong>victory</strong></a> <span class="sound-meta">Gaming · Victory Fanfare</span></li>
+        <li><a href="/sounds/laser/"><strong>laser</strong></a> <span class="sound-meta">Gaming · Laser Zap</span></li>
+        <li><a href="/sounds/explosion/"><strong>explosion</strong></a> <span class="sound-meta">Gaming · Explosion</span></li>
+        <li><a href="/sounds/jump/"><strong>jump</strong></a> <span class="sound-meta">Gaming · Jump</span></li>
+        <li><a href="/sounds/damage-hit/"><strong>damage-hit</strong></a> <span class="sound-meta">Gaming · Damage Hit</span></li>
+        <li><a href="/sounds/level-up/"><strong>level-up</strong></a> <span class="sound-meta">Gaming · Level Up</span></li>
+        <li><a href="/sounds/countdown/"><strong>countdown</strong></a> <span class="sound-meta">Gaming · Countdown Beeps</span></li>
+      </ul>
+      <h3>Classroom Sounds</h3>
+      <ul class="sound-list">
+        <li><a href="/sounds/ding/"><strong>ding</strong></a> <span class="sound-meta">Classroom · Correct Ding</span></li>
+        <li><a href="/sounds/buzzer/"><strong>buzzer</strong></a> <span class="sound-meta">Classroom · Wrong Buzzer</span></li>
+        <li><a href="/sounds/school-bell/"><strong>school-bell</strong></a> <span class="sound-meta">Classroom · School Bell</span></li>
+        <li><a href="/sounds/doorbell/"><strong>doorbell</strong></a> <span class="sound-meta">Classroom · Doorbell</span></li>
+        <li><a href="/sounds/alarm-clock/"><strong>alarm-clock</strong></a> <span class="sound-meta">Classroom · Alarm Clock</span></li>
+        <li><a href="/sounds/attention-chime/"><strong>attention-chime</strong></a> <span class="sound-meta">Classroom · Attention Chime</span></li>
+        <li><a href="/sounds/quiz-winner/"><strong>quiz-winner</strong></a> <span class="sound-meta">Classroom · Quiz Winner</span></li>
+        <li><a href="/sounds/chalk-squeak/"><strong>chalk-squeak</strong></a> <span class="sound-meta">Classroom · Chalk Squeak</span></li>
+      </ul>
+      <h3>Horror Sounds</h3>
+      <ul class="sound-list">
+        <li><a href="/sounds/thunder/"><strong>thunder</strong></a> <span class="sound-meta">Horror · Thunder Crack</span></li>
+        <li><a href="/sounds/synth-scream/"><strong>synth-scream</strong></a> <span class="sound-meta">Horror · Synth Scream</span></li>
+        <li><a href="/sounds/heartbeat/"><strong>heartbeat</strong></a> <span class="sound-meta">Horror · Heartbeat</span></li>
+        <li><a href="/sounds/creaky-door/"><strong>creaky-door</strong></a> <span class="sound-meta">Horror · Creaky Door</span></li>
+        <li><a href="/sounds/evil-laugh/"><strong>evil-laugh</strong></a> <span class="sound-meta">Horror · Evil Laugh</span></li>
+        <li><a href="/sounds/jumpscare/"><strong>jumpscare</strong></a> <span class="sound-meta">Horror · Jumpscare Sting</span></li>
+        <li><a href="/sounds/ghost-wail/"><strong>ghost-wail</strong></a> <span class="sound-meta">Horror · Ghost Wail</span></li>
+        <li><a href="/sounds/bell-toll/"><strong>bell-toll</strong></a> <span class="sound-meta">Horror · Ominous Bell Toll</span></li>
       </ul>
     </section>
 
     <section class="section" id="rights-reservation">
-      <h2>权利保留</h2>
+      <h2>Rights reserved</h2>
       <ul>
-        <li>站点页面文字、页面结构与品牌标识归 Soundboard 所有；</li>
-        <li>音频文件当前为最小合法 ID3v2.3 标签占位（有效 MP3 容器），正式授权片段将在生产阶段替换；</li>
-        <li>素材来源与许可信息以仓库署名记录为准确认，页面展示如有出入以记录为准并应及时修正。</li>
+        <li>Page text, page structure and brand marks belong to Soundboard;</li>
+        <li>Audio files are original synthesized recordings rendered from the site's own sound definitions;</li>
+        <li>Source and license information is confirmed against the repository attribution record; if a page display differs, the record governs and the page should be corrected.</li>
       </ul>
     </section>
 
     <section class="section" id="rights-issues">
-      <h2>潜在权利问题处理</h2>
-      <p>如果你认为某个声音素材或页面内容侵犯了你的版权或其他权利，请通过 <a href="https://github.com/yufe99/soundboard/issues">GitHub Issues</a> 提交说明，建议包含：</p>
+      <h2>Rights issues</h2>
+      <p>If you believe a sound or page infringes your copyright or other rights, please report it through <a href="https://github.com/yufe99/soundboard/issues">GitHub Issues</a>, including:</p>
       <ul>
-        <li>涉嫌侵权的声音名称或落地页链接；</li>
-        <li>你主张的权利依据与公开可用的联系方式；</li>
-        <li>你希望的处理方式（如移除、下架或补充署名）。</li>
+        <li>The name of the sound or the landing-page link involved;</li>
+        <li>The basis of your claim and a public way to reach you;</li>
+        <li>The outcome you are asking for, such as removal or added attribution.</li>
       </ul>
-      <p>提交后会进入仓库 Issue 列表公开可查；处理依据是署名记录中的来源 URL 与许可类型。</p>
-      <p><a class="btn" href="https://github.com/yufe99/soundboard/issues">在 GitHub Issues 提交权利问题</a></p>
+      <p>Reports appear in the public issue list. They are assessed against the source URL and license type in the attribution record.</p>
+      <p><a class="btn" href="https://github.com/yufe99/soundboard/issues">Report a rights issue on GitHub</a></p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p><a href="../index.html">Soundboard</a> — 站内搜索、分类与单声音落地页。</p>
-    <p><a href="../legal/">法务</a> · <a href="../contact/">联系</a></p>
+    <p><a href="/">Soundboard</a> · <a href="/categories/">Categories</a> · <a href="/discord-soundboard/">Discord guide</a> · <a href="/legal/">Legal &amp; licensing</a> · <a href="/contact/">Contact</a></p>
+    <p><button type="button" class="btn btn-ghost" data-copy-link>Copy share link for this page</button></p>
+    <p class="muted">Every sound on this site is an original synthesized effect. Source and license details are listed on each sound page.</p>
   </footer>
+
+  <script src="/assets/catalog.js"></script>
+  <script src="/scripts/soundboard.js"></script>
 </body>
 </html>

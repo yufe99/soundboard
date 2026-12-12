@@ -1,11 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Discord 语音分类 · Soundboard</title>
-<meta name="description" content="Discord 语音分类：Discord Haha、Discord Bruh 等语音素材，含梗说明、时长与操作路径，支持在线播放、下载 MP3 与复制分享链接。">
-<link rel="stylesheet" href="/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discord Sounds — Soundboard</title>
+  <meta name="description" content="Discord sounds — notification ping, voice join, voice leave, mute blip and more. Tap to play, download as MP3 for your server soundboard.">
+  <link rel="canonical" href="https://soundboard.guru/categories/discord/">
+  <meta property="og:title" content="Discord Sounds — Soundboard">
+  <meta property="og:description" content="Discord sounds — notification ping, voice join, voice leave, mute blip and more. Tap to play, download as MP3 for your server soundboard.">
+  <meta property="og:url" content="https://soundboard.guru/categories/discord/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/styles.css">
 <script src="/scripts/site-settings.js"></script>
 <script defer data-domain="soundboard.guru" src="https://plausible.shipsolo.io/js/script.js"></script>
 <script>
@@ -60,54 +65,109 @@
 </script>
 </head>
 <body>
-<a class="skip-link" href="#main">跳到主要内容</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="site-header">
-  <p class="brand"><a href="/">Soundboard</a></p>
-  <nav class="scene-nav" aria-label="场景导航">
-    <a href="/discord/">Discord</a>
-    <a href="/tiktok/">TikTok</a>
-    <a href="/streaming/">直播</a>
-    <a href="/editing/">剪辑</a>
-    <a href="/categories/classic-memes/">经典梗</a>
-  </nav>
-</header>
+  <header class="site-header">
+    <p class="brand"><a href="/">Soundboard</a></p>
+    <nav class="scene-nav" aria-label="Browse by category">
+      <a href="/categories/meme/">Meme</a>
+      <a href="/categories/funny/">Funny</a>
+      <a href="/categories/discord/">Discord</a>
+      <a href="/categories/gaming/">Gaming</a>
+      <a href="/categories/classroom/">Classroom</a>
+      <a href="/categories/horror/">Horror</a>
+      <a href="/discord-soundboard/">Discord guide</a>
+    </nav>
+  </header>
 
-<main id="main">
-<section class="hero">
-  <h1>Discord 语音分类</h1>
-  <p class="hero-sub">Discord 语音聊天场景的声音合集。每个声音都带来源梗说明与时长，点击进入落地页可一键播放、下载 MP3 或复制分享链接。</p>
-  <p class="muted"><a href="/categories/">← 返回分类总览</a></p>
-  <form class="search-form" action="/" method="get">
-    <input type="search" name="q" placeholder="搜索声音名称、梗说明或标签…" aria-label="搜索声音">
-    <button class="btn" type="submit">搜索</button>
-  </form>
-</section>
+  <main id="main">
+    <section class="hero">
+      <p class="breadcrumb"><a href="/">Home</a> / <a href="/categories/">Categories</a> / Discord</p>
+      <h1>Discord Sounds</h1>
+      <p class="hero-sub">Pings, voice join and leave chimes, mute blips and call rings. Tap a pad to play it instantly, or open a sound page to download the MP3 and copy a share link.</p>
+      <ul id="board-list" class="board-list">
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="ping" aria-label="Play Notification Ping">
+              <span class="board-name">▶ Notification Ping</span>
+              <span class="board-meta">0.8 s · ping notification discord alert ding message</span>
+            </button>
+            <a class="board-link" href="/sounds/ping/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="message-pop" aria-label="Play Message Pop">
+              <span class="board-name">▶ Message Pop</span>
+              <span class="board-meta">0.4 s · message pop dm notification chat</span>
+            </button>
+            <a class="board-link" href="/sounds/message-pop/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="voice-join" aria-label="Play Voice Join">
+              <span class="board-name">▶ Voice Join</span>
+              <span class="board-meta">0.9 s · join voice channel user joined hello</span>
+            </button>
+            <a class="board-link" href="/sounds/voice-join/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="voice-leave" aria-label="Play Voice Leave">
+              <span class="board-name">▶ Voice Leave</span>
+              <span class="board-meta">0.9 s · leave voice channel user left bye disconnect</span>
+            </button>
+            <a class="board-link" href="/sounds/voice-leave/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="mute-blip" aria-label="Play Mute Toggle">
+              <span class="board-name">▶ Mute Toggle</span>
+              <span class="board-meta">0.5 s · mute unmute mic toggle blip</span>
+            </button>
+            <a class="board-link" href="/sounds/mute-blip/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="call-ring" aria-label="Play Incoming Call">
+              <span class="board-name">▶ Incoming Call</span>
+              <span class="board-meta">3.4 s · ring ringtone call incoming phone</span>
+            </button>
+            <a class="board-link" href="/sounds/call-ring/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="typing" aria-label="Play Typing Clicks">
+              <span class="board-name">▶ Typing Clicks</span>
+              <span class="board-meta">1.7 s · typing keyboard clicks chat writing</span>
+            </button>
+            <a class="board-link" href="/sounds/typing/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="ping-spam" aria-label="Play Ping Spam">
+              <span class="board-name">▶ Ping Spam</span>
+              <span class="board-meta">1.6 s · ping spam everyone annoying notifications troll</span>
+            </button>
+            <a class="board-link" href="/sounds/ping-spam/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="stream-start" aria-label="Play Stream Start">
+              <span class="board-name">▶ Stream Start</span>
+              <span class="board-meta">1.3 s · stream go live start chime twitch</span>
+            </button>
+            <a class="board-link" href="/sounds/stream-start/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="disconnect" aria-label="Play Disconnect">
+              <span class="board-name">▶ Disconnect</span>
+              <span class="board-meta">1.0 s · disconnect dropped call error offline</span>
+            </button>
+            <a class="board-link" href="/sounds/disconnect/">Open sound page ↗</a>
+          </li>
+      </ul>
+      <p class="muted">More categories: <a href="/categories/meme/">Meme Sounds</a> · <a href="/categories/funny/">Funny Sounds</a> · <a href="/categories/gaming/">Gaming Sounds</a> · <a href="/categories/classroom/">Classroom Sounds</a> · <a href="/categories/horror/">Horror Sounds</a> · <a href="/categories/">All categories</a></p>
+    </section>
+  </main>
 
-<section class="section">
-  <h2>Discord 语音声音</h2>
-  <ul class="sound-list">
-    <li><a class="sound-card" href="/sounds/discord-haha/"><span class="sound-name">Discord Haha</span><span class="sound-meta">1.8 秒 · discord voice funny laugh</span><span class="sound-meta">Discord 语音聊天里的一声短促 Haha!，适合在队友做出搞笑操作时秒回。</span></a></li>
-    <li><a class="sound-card" href="/sounds/discord-bruh/"><span class="sound-name">Discord Bruh</span><span class="sound-meta">1.2 秒 · discord voice funny reaction</span><span class="sound-meta">Discord 语音里的一声无奈 Bruh，适合对离谱操作做出 deadpan 反应。</span></a></li>
-  </ul>
-</section>
+  <footer class="site-footer">
+    <p><a href="/">Soundboard</a> · <a href="/categories/">Categories</a> · <a href="/discord-soundboard/">Discord guide</a> · <a href="/legal/">Legal &amp; licensing</a> · <a href="/contact/">Contact</a></p>
+    <p><button type="button" class="btn btn-ghost" data-copy-link>Copy share link for this page</button></p>
+    <p class="muted">Every sound on this site is an original synthesized effect. Source and license details are listed on each sound page.</p>
+  </footer>
 
-<section class="section">
-  <h2>Discord 使用路径</h2>
-  <ol>
-    <li>在 Discord 语音频道中打开 Soundboard 落地页，点击声音卡片进入详情页。</li>
-    <li>点击「一键播放」试听；满意后点击「下载 MP3」保存素材。</li>
-    <li>复制分享链接发给队友，或将 MP3 拖入支持自定义音效的语音工具绑定到快捷键。</li>
-  </ol>
-</section>
-</main>
-
-<footer class="site-footer">
-  <p>Soundboard — 免费 meme 声音素材站。</p>
-  <p><a href="/legal/">法务与许可</a> · <a href="/contact/">联系我们</a></p>
-</footer>
-
-<script src="/assets/catalog.js"></script>
-<script src="/scripts/soundboard.js"></script>
+  <script src="/assets/catalog.js"></script>
+  <script src="/scripts/soundboard.js"></script>
 </body>
 </html>

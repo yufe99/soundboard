@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classroom Sounds — Soundboard</title>
+  <meta name="description" content="Classroom sounds — correct ding, wrong buzzer, school bell, doorbell and attention chime for teachers and quizzes. Tap to play, download as MP3.">
+  <link rel="canonical" href="https://soundboard.guru/categories/classroom/">
+  <meta property="og:title" content="Classroom Sounds — Soundboard">
+  <meta property="og:description" content="Classroom sounds — correct ding, wrong buzzer, school bell, doorbell and attention chime for teachers and quizzes. Tap to play, download as MP3.">
+  <meta property="og:url" content="https://soundboard.guru/categories/classroom/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/styles.css">
+<script src="/scripts/site-settings.js"></script>
+<script defer data-domain="soundboard.guru" src="https://plausible.shipsolo.io/js/script.js"></script>
+<script>
+  /* Clarity loads from the site's own settings (scripts/site-settings.js). */
+  (function () {
+    'use strict';
+    var clarityId = window.__siteSettings__ && window.__siteSettings__.analyticsTags && window.__siteSettings__.analyticsTags.clarity;
+    if (!clarityId) { return; }
+    var s = document.createElement('script');
+    s.src = 'https://www.clarity.ms/tag/' + clarityId;
+    s.async = true;
+    document.head.appendChild(s);
+  })();
+</script>
+<script src="/scripts/site-events.js"></script>
+<script>
+  /* Events go through the site's one helper (window.siteEvents.record) at
+     the moment each happens; key events are never reported on page load. */
+  (function () {
+    'use strict';
+    function send(name, props) {
+      if (window.siteEvents && typeof window.siteEvents.record === 'function') {
+        window.siteEvents.record(name, props || {});
+      }
+    }
+    /* page_view: once, when the page is viewed. */
+    function pageView() {
+      var nav = (performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null) || {};
+      var ref = document.referrer || '';
+      var same = false;
+      if (ref) { try { same = new URL(ref, location.href).origin === location.origin; } catch (e) {} }
+      var props = {};
+      if ((!ref || !same) && nav.type !== 'reload') {
+        props.entrance = true;
+        if (ref && !same) { try { props.referrer = new URL(ref).hostname; } catch (e) {} }
+      }
+      try { var u = new URL(location.href).searchParams.get('utm_source'); if (u) { props.utm_source = u; } } catch (e) {}
+      send('page_view', props);
+    }
+    /* checkout: when a checkout action happens (a buy/upgrade press or the
+       selling funnel's CTA) — at the moment of the press, never on page
+       load; quiet on this site, which sells no plan. */
+    document.addEventListener('click', function (ev) {
+      var el = ev.target && ev.target.closest
+        ? ev.target.closest('[data-shipsite-cta],a[href*="/api/pay/checkout"],a[href*="/pricing"]')
+        : null;
+      if (el) { send('checkout', {}); }
+    });
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', pageView); }
+    else { pageView(); }
+  })();
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <p class="brand"><a href="/">Soundboard</a></p>
+    <nav class="scene-nav" aria-label="Browse by category">
+      <a href="/categories/meme/">Meme</a>
+      <a href="/categories/funny/">Funny</a>
+      <a href="/categories/discord/">Discord</a>
+      <a href="/categories/gaming/">Gaming</a>
+      <a href="/categories/classroom/">Classroom</a>
+      <a href="/categories/horror/">Horror</a>
+      <a href="/discord-soundboard/">Discord guide</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="breadcrumb"><a href="/">Home</a> / <a href="/categories/">Categories</a> / Classroom</p>
+      <h1>Classroom Sounds</h1>
+      <p class="hero-sub">Correct ding, wrong buzzer, school bell and attention chime. Tap a pad to play it instantly, or open a sound page to download the MP3 and copy a share link.</p>
+      <ul id="board-list" class="board-list">
+          <li class="board-item" data-scene="classroom">
+            <button type="button" class="board-btn" data-play-sound="ding" aria-label="Play Correct Ding">
+              <span class="board-name">▶ Correct Ding</span>
+              <span class="board-meta">1.1 s · ding correct right answer quiz bell</span>
+            </button>
+            <a class="board-link" href="/sounds/ding/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="classroom">
+            <button type="button" class="board-btn" data-play-sound="buzzer" aria-label="Play Wrong Buzzer">
+              <span class="board-name">▶ Wrong Buzzer</span>
+              <span class="board-meta">1.1 s · buzzer wrong answer error game show quiz</span>
+            </button>
+            <a class="board-link" href="/sounds/buzzer/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="classroom">
+            <button type="button" class="board-btn" data-play-sound="school-bell" aria-label="Play School Bell">
+              <span class="board-name">▶ School Bell</span>
+              <span class="board-meta">2.5 s · school bell ring class dismissed lesson</span>
+            </button>
+            <a class="board-link" href="/sounds/school-bell/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="classroom">
+            <button type="button" class="board-btn" data-play-sound="doorbell" aria-label="Play Doorbell">
+              <span class="board-name">▶ Doorbell</span>
+              <span class="board-meta">1.5 s · doorbell ding dong door visitor home</span>
+            </button>
+            <a class="board-link" href="/sounds/doorbell/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="classroom">
+            <button type="button" class="board-btn" data-play-sound="alarm-clock" aria-label="Play Alarm Clock">
+              <span class="board-name">▶ Alarm Clock</span>
+              <span class="board-meta">1.7 s · alarm clock beeping wake up timer alert</span>
+            </button>
+            <a class="board-link" href="/sounds/alarm-clock/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="classroom">
+            <button type="button" class="board-btn" data-play-sound="attention-chime" aria-label="Play Attention Chime">
+              <span class="board-name">▶ Attention Chime</span>
+              <span class="board-meta">1.5 s · attention chime teacher quiet please listen</span>
+            </button>
+            <a class="board-link" href="/sounds/attention-chime/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="classroom">
+            <button type="button" class="board-btn" data-play-sound="quiz-winner" aria-label="Play Quiz Winner">
+              <span class="board-name">▶ Quiz Winner</span>
+              <span class="board-meta">1.6 s · winner quiz correct jingle prize champion</span>
+            </button>
+            <a class="board-link" href="/sounds/quiz-winner/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="classroom">
+            <button type="button" class="board-btn" data-play-sound="chalk-squeak" aria-label="Play Chalk Squeak">
+              <span class="board-name">▶ Chalk Squeak</span>
+              <span class="board-meta">0.8 s · chalk squeak blackboard nails scratch teacher</span>
+            </button>
+            <a class="board-link" href="/sounds/chalk-squeak/">Open sound page ↗</a>
+          </li>
+      </ul>
+      <p class="muted">More categories: <a href="/categories/meme/">Meme Sounds</a> · <a href="/categories/funny/">Funny Sounds</a> · <a href="/categories/discord/">Discord Sounds</a> · <a href="/categories/gaming/">Gaming Sounds</a> · <a href="/categories/horror/">Horror Sounds</a> · <a href="/categories/">All categories</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="/">Soundboard</a> · <a href="/categories/">Categories</a> · <a href="/discord-soundboard/">Discord guide</a> · <a href="/legal/">Legal &amp; licensing</a> · <a href="/contact/">Contact</a></p>
+    <p><button type="button" class="btn btn-ghost" data-copy-link>Copy share link for this page</button></p>
+    <p class="muted">Every sound on this site is an original synthesized effect. Source and license details are listed on each sound page.</p>
+  </footer>
+
+  <script src="/assets/catalog.js"></script>
+  <script src="/scripts/soundboard.js"></script>
+</body>
+</html>

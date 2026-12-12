@@ -2,10 +2,16 @@
    Soundboard shared runtime — native JavaScript only.
    No build step, no CDN, no third-party runtime.
    - T()/N(): Web Audio synthesis helpers used by assets/catalog.js
-   - search: matches sound name, 梗说明 (description) and tags,
-     results link to /sounds/<slug>/ landing pages
+     (also exposed as window.T / window.N, which the catalog's
+     play() functions call)
+   - board pads and shelf cards: [data-play-sound] plays on tap
+   - search: matches sound name, description and tags, results
+     link to /sounds/<id>/ landing pages
+   - shelves: Trending = top 10 by pop, New this week = 8 most
+     recently added (by added date)
    - share link copy for any [data-copy-link] button
-   - event recording: 「用了工具」 on first use, 「拿到结果」 on play/save
+   - event recording: first use and successful play/save, reported
+     under the platform's funnel event names (kept verbatim below)
    ================================================================ */
 (function () {
   'use strict';
@@ -23,9 +29,10 @@
     return sharedCtx;
   }
 
-  /* T(): one oscillator note with optional pitch glide. */
+  /* T(): one oscillator note with optional pitch glide.
+     opts.at is an offset in seconds from now. */
   function T(c, o, opts) {
-    var at = opts.at || 0;
+    var at = c.currentTime + (opts.at || 0);
     var osc = c.createOscillator();
     var gain = c.createGain();
     osc.type = opts.type || 'sine';
@@ -48,9 +55,10 @@
     osc.stop(at + opts.dur + 0.05);
   }
 
-  /* N(): filtered noise burst with optional frequency sweep. */
+  /* N(): filtered noise burst with optional frequency sweep.
+     opts.at is an offset in seconds from now. */
   function N(c, o, opts) {
-    var at = opts.at || 0;
+    var at = c.currentTime + (opts.at || 0);
     var dur = opts.dur;
     var sr = c.sampleRate;
     var buf = c.createBuffer(1, Math.max(1, Math.ceil(dur * sr)), sr);
@@ -77,6 +85,10 @@
     src.stop(at + dur + 0.05);
   }
 
+  /* The catalog's play() functions call bare T()/N(). */
+  window.T = T;
+  window.N = N;
+
   /* Play one catalog sound into the shared AudioContext destination. */
   function playSound(sound) {
     var c = audioCtx();
@@ -85,13 +97,23 @@
     markResultGot(sound.slug || sound.id, 'play');
   }
 
+  function findSound(id) {
+    if (typeof SOUNDS === 'undefined' || !Array.isArray(SOUNDS)) { return null; }
+    for (var i = 0; i < SOUNDS.length; i++) {
+      if (SOUNDS[i].id === id) { return SOUNDS[i]; }
+    }
+    return null;
+  }
+
   /* ---------- Event recording (data layer) ---------- */
-  /* 「用了工具」 fires when a visitor first uses the soundboard;
-     「拿到结果」 fires when a visitor successfully plays or saves a sound.
-     Events go through the site data layer when one exists
-     (window.recordEvent / window.dataLayer); otherwise they are kept in a
-     local queue so nothing is lost. Playback, download and share paths are
-     left untouched. */
+  /* The first-use event fires when a visitor first uses the
+     soundboard; the result event fires when a visitor successfully
+     plays or saves a sound. Event names are the platform funnel
+     convention and are kept verbatim. Events go through the site
+     data layer when one exists (window.recordEvent /
+     window.dataLayer); otherwise they are kept in a local queue so
+     nothing is lost. Playback, download and share paths are left
+     untouched. */
   var EVENT_USED_TOOL = '用了工具';
   var EVENT_GOT_RESULT = '拿到结果';
   var EVENT_QUEUE_KEY = 'soundboard-events';
@@ -125,7 +147,7 @@
     });
   }
 
-  /* 「用了工具」 fires once per session, on first use of the soundboard. */
+  /* First use fires once per session. */
   function markToolUsed(reason) {
     try {
       if (window.sessionStorage.getItem('soundboard:used-tool')) { return; }
@@ -134,12 +156,20 @@
     recordSoundboardEvent(EVENT_USED_TOOL, { reason: reason });
   }
 
-  /* 「拿到结果」 fires when a visitor successfully plays or saves a sound. */
+  /* Result fires when a visitor successfully plays or saves a sound. */
   function markResultGot(slug, action) {
     recordSoundboardEvent(EVENT_GOT_RESULT, { sound: slug || null, action: action });
   }
 
-  /* ---------- Search ---------- */
+  /* task_start goes through the site's one event helper at the
+     moment the sound action begins. */
+  function markTaskStart(slug) {
+    if (window.siteEvents && typeof window.siteEvents.record === 'function') {
+      window.siteEvents.record('task_start', { sound: slug || null });
+    }
+  }
+
+  /* ---------- Search & shelves ---------- */
   function normalize(s) { return String(s).toLowerCase(); }
 
   function matchSound(sound, query) {
@@ -147,6 +177,7 @@
     if (!q) { return false; }
     if (normalize(sound.name).indexOf(q) !== -1) { return true; }
     if (sound.description && normalize(sound.description).indexOf(q) !== -1) { return true; }
+    if (sound.cat && normalize(sound.cat).indexOf(q) !== -1) { return true; }
     var tags = Array.isArray(sound.tags) ? sound.tags : String(sound.tags || '').split(/\s+/);
     for (var i = 0; i < tags.length; i++) {
       if (tags[i] && normalize(tags[i]).indexOf(q) !== -1) { return true; }
@@ -160,23 +191,30 @@
 
   function durationLabel(s) {
     var d = Number(s.dur) || 0;
-    return d >= 60 ? Math.floor(d / 60) + ' 分 ' + Math.round(d % 60) + ' 秒' : d.toFixed(1) + ' 秒';
+    return d >= 60 ? Math.floor(d / 60) + 'm ' + Math.round(d % 60) + 's' : d.toFixed(1) + ' s';
   }
 
   function soundCard(sound) {
     var li = document.createElement('li');
-    var a = document.createElement('a');
-    a.className = 'sound-card';
-    a.href = '/sounds/' + sound.id + '/';
-    var name = document.createElement('span');
-    name.className = 'sound-name';
-    name.textContent = sound.name;
+    var card = document.createElement('div');
+    card.className = 'sound-card';
+    var play = document.createElement('button');
+    play.type = 'button';
+    play.className = 'sound-play';
+    play.setAttribute('data-play-sound', sound.id);
+    play.setAttribute('aria-label', 'Play ' + sound.name);
+    play.textContent = '▶ ' + sound.name;
     var meta = document.createElement('span');
     meta.className = 'sound-meta';
     meta.textContent = durationLabel(sound) + ' · ' + String(sound.tags || '');
-    a.appendChild(name);
-    a.appendChild(meta);
-    li.appendChild(a);
+    var open = document.createElement('a');
+    open.className = 'sound-open';
+    open.href = '/sounds/' + sound.id + '/';
+    open.textContent = 'Open sound page ↗';
+    card.appendChild(play);
+    card.appendChild(meta);
+    card.appendChild(open);
+    li.appendChild(card);
     return li;
   }
 
@@ -189,6 +227,7 @@
   function runSearch(input) {
     var status = document.getElementById('search-status');
     var results = document.getElementById('search-results');
+    if (!results) { return; }
     var query = input.value.trim();
     if (!query) {
       results.hidden = true;
@@ -200,21 +239,31 @@
       if (matchSound(SOUNDS[i], query)) { matches.push(SOUNDS[i]); }
     }
     if (status) {
-      status.textContent = '找到 ' + matches.length + ' 个声音：';
+      status.textContent = matches.length === 1
+        ? 'Found 1 sound:'
+        : 'Found ' + matches.length + ' sounds:';
       status.hidden = matches.length === 0;
     }
     renderList(results, matches);
   }
 
+  /* Trending = top 10 by pop; New this week = 8 most recently added. */
   function renderShelves() {
-    var trending = document.getElementById('trending-list');
-    var fresh = document.getElementById('new-list');
+    if (typeof SOUNDS === 'undefined' || !Array.isArray(SOUNDS) || !SOUNDS.length) { return; }
+    var trending = document.getElementById('trending-board') || document.getElementById('trending-list');
+    var fresh = document.getElementById('fresh-board') || document.getElementById('new-list');
     if (trending) {
-      renderList(trending, SOUNDS.filter(function (s) { return s.featured; }));
+      renderList(trending, SOUNDS.slice()
+        .sort(function (a, b) { return (Number(b.pop) || 0) - (Number(a.pop) || 0); })
+        .slice(0, 10));
     }
     if (fresh) {
-      renderList(fresh, SOUNDS.filter(function (s) { return s.newThisWeek; })
-        .sort(function (a, b) { return String(b.added).localeCompare(String(a.added)); }));
+      renderList(fresh, SOUNDS.slice()
+        .sort(function (a, b) {
+          return String(b.added).localeCompare(String(a.added)) ||
+            (Number(b.pop) || 0) - (Number(a.pop) || 0);
+        })
+        .slice(0, 8));
     }
   }
 
@@ -241,10 +290,10 @@
     });
   }
 
-  function flashButton(btn, message, restore) {
+  function flashButton(btn, message) {
     var original = btn.textContent;
     btn.textContent = message;
-    setTimeout(function () { btn.textContent = restore || original; }, 2000);
+    setTimeout(function () { btn.textContent = original; }, 2000);
   }
 
   document.addEventListener('click', function (ev) {
@@ -254,10 +303,24 @@
     ev.preventDefault();
     var url = btn.getAttribute('data-share-url') || window.location.href;
     copyText(url).then(function () {
-      flashButton(btn, '已复制 ✓', '复制本页分享链接');
+      flashButton(btn, 'Copied ✓');
     }, function () {
-      flashButton(btn, '复制失败，请手动复制地址栏链接', null);
+      flashButton(btn, 'Copy failed — copy the address bar link');
     });
+  });
+
+  /* ---------- Click-to-play pads & cards ---------- */
+  document.addEventListener('click', function (ev) {
+    var target = ev.target;
+    var btn = target && target.closest ? target.closest('[data-play-sound]') : null;
+    if (!btn) { return; }
+    var sound = findSound(btn.getAttribute('data-play-sound'));
+    if (!sound) { return; }
+    markToolUsed('play');
+    markTaskStart(sound.id);
+    playSound(sound);
+    btn.classList.add('is-playing');
+    setTimeout(function () { btn.classList.remove('is-playing'); }, 500);
   });
 
   /* ---------- Boot ---------- */
@@ -279,12 +342,12 @@
     }
   });
 
-  /* Record 「用了工具」/「拿到结果」 without touching the existing
+  /* Record first-use / result without touching the existing
      play/download/share handlers, URLs or behavior. */
   document.addEventListener('click', function (ev) {
     var target = ev.target;
     if (!target || !target.closest) { return; }
-    var card = target.closest('.sound-card');
+    var card = target.closest('.sound-card, .board-link, .scene-card');
     if (card) {
       markToolUsed('browse');
       return;
@@ -300,6 +363,8 @@
     T: T,
     N: N,
     playSound: playSound,
-    matchSound: matchSound
+    matchSound: matchSound,
+    markToolUsed: markToolUsed,
+    markResultGot: markResultGot
   };
 })();

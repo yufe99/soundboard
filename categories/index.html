@@ -1,11 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>声音分类 · Soundboard</title>
-<meta name="description" content="Soundboard 声音分类总览：按 Discord 语音、TikTok、直播、剪辑与经典梗分类浏览全部 meme 声音素材，每个声音均可在线播放、下载 MP3 并复制分享链接。">
-<link rel="stylesheet" href="/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sound Categories — Soundboard</title>
+  <meta name="description" content="Browse all 56 sounds by category: meme, funny, Discord, gaming, classroom and horror. Every sound plays instantly and downloads as MP3, no signup.">
+  <link rel="canonical" href="https://soundboard.guru/categories/">
+  <meta property="og:title" content="Sound Categories — Soundboard">
+  <meta property="og:description" content="Browse all 56 sounds by category: meme, funny, Discord, gaming, classroom and horror. Every sound plays instantly and downloads as MP3, no signup.">
+  <meta property="og:url" content="https://soundboard.guru/categories/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/styles.css">
 <script src="/scripts/site-settings.js"></script>
 <script defer data-domain="soundboard.guru" src="https://plausible.shipsolo.io/js/script.js"></script>
 <script>
@@ -60,63 +65,45 @@
 </script>
 </head>
 <body>
-<a class="skip-link" href="#main">跳到主要内容</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="site-header">
-  <p class="brand"><a href="/">Soundboard</a></p>
-  <nav class="scene-nav" aria-label="场景导航">
-    <a href="/discord/">Discord</a>
-    <a href="/tiktok/">TikTok</a>
-    <a href="/streaming/">直播</a>
-    <a href="/editing/">剪辑</a>
-    <a href="/categories/classic-memes/">经典梗</a>
-  </nav>
-</header>
+  <header class="site-header">
+    <p class="brand"><a href="/">Soundboard</a></p>
+    <nav class="scene-nav" aria-label="Browse by category">
+      <a href="/categories/meme/">Meme</a>
+      <a href="/categories/funny/">Funny</a>
+      <a href="/categories/discord/">Discord</a>
+      <a href="/categories/gaming/">Gaming</a>
+      <a href="/categories/classroom/">Classroom</a>
+      <a href="/categories/horror/">Horror</a>
+      <a href="/discord-soundboard/">Discord guide</a>
+    </nav>
+  </header>
 
-<main id="main">
-<section class="hero">
-  <h1>声音分类</h1>
-  <p class="hero-sub">按使用场景浏览 Soundboard 的 meme 声音素材。每个分类下列出该场景的全部声音，点击任意声音进入落地页，即可一键播放、下载 MP3 或复制分享链接。</p>
-  <form class="search-form" action="/" method="get">
-    <input type="search" name="q" placeholder="搜索声音名称、梗说明或标签…" aria-label="搜索声音">
-    <button class="btn" type="submit">搜索</button>
-  </form>
-</section>
+  <main id="main">
+    <section class="hero">
+      <p class="breadcrumb"><a href="/">Home</a> / Categories</p>
+      <h1>Sound categories</h1>
+      <p class="hero-sub">All 56 sounds, grouped into six categories. Pick a category to play its sounds or download MP3 files for Discord, streams and edits.</p>
+      <ul class="scene-grid">
+        <li><a class="scene-card" href="/categories/meme/"><strong>Meme Sounds</strong><span>Airhorn, vine boom, bruh and other instant-play meme effects. (10 sounds)</span></a></li>
+        <li><a class="scene-card" href="/categories/funny/"><strong>Funny Sounds</strong><span>Applause, laugh track, crickets and cartoon comedy effects. (10 sounds)</span></a></li>
+        <li><a class="scene-card" href="/categories/discord/"><strong>Discord Sounds</strong><span>Pings, voice join and leave chimes, mute blips and call rings. (10 sounds)</span></a></li>
+        <li><a class="scene-card" href="/categories/gaming/"><strong>Gaming Sounds</strong><span>Coin, power-up, game over, victory fanfare and retro effects. (10 sounds)</span></a></li>
+        <li><a class="scene-card" href="/categories/classroom/"><strong>Classroom Sounds</strong><span>Correct ding, wrong buzzer, school bell and attention chime. (8 sounds)</span></a></li>
+        <li><a class="scene-card" href="/categories/horror/"><strong>Horror Sounds</strong><span>Thunder, heartbeat, evil laugh, jumpscare sting and ghost wail. (8 sounds)</span></a></li>
+      </ul>
+      <p class="muted">Looking for Discord in particular? Start with the <a href="/discord-soundboard/">Discord soundboard guide</a> or the <a href="/categories/discord/">Discord sounds</a> category.</p>
+    </section>
+  </main>
 
-<section class="section">
-  <h2>分类入口</h2>
-  <ul class="scene-grid">
-    <li><a class="scene-card" href="/categories/discord/"><strong>Discord 语音</strong><span>语音聊天里的搞笑秒回素材</span></a></li>
-    <li><a class="scene-card" href="/categories/tiktok/"><strong>TikTok 剪辑</strong><span>转场与强调笑点的音效</span></a></li>
-    <li><a class="scene-card" href="/categories/streaming/"><strong>直播</strong><span>raid 警报与高光欢呼</span></a></li>
-    <li><a class="scene-card" href="/categories/editing/"><strong>剪辑</strong><span>Whoosh 转场与 Zoom 推进</span></a></li>
-    <li><a class="scene-card" href="/categories/classic-memes/"><strong>经典梗</strong><span>Pepe、Doge 等表情包音效</span></a></li>
-  </ul>
-</section>
+  <footer class="site-footer">
+    <p><a href="/">Soundboard</a> · <a href="/categories/">Categories</a> · <a href="/discord-soundboard/">Discord guide</a> · <a href="/legal/">Legal &amp; licensing</a> · <a href="/contact/">Contact</a></p>
+    <p><button type="button" class="btn btn-ghost" data-copy-link>Copy share link for this page</button></p>
+    <p class="muted">Every sound on this site is an original synthesized effect. Source and license details are listed on each sound page.</p>
+  </footer>
 
-<section class="section">
-  <h2>全部声音</h2>
-  <ul class="sound-list">
-    <li><a class="sound-card" href="/sounds/discord-haha/"><span class="sound-name">Discord Haha</span><span class="sound-meta">1.8 秒 · discord voice funny laugh</span><span class="sound-meta">Discord 语音聊天里的一声短促 Haha!，适合在队友做出搞笑操作时秒回。</span></a></li>
-    <li><a class="sound-card" href="/sounds/discord-bruh/"><span class="sound-name">Discord Bruh</span><span class="sound-meta">1.2 秒 · discord voice funny reaction</span><span class="sound-meta">Discord 语音里的一声无奈 Bruh，适合对离谱操作做出 deadpan 反应。</span></a></li>
-    <li><a class="sound-card" href="/sounds/tiktok-ding/"><span class="sound-name">TikTok Ding</span><span class="sound-meta">0.9 秒 · tiktok edit chime transition</span><span class="sound-meta">TikTok 剪辑里的一声清脆 Ding，常用于强调笑点或转场落点。</span></a></li>
-    <li><a class="sound-card" href="/sounds/tiktok-whoosh/"><span class="sound-name">TikTok Whoosh</span><span class="sound-meta">1.4 秒 · tiktok edit whoosh transition</span><span class="sound-meta">TikTok 转场用的 Whoosh 风声，适合快速切换画面时铺底。</span></a></li>
-    <li><a class="sound-card" href="/sounds/streaming-raid/"><span class="sound-name">Streaming Raid</span><span class="sound-meta">1.6 秒 · streaming alert hype raid</span><span class="sound-meta">直播间被raid时的一声 Raid! 警报，用于提示主播与观众刷进来的热度。</span></a></li>
-    <li><a class="sound-card" href="/sounds/streaming-hype/"><span class="sound-name">Streaming Hype</span><span class="sound-meta">1.5 秒 · streaming hype cheer reaction</span><span class="sound-meta">直播间高光时刻的一声 Hype! 欢呼，适合击杀或翻盘时使用。</span></a></li>
-    <li><a class="sound-card" href="/sounds/editing-whoosh/"><span class="sound-name">Editing Whoosh</span><span class="sound-meta">1.1 秒 · editing transition whoosh sfx</span><span class="sound-meta">剪辑软件里常用的快速 Whoosh 转场声，适合动作片段衔接。</span></a></li>
-    <li><a class="sound-card" href="/sounds/editing-zoom/"><span class="sound-name">Editing Zoom</span><span class="sound-meta">0.8 秒 · editing zoom sfx transition</span><span class="sound-meta">剪辑里的 Zoom 推进音效，适合在特写或强调画面时使用。</span></a></li>
-    <li><a class="sound-card" href="/sounds/classic-pepe-laugh/"><span class="sound-name">Classic Pepe Laugh</span><span class="sound-meta">2.0 秒 · classic meme pepe laugh</span><span class="sound-meta">经典 Pepe 梗风格的笑声，适用于表情包语境下的轻松互动。</span></a></li>
-    <li><a class="sound-card" href="/sounds/classic-doge/"><span class="sound-name">Classic Doge</span><span class="sound-meta">1.3 秒 · classic meme doge wow</span><span class="sound-meta">Doge 梗风格的 such wow 音效，用于表达夸张惊讶或调侃。</span></a></li>
-  </ul>
-</section>
-</main>
-
-<footer class="site-footer">
-  <p>Soundboard — 免费 meme 声音素材站。</p>
-  <p><a href="/legal/">法务与许可</a> · <a href="/contact/">联系我们</a></p>
-</footer>
-
-<script src="/assets/catalog.js"></script>
-<script src="/scripts/soundboard.js"></script>
+  <script src="/assets/catalog.js"></script>
+  <script src="/scripts/soundboard.js"></script>
 </body>
 </html>

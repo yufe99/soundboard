@@ -1,24 +1,33 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Soundboard 全站静态校验器（仅依赖 Python 标准库）。
+"""Soundboard static site validator (Python standard library only).
 
-校验项：
-  1. 可索引页面覆盖：首页、四个场景页、分类页、全部声音落地页、法务页、联系页；
-  2. 每个可索引页面有唯一 title 与 meta description；声音落地页必须有指向
-     https://soundboard.guru/sounds/<slug>/ 的 canonical，其余页面 canonical
-     （如存在）必须使用站点绝对 URL；
-  3. 声音落地页与 data/sounds.json 一一对应：包含播放、下载 MP3、可复制分享链接，
-     并展示来源、许可类型、署名要求与署名文本；
-  4. 场景页与分类页覆盖各自场景的声音集合，且不串场；
-  5. data/sounds.json 每个条目在 docs/shipsite/changes/soundboard-attribution.md
-     中有来源、许可类型与署名记录；
-  6. robots.txt 允许抓取全站并声明 sitemap.xml；sitemap.xml 覆盖全部可索引页面，
-     使用 soundboard.guru 绝对 URL 且无重复；
-  7. 拒绝竞品对比、最优/领先/唯一/低价等绝对化营销措辞与未经核实的流量数字；
-  8. 页面不依赖第三方 CDN、包管理器或服务端渲染即可提供搜索、播放与下载。
+Checks:
+  1. Indexable page coverage: home, categories index, the six
+     category pages, the Discord guide, legal, contact, and every
+     sound landing page;
+  2. Every indexable page has a unique title and meta description;
+     sound pages carry a canonical pointing at
+     https://soundboard.guru/sounds/<slug>/, other canonicals use
+     absolute site URLs;
+  3. Sound landing pages match data/sounds.json one to one: audio
+     player, MP3 download, copyable share link, and the source /
+     license / attribution record;
+  4. Category pages (and the Discord guide) list exactly their own
+     category's sounds, no cross-category leakage;
+  5. Every data/sounds.json entry has a source, license and
+     attribution record in
+     docs/shipsite/changes/soundboard-attribution.md;
+  6. robots.txt allows crawling and declares the sitemap;
+     sitemap.xml covers exactly the indexable pages with absolute
+     soundboard.guru URLs and no duplicates;
+  7. No absolute marketing claims or unverified traffic numbers;
+  8. Pages need no third-party CDN, package manager or server
+     rendering for search, playback and download (the site's own
+     analytics scripts are allowlisted).
 
-用法：python3 scripts/validate-site.py
-退出码：0 通过，1 失败。
+Usage: python3 scripts/validate-site.py
+Exit code: 0 pass, 1 fail.
 """
 
 import json
@@ -31,14 +40,11 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE_URL = "https://soundboard.guru"
 ATTRIBUTION_DOC = "docs/shipsite/changes/soundboard-attribution.md"
 
-SCENES = ("discord", "tiktok", "streaming", "editing")
-SCENE_PAGES = {
-    "discord": "discord/index.html",
-    "tiktok": "tiktok/index.html",
-    "streaming": "streaming/index.html",
-    "editing": "editing/index.html",
-    "classic": "categories/classic-memes/index.html",
-}
+CATEGORIES = ("meme", "funny", "discord", "gaming", "classroom", "horror")
+# Page -> category it must cover exactly. The Discord guide lists the
+# discord category; each category page lists its own category.
+CATEGORY_PAGES = {("categories/%s/index.html" % c): c for c in CATEGORIES}
+CATEGORY_PAGES["discord-soundboard/index.html"] = "discord"
 
 errors = []
 
@@ -50,7 +56,7 @@ def error(message):
 def read_text(rel):
     path = ROOT / rel
     if not path.is_file():
-        error("缺少文件: %s" % rel)
+        error("missing file: %s" % rel)
         return None
     return path.read_text(encoding="utf-8")
 
@@ -61,23 +67,20 @@ CANON_RE = re.compile(r'<link\s+rel="canonical"\s+href="([^"]*)"', re.I)
 HREF_RE = re.compile(r'href="([^"]+)"')
 SOUND_LINK_RE = re.compile(r'href="(/sounds/([^/]+)/)"')
 
-BANNED_ABSOLUTE = (
-    ["最优", "最好", "最佳", "领先", "唯一", "低价", "最便宜", "顶级",
-     "首选", "之王", "全网第一", "行业第一", "史上第一"]
-    + [r"\bno\.?\s?1\b", r"\bnumber\s?one\b", r"\btop\s?1\b", r"#1",
-       r"\bbest\b", r"\bleading\b", r"\bcheapest\b"]
-)
-BANNED_COMPARE = (
-    ["竞品", "对比", "优于", "胜过", "碾压", "吊打", "完爆", "秒杀"]
-    + [r"\bbetter\s?than\b", r"\bcompares?\b"]
-)
+BANNED_ABSOLUTE = [
+    r"\bno\.?\s?1\b", r"\bnumber\s?one\b", r"\btop\s?1\b", r"#1",
+    r"\bbest\b", r"\bleading\b", r"\bcheapest\b",
+]
+BANNED_COMPARE = [r"\bbetter\s?than\b", r"\bcompares?\b"]
 TRAFFIC_RE = re.compile(
-    r"\d[\d,.]*\s*[万亿]?\s*次?\s*(?:搜索|流量|访问|月活|点击|下载|用户)"
-    r"|(?:搜索量|流量|月活|访问量|下载量|用户数|播放量)\s*[:：]?\s*\d"
-    r"|\d[\d,.]*\s*[万亿]\s*\+"
+    r"\d[\d,.]*\s*(?:monthly|daily)?\s*(?:searches|visits|downloads|users|plays)\b"
+    r"|(?:search volume|monthly traffic|pageviews?)\s*[:：]?\s*\d",
+    re.I,
 )
 ASSET_TAG_RE = re.compile(r"<(script|audio|img|source|link)\b[^>]*>", re.I)
 SRC_HREF_RE = re.compile(r'\b(?:src|href)="(https?://[^"]+)"', re.I)
+# The site's own analytics endpoints are not a CDN dependency.
+ANALYTICS_ALLOWLIST = ("https://plausible.shipsolo.io/", "https://www.clarity.ms/")
 CDN_HINTS = ("cdn", "unpkg", "jsdelivr", "cdnjs", "googleapis", "npmjs",
              "node_modules", "require(", "import ", "__NEXT_DATA__", "_next/")
 
@@ -85,7 +88,7 @@ CDN_HINTS = ("cdn", "unpkg", "jsdelivr", "cdnjs", "googleapis", "npmjs",
 def page_url(rel):
     if rel == "index.html":
         return BASE_URL + "/"
-    return BASE_URL + "/" + rel[: -len("index.html")] + "/"
+    return BASE_URL + "/" + rel[: -len("index.html")]
 
 
 def url_to_page(url):
@@ -100,14 +103,17 @@ def url_to_page(url):
 
 def collect_pages():
     pages = {}
-    for rel in ["index.html"] + list(SCENE_PAGES.values()) + ["legal/index.html", "contact/index.html"]:
+    fixed = ["index.html", "categories/index.html",
+             "discord-soundboard/index.html",
+             "legal/index.html", "contact/index.html"]
+    for rel in fixed + list(CATEGORY_PAGES):
         text = read_text(rel)
         if text is not None:
             pages[rel] = text
     for base in ("categories", "sounds"):
         directory = ROOT / base
         if not directory.is_dir():
-            error("缺少目录: %s/" % base)
+            error("missing directory: %s/" % base)
             continue
         for path in sorted(directory.glob("*/index.html")):
             rel = path.relative_to(ROOT).as_posix()
@@ -121,24 +127,24 @@ def check_unique_meta(pages):
     for rel, text in pages.items():
         m = TITLE_RE.search(text)
         if not m:
-            error("%s 缺少 <title>" % rel)
+            error("%s missing <title>" % rel)
         else:
             title = m.group(1).strip()
             if not title:
-                error("%s 的 title 为空" % rel)
+                error("%s has an empty title" % rel)
             elif title in seen_titles:
-                error("title 重复: %s（%s 与 %s）" % (title, seen_titles[title], rel))
+                error("duplicate title: %s (%s and %s)" % (title, seen_titles[title], rel))
             else:
                 seen_titles[title] = rel
         d = DESC_RE.search(text)
         if not d:
-            error("%s 缺少 meta description" % rel)
+            error("%s missing meta description" % rel)
         else:
             desc = d.group(1).strip()
             if not desc:
-                error("%s 的 meta description 为空" % rel)
+                error("%s has an empty meta description" % rel)
             elif desc in seen_descs:
-                error("meta description 重复: %s（%s 与 %s）" % (desc, seen_descs[desc], rel))
+                error("duplicate meta description: %s (%s and %s)" % (desc, seen_descs[desc], rel))
             else:
                 seen_descs[desc] = rel
 
@@ -151,9 +157,9 @@ def check_canonical(pages):
             slug = rel.split("/")[1]
             expected = "%s/sounds/%s/" % (BASE_URL, slug)
             if canon != expected:
-                error("%s canonical 应为 %s，实际为 %r" % (rel, expected, canon))
+                error("%s canonical should be %s, got %r" % (rel, expected, canon))
         elif canon is not None and not canon.startswith(BASE_URL):
-            error("%s canonical 必须使用 %s 绝对 URL，实际为 %r" % (rel, BASE_URL, canon))
+            error("%s canonical must use an absolute %s URL, got %r" % (rel, BASE_URL, canon))
 
 
 def check_sound_pages(pages, by_slug):
@@ -163,66 +169,51 @@ def check_sound_pages(pages, by_slug):
         slug = rel.split("/")[1]
         sound = by_slug.get(slug)
         if sound is None:
-            error("%s 不在 data/sounds.json 中（多余落地页）" % rel)
+            error("%s is not in data/sounds.json (extra landing page)" % rel)
             continue
         name = sound.get("name") or slug
         if name not in text:
-            error("%s 缺少声音名 %s" % (rel, name))
+            error("%s missing sound name %s" % (rel, name))
         if not re.search(r'<audio\b[^>]*\bsrc="([^"]+\.mp3)"', text, re.I):
-            error("%s 缺少 <audio> 播放链接" % rel)
+            error("%s missing <audio> player" % rel)
         dl = re.search(r'<a\b[^>]*\bdownload\b[^>]*\bhref="([^"]+\.mp3)"', text, re.I) or \
             re.search(r'<a\b[^>]*\bhref="([^"]+\.mp3)"[^>]*\bdownload\b', text, re.I)
         if not dl:
-            error("%s 缺少「下载 MP3」链接" % rel)
+            error("%s missing MP3 download link" % rel)
         if "data-copy-link" not in text:
-            error("%s 缺少可复制的分享链接按钮" % rel)
-        for term in ("来源", "许可类型", "署名要求", "署名文本"):
+            error("%s missing copyable share link button" % rel)
+        for term in ("Source", "License", "Attribution required", "Attribution"):
             if term not in text:
-                error("%s 缺少署名信息项「%s」" % (rel, term))
+                error("%s missing attribution field %r" % (rel, term))
         if sound.get("license") and sound["license"] not in text:
-            error("%s 未展示许可类型 %s" % (rel, sound["license"]))
+            error("%s does not show license %s" % (rel, sound["license"]))
         if sound.get("attribution_text") and sound["attribution_text"] not in text:
-            error("%s 未展示署名文本" % rel)
-
-
-# 分类目录名 → 场景名：categories/<目录名>/index.html 必须映射到已知场景
-CATEGORY_SCENES = {
-    "discord": "discord",
-    "tiktok": "tiktok",
-    "streaming": "streaming",
-    "editing": "editing",
-    "classic-memes": "classic",
-}
+            error("%s does not show the attribution text" % rel)
 
 
 def check_directories(pages, sounds, by_slug):
-    # 场景页与分类页统一按「页面 → 场景」映射做覆盖与串场检查
-    scene_pages = {}
-    for scene, rel in SCENE_PAGES.items():
-        scene_pages[rel] = scene
-    for category, scene in CATEGORY_SCENES.items():
-        scene_pages["categories/%s/index.html" % category] = scene
-    for rel, scene in scene_pages.items():
+    for rel, category in CATEGORY_PAGES.items():
         text = pages.get(rel)
         if text is None:
             continue
-        scene_sounds = [s for s in sounds if scene in s.get("scenes", [])]
-        if not scene_sounds:
-            error("%s 对应的场景 %s 没有任何声音" % (rel, scene))
+        category_sounds = [s for s in sounds if category in s.get("scenes", [])]
+        if not category_sounds:
+            error("%s category %s has no sounds" % (rel, category))
             continue
-        for s in scene_sounds:
+        for s in category_sounds:
             if ("/sounds/%s/" % s["slug"]) not in text:
-                error("%s 缺少本场景声音 %s 的入口" % (rel, s["slug"]))
+                error("%s missing its category sound %s" % (rel, s["slug"]))
         for m in SOUND_LINK_RE.finditer(text):
             slug = m.group(2)
             entry = by_slug.get(slug)
             if entry is None:
-                error("%s 链接到目录外声音 %s" % (rel, slug))
-            elif scene not in entry.get("scenes", []):
-                error("%s 串场列出非本场景声音 %s" % (rel, slug))
+                error("%s links to unknown sound %s" % (rel, slug))
+            elif category not in entry.get("scenes", []):
+                error("%s lists cross-category sound %s" % (rel, slug))
     for rel in pages:
-        if rel.startswith("categories/") and rel not in scene_pages:
-            error("存在未映射到场景的分类页 %s" % rel)
+        if (rel.startswith("categories/") and rel != "categories/index.html"
+                and rel not in CATEGORY_PAGES):
+            error("category page not mapped to a category: %s" % rel)
 
 
 def check_index(pages):
@@ -230,19 +221,24 @@ def check_index(pages):
     if text is None:
         return
     if 'id="search-form"' not in text:
-        error("首页缺少站内搜索框 (#search-form)")
-    for target in ("/discord/", "/tiktok/", "/streaming/", "/editing/", "/categories/classic-memes/"):
+        error("home page missing search box (#search-form)")
+    targets = ["/categories/", "/discord-soundboard/"] + \
+        ["/categories/%s/" % c for c in CATEGORIES]
+    for target in targets:
         if target not in text:
-            error("首页缺少分类/场景入口 %s" % target)
+            error("home page missing category entry %s" % target)
     for hint in ("assets/catalog.js", "scripts/soundboard.js"):
         if hint not in text:
-            error("首页未引用本地脚本 %s（搜索、播放与下载需离线可用）" % hint)
+            error("home page does not load local script %s" % hint)
     for href in HREF_RE.findall(text):
         if not href.startswith("/") or href.startswith("//"):
             continue
+        href = href.split("#")[0]
+        if not href or "." in href.rstrip("/").rsplit("/", 1)[-1]:
+            continue  # fragment-only or a static file such as /styles.css
         target = url_to_page(href)
         if target not in pages:
-            error("首页链接 %s 指向不存在的页面 %s" % (href, target))
+            error("home page link %s points at missing page %s" % (href, target))
 
 
 def check_attribution_doc(by_slug):
@@ -251,11 +247,13 @@ def check_attribution_doc(by_slug):
         return
     for slug, sound in by_slug.items():
         if slug not in text:
-            error("署名记录 %s 缺少 slug %s" % (ATTRIBUTION_DOC, slug))
+            error("attribution record %s missing slug %s" % (ATTRIBUTION_DOC, slug))
         if sound.get("license") and sound["license"] not in text:
-            error("署名记录 %s 缺少 %s 的许可类型 %s" % (ATTRIBUTION_DOC, slug, sound["license"]))
+            error("attribution record %s missing license %s for %s"
+                  % (ATTRIBUTION_DOC, sound["license"], slug))
         if sound.get("attribution_text") and sound["attribution_text"] not in text:
-            error("署名记录 %s 缺少 %s 的署名文本" % (ATTRIBUTION_DOC, slug))
+            error("attribution record %s missing attribution text for %s"
+                  % (ATTRIBUTION_DOC, slug))
 
 
 def check_robots():
@@ -263,14 +261,14 @@ def check_robots():
     if text is None:
         return
     if not re.search(r"^\s*user-agent\s*:\s*\*\s*$", text, re.M | re.I):
-        error("robots.txt 未对任意 User-agent 开放抓取")
+        error("robots.txt does not allow all user agents")
     if re.search(r"^\s*disallow\s*:\s*/\s*$", text, re.M | re.I):
-        error("robots.txt 禁止抓取全站")
+        error("robots.txt disallows the whole site")
     m = re.search(r"^\s*sitemap\s*:\s*(\S+)\s*$", text, re.M | re.I)
     if not m:
-        error("robots.txt 未声明 Sitemap 地址")
+        error("robots.txt does not declare a sitemap")
     elif m.group(1) != BASE_URL + "/sitemap.xml":
-        error("robots.txt 声明的 Sitemap 地址错误: %s" % m.group(1))
+        error("robots.txt declares the wrong sitemap URL: %s" % m.group(1))
 
 
 def check_sitemap(expected_urls):
@@ -280,21 +278,21 @@ def check_sitemap(expected_urls):
     try:
         root = ET.fromstring(text)
     except ET.ParseError as exc:
-        error("sitemap.xml 不是合法 XML: %s" % exc)
+        error("sitemap.xml is not valid XML: %s" % exc)
         return
     locs = [el.text.strip() for el in root.iter() if el.tag == "loc" or el.tag.endswith("}loc")]
     if not locs:
-        error("sitemap.xml 没有任何 <loc> URL")
+        error("sitemap.xml has no <loc> URLs")
         return
     if len(locs) != len(set(locs)):
-        error("sitemap.xml 存在重复 URL")
+        error("sitemap.xml has duplicate URLs")
     for u in locs:
         if not u.startswith(BASE_URL + "/"):
-            error("sitemap.xml URL 必须使用 %s 绝对地址: %s" % (BASE_URL, u))
+            error("sitemap.xml URL must be an absolute %s URL: %s" % (BASE_URL, u))
     for u in sorted(expected_urls - set(locs)):
-        error("sitemap.xml 缺少页面 %s" % u)
+        error("sitemap.xml missing page %s" % u)
     for u in sorted(set(locs) - expected_urls):
-        error("sitemap.xml 包含不存在的页面 %s" % u)
+        error("sitemap.xml contains unknown page %s" % u)
 
 
 def check_copy_and_assets(pages):
@@ -302,24 +300,26 @@ def check_copy_and_assets(pages):
         for pattern in BANNED_ABSOLUTE:
             m = re.search(pattern, text, re.I)
             if m:
-                error("%s 包含绝对化营销措辞 %r" % (rel, m.group(0)))
+                error("%s contains absolute marketing claim %r" % (rel, m.group(0)))
         for pattern in BANNED_COMPARE:
             m = re.search(pattern, text, re.I)
             if m:
-                error("%s 包含竞品对比措辞 %r" % (rel, m.group(0)))
+                error("%s contains competitor-comparison wording %r" % (rel, m.group(0)))
         m = TRAFFIC_RE.search(text)
         if m:
-            error("%s 引用未经核实的流量数字 %r" % (rel, m.group(0)))
-        for m in re.finditer(r"<(script|audio|img|source|link)\b[^>]*>", text, re.I):
+            error("%s cites an unverified traffic number %r" % (rel, m.group(0)))
+        for m in ASSET_TAG_RE.finditer(text):
             tag = m.group(0)
             if re.search(r'rel="canonical"', tag, re.I):
                 continue
             am = SRC_HREF_RE.search(tag)
-            if am:
-                error("%s 引用外部资源 %s（不得依赖第三方 CDN）" % (rel, am.group(1)))
+            if am and not am.group(1).startswith(ANALYTICS_ALLOWLIST):
+                error("%s references external resource %s (no third-party CDN)"
+                      % (rel, am.group(1)))
         for hint in CDN_HINTS:
             if hint in text:
-                error("%s 出现 %r（不得依赖包管理器或服务端渲染）" % (rel, hint))
+                error("%s contains %r (no package manager or server rendering)"
+                      % (rel, hint))
 
 
 def load_catalog():
@@ -332,19 +332,21 @@ def load_catalog():
         data = json.loads(text)
         sounds = data.get("sounds", [])
     except ValueError as exc:
-        error("data/sounds.json 不是合法 JSON: %s" % exc)
+        error("data/sounds.json is not valid JSON: %s" % exc)
     for s in sounds:
         slug = s.get("slug")
         if not slug:
-            error("data/sounds.json 存在缺少 slug 的条目")
+            error("data/sounds.json has an entry without a slug")
             continue
         if slug in by_slug:
-            error("data/sounds.json slug 重复: %s" % slug)
+            error("data/sounds.json duplicate slug: %s" % slug)
             continue
         by_slug[slug] = s
-        for key in ("source_url", "license", "attribution_text", "attribution_required", "scenes"):
-            if not s.get(key):
-                error("data/sounds.json 条目 %s 缺少 %s 记录" % (slug, key))
+        for key in ("source_url", "license", "attribution_text",
+                    "attribution_required", "scenes"):
+            value = s.get(key)
+            if value is None or (isinstance(value, str) and not value.strip()):
+                error("data/sounds.json entry %s missing %s" % (slug, key))
     return sounds, by_slug
 
 
@@ -354,10 +356,11 @@ def main():
 
     for slug in by_slug:
         if ("sounds/%s/index.html" % slug) not in pages:
-            error("目录声音 %s 缺少落地页 sounds/%s/index.html" % (slug, slug))
+            error("catalog sound %s missing landing page sounds/%s/index.html"
+                  % (slug, slug))
     for rel in pages:
         if rel.startswith("sounds/") and rel.split("/")[1] not in by_slug:
-            error("%s 不在 data/sounds.json 中（目录与落地页不一一对应）" % rel)
+            error("%s is not in data/sounds.json (catalog/page mismatch)" % rel)
 
     expected_urls = {page_url(rel) for rel in pages}
 
@@ -371,14 +374,15 @@ def main():
     check_sitemap(expected_urls)
     check_copy_and_assets(pages)
 
-    print("Soundboard 全站静态校验：可索引页面 %d 个" % len(pages))
+    print("Soundboard static validation: %d indexable pages" % len(pages))
     if errors:
-        print("校验失败，共 %d 个问题：" % len(errors))
+        print("Validation failed, %d problems:" % len(errors))
         for item in errors:
             print("  - " + item)
         return 1
-    print("全部校验通过：页面覆盖、唯一 title/description、canonical、目录对应、"
-          "播放与下载链接、许可署名、robots/sitemap 覆盖与文案合规。")
+    print("All checks passed: page coverage, unique title/description, "
+          "canonicals, catalog match, playback and download links, "
+          "license attribution, robots/sitemap coverage, copy rules.")
     return 0
 
 

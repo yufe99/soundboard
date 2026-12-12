@@ -280,3 +280,85 @@ summary:focus-visible {
   .sound-card { padding: 0.75rem 0.85rem; }
   .sound-list.trending > li::before { min-width: 1.5em; }
 }
+
+/* ---------- soundboard pads (home, categories, discord guide) ---------- */
+.category-tabs {
+  list-style: none;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.category-tab {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.category-tab:hover { color: var(--text); border-color: var(--accent); }
+.category-tab.is-active { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.board-wrap { margin-top: 1.6rem; }
+.board-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.7rem;
+}
+.board-item { display: flex; flex-direction: column; gap: 0.3rem; }
+.board-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-align: left;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+.board-btn:hover { border-color: var(--accent); background: var(--panel-2); }
+.board-btn:active { transform: scale(0.99); }
+.board-btn.is-playing { border-color: var(--accent); background: var(--panel-2); }
+.board-name { font-weight: 600; }
+.board-meta { color: var(--muted); font-size: 0.85rem; }
+.board-link { font-size: 0.85rem; }
+.discord-guide { color: var(--muted); margin: 1.2rem 0 0; }
+
+/* shelf / search cards: play button + meta + landing-page link */
+.sound-play {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+}
+.sound-play:hover { color: var(--accent); }
+.sound-play.is-playing { color: var(--accent); }
+.sound-open { font-size: 0.88rem; }
+
+/* ---------- breadcrumb, FAQ, upload ---------- */
+.breadcrumb { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.8rem; }
+.faq { margin: 0; }
+.faq > div { margin: 0.7rem 0; }
+.faq dt { font-weight: 600; }
+.faq dd { margin: 0.2rem 0 0; color: var(--muted); }
+#upload-player { width: 100%; max-width: 32rem; margin-top: 0.6rem; }
+label.btn { display: inline-block; cursor: pointer; }
+
+@media (max-width: 640px) {
+  .board-list { grid-template-columns: 1fr; }
+  .category-tabs { gap: 0.35rem; }
+}

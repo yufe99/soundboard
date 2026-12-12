@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Soundboard · 在线音效板：Discord/TikTok 梗音效搜索、试听与免费下载</title>
-  <meta name="description" content="Soundboard 首页：首屏点一下即响的在线音效板，Discord/TikTok/直播/剪辑梗音效可搜索、可试听；趋势榜按热度分排 Top 10，本周新增按上架日期排，在线试听并跳转单声音落地页免费下载 MP3。">
+  <title>Soundboard — Free Online Soundboard, 56 Instant-Play Sounds</title>
+  <meta name="description" content="Free online soundboard with 56 instant-play sounds for Discord, streams, games and classrooms. Tap a pad to play, search by name or tag, and download any sound as MP3. No signup.">
   <link rel="canonical" href="https://soundboard.guru/">
-  <link rel="stylesheet" href="styles.css">
+  <meta property="og:title" content="Soundboard — Free Online Soundboard, 56 Instant-Play Sounds">
+  <meta property="og:description" content="Free online soundboard with 56 instant-play sounds for Discord, streams, games and classrooms. Tap a pad to play, search by name or tag, and download any sound as MP3. No signup.">
+  <meta property="og:url" content="https://soundboard.guru/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/styles.css">
 <script src="/scripts/site-settings.js"></script>
 <script defer data-domain="soundboard.guru" src="https://plausible.shipsolo.io/js/script.js"></script>
 <script>
@@ -22,302 +26,566 @@
   })();
 </script>
 <script src="/scripts/site-events.js"></script>
-  <style>
-    /* Homepage board extras — kept inline so index.html stays self-contained. */
-    .category-tabs {
-      list-style: none;
-      margin: 0 0 0.9rem;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .category-tab {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 0.45rem 0.9rem;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-    .category-tab:hover { color: var(--text); border-color: var(--accent); }
-    .category-tab.is-active { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
-    .board-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 0.7rem;
-    }
-    .board-item { display: flex; flex-direction: column; gap: 0.3rem; }
-    .board-btn {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-      text-align: left;
-      padding: 0.8rem 0.95rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--panel);
-      color: var(--text);
-      cursor: pointer;
-      font: inherit;
-    }
-    .board-btn:hover { border-color: var(--accent); background: var(--panel-2); }
-    .board-btn:active { transform: scale(0.99); }
-    .board-btn.is-playing { border-color: var(--accent); background: var(--panel-2); }
-    .board-name { font-weight: 600; }
-    .board-meta { color: var(--muted); font-size: 0.85rem; }
-    .board-link { font-size: 0.85rem; }
-    .discord-guide { color: var(--muted); margin: 0 0 1.2rem; }
-    .faq { margin: 0; }
-    .faq > div { margin: 0.7rem 0; }
-    .faq dt { font-weight: 600; }
-    .faq dd { margin: 0.2rem 0 0; color: var(--muted); }
-    @media (max-width: 640px) {
-      .board-list { grid-template-columns: 1fr; }
-      .category-tabs { gap: 0.35rem; }
-    }
-  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到主要内容</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <p class="brand"><a href="/">Soundboard</a></p>
-    <nav class="scene-nav" aria-label="按场景浏览">
-      <a href="/discord/">Discord 语音</a>
-      <a href="/tiktok/">TikTok</a>
-      <a href="/streaming/">直播</a>
-      <a href="/editing/">剪辑</a>
-      <a href="/categories/classic-memes/">经典梗</a>
+    <nav class="scene-nav" aria-label="Browse by category">
+      <a href="/categories/meme/">Meme</a>
+      <a href="/categories/funny/">Funny</a>
+      <a href="/categories/discord/">Discord</a>
+      <a href="/categories/gaming/">Gaming</a>
+      <a href="/categories/classroom/">Classroom</a>
+      <a href="/categories/horror/">Horror</a>
+      <a href="/discord-soundboard/">Discord guide</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero">
-      <h1>Soundboard：Discord 与 TikTok 梗音效搜索</h1>
-      <p class="hero-sub">按声音名、梗说明或标签搜索，每个声音都有独立落地页，可在线试听、下载 MP3、分享链接，并附素材来源与许可署名。</p>
+      <h1>Free online soundboard</h1>
+      <p class="hero-sub">56 meme, funny, Discord, gaming, classroom and horror sounds, synthesized live in your browser. Tap a pad to play it instantly, search by name or tag, or open a sound page to download the MP3. No signup, nothing to install.</p>
+
+      <form id="search-form" role="search" class="search-form">
+        <label class="visually-hidden" for="site-search">Search sounds by name, description or tag</label>
+        <input type="search" id="site-search" name="q" placeholder="Try airhorn, bruh, ping or buzzer" autocomplete="off">
+        <button type="submit" class="btn">Search</button>
+      </form>
+      <p id="search-status" class="search-status" hidden></p>
+      <ul id="search-results" class="sound-list" hidden></ul>
 
       <section class="board-wrap" id="board" aria-labelledby="board-title">
-        <h2 id="board-title">音效板 · 点一下即响</h2>
-        <ul id="category-tabs" class="category-tabs" role="tablist" aria-label="按分类筛选音效板">
-          <li><button type="button" class="category-tab is-active" role="tab" aria-selected="true" data-category="all">全部</button></li>
+        <h2 id="board-title">Soundboard · tap a pad to play</h2>
+        <ul id="category-tabs" class="category-tabs" role="tablist" aria-label="Filter the board by category">
+          <li><button type="button" class="category-tab is-active" role="tab" aria-selected="true" data-category="all">All</button></li>
+          <li><button type="button" class="category-tab" role="tab" aria-selected="false" data-category="meme">Meme</button></li>
+          <li><button type="button" class="category-tab" role="tab" aria-selected="false" data-category="funny">Funny</button></li>
           <li><button type="button" class="category-tab" role="tab" aria-selected="false" data-category="discord">Discord</button></li>
-          <li><button type="button" class="category-tab" role="tab" aria-selected="false" data-category="tiktok">TikTok</button></li>
-          <li><button type="button" class="category-tab" role="tab" aria-selected="false" data-category="streaming">直播</button></li>
-          <li><button type="button" class="category-tab" role="tab" aria-selected="false" data-category="editing">剪辑</button></li>
-          <li><button type="button" class="category-tab" role="tab" aria-selected="false" data-category="classic">经典梗</button></li>
+          <li><button type="button" class="category-tab" role="tab" aria-selected="false" data-category="gaming">Gaming</button></li>
+          <li><button type="button" class="category-tab" role="tab" aria-selected="false" data-category="classroom">Classroom</button></li>
+          <li><button type="button" class="category-tab" role="tab" aria-selected="false" data-category="horror">Horror</button></li>
         </ul>
         <ul id="board-list" class="board-list">
-          <li class="board-item" data-scene="discord">
-            <button type="button" class="board-btn" data-sound="discord-haha">
-              <span class="board-name">Discord Haha</span>
-              <span class="board-meta">1.8 秒 · discord voice funny laugh</span>
+          <li class="board-item" data-scene="meme">
+            <button type="button" class="board-btn" data-play-sound="airhorn" aria-label="Play Airhorn">
+              <span class="board-name">▶ Airhorn</span>
+              <span class="board-meta">1.5 s · mlg horn blast loud</span>
             </button>
-            <a class="board-link" href="/sounds/discord-haha/">打开落地页 ↗</a>
+            <a class="board-link" href="/sounds/airhorn/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="meme">
+            <button type="button" class="board-btn" data-play-sound="vine-boom" aria-label="Play Vine Boom">
+              <span class="board-name">▶ Vine Boom</span>
+              <span class="board-meta">1.7 s · boom bass deep shock reveal</span>
+            </button>
+            <a class="board-link" href="/sounds/vine-boom/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="meme">
+            <button type="button" class="board-btn" data-play-sound="bruh" aria-label="Play Bruh">
+              <span class="board-name">▶ Bruh</span>
+              <span class="board-meta">0.8 s · bruh moment fail deadpan</span>
+            </button>
+            <a class="board-link" href="/sounds/bruh/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="meme">
+            <button type="button" class="board-btn" data-play-sound="sad-trombone" aria-label="Play Sad Trombone">
+              <span class="board-name">▶ Sad Trombone</span>
+              <span class="board-meta">3.6 s · wah wah fail womp sad trombone</span>
+            </button>
+            <a class="board-link" href="/sounds/sad-trombone/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="meme">
+            <button type="button" class="board-btn" data-play-sound="record-scratch" aria-label="Play Record Scratch">
+              <span class="board-name">▶ Record Scratch</span>
+              <span class="board-meta">1.2 s · scratch dj freeze rewind vinyl</span>
+            </button>
+            <a class="board-link" href="/sounds/record-scratch/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="meme">
+            <button type="button" class="board-btn" data-play-sound="fart" aria-label="Play Fart">
+              <span class="board-name">▶ Fart</span>
+              <span class="board-meta">1.0 s · fart funny gross prank toot</span>
+            </button>
+            <a class="board-link" href="/sounds/fart/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="meme">
+            <button type="button" class="board-btn" data-play-sound="boing" aria-label="Play Cartoon Boing">
+              <span class="board-name">▶ Cartoon Boing</span>
+              <span class="board-meta">0.9 s · boing spring cartoon bounce</span>
+            </button>
+            <a class="board-link" href="/sounds/boing/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="meme">
+            <button type="button" class="board-btn" data-play-sound="dun-dun" aria-label="Play Dun Dun Duuun">
+              <span class="board-name">▶ Dun Dun Duuun</span>
+              <span class="board-meta">1.9 s · dramatic dun dun duuun shock sting</span>
+            </button>
+            <a class="board-link" href="/sounds/dun-dun/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="meme">
+            <button type="button" class="board-btn" data-play-sound="plot-twist" aria-label="Play Plot Twist Sting">
+              <span class="board-name">▶ Plot Twist Sting</span>
+              <span class="board-meta">1.3 s · sting drama suspense hit</span>
+            </button>
+            <a class="board-link" href="/sounds/plot-twist/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="meme">
+            <button type="button" class="board-btn" data-play-sound="bass-drop" aria-label="Play Bass Drop">
+              <span class="board-name">▶ Bass Drop</span>
+              <span class="board-meta">1.8 s · edm drop bass wub dubstep</span>
+            </button>
+            <a class="board-link" href="/sounds/bass-drop/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="applause" aria-label="Play Applause">
+              <span class="board-name">▶ Applause</span>
+              <span class="board-meta">3.0 s · clap applause crowd cheering ovation</span>
+            </button>
+            <a class="board-link" href="/sounds/applause/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="laugh" aria-label="Play Laugh Track">
+              <span class="board-name">▶ Laugh Track</span>
+              <span class="board-meta">2.4 s · laugh haha laughing funny sitcom</span>
+            </button>
+            <a class="board-link" href="/sounds/laugh/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="crickets" aria-label="Play Crickets">
+              <span class="board-name">▶ Crickets</span>
+              <span class="board-meta">2.8 s · crickets silence awkward joke bombed</span>
+            </button>
+            <a class="board-link" href="/sounds/crickets/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="drumroll" aria-label="Play Drumroll">
+              <span class="board-name">▶ Drumroll</span>
+              <span class="board-meta">2.4 s · drumroll suspense announcement reveal</span>
+            </button>
+            <a class="board-link" href="/sounds/drumroll/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="rimshot" aria-label="Play Rimshot">
+              <span class="board-name">▶ Rimshot</span>
+              <span class="board-meta">1.0 s · rimshot ba dum tss joke drum</span>
+            </button>
+            <a class="board-link" href="/sounds/rimshot/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="slide-whistle" aria-label="Play Slide Whistle">
+              <span class="board-name">▶ Slide Whistle</span>
+              <span class="board-meta">1.5 s · slide whistle cartoon fall up down</span>
+            </button>
+            <a class="board-link" href="/sounds/slide-whistle/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="party-horn" aria-label="Play Party Horn">
+              <span class="board-name">▶ Party Horn</span>
+              <span class="board-meta">1.2 s · party horn celebration birthday kazoo</span>
+            </button>
+            <a class="board-link" href="/sounds/party-horn/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="duck-squeak" aria-label="Play Rubber Duck">
+              <span class="board-name">▶ Rubber Duck</span>
+              <span class="board-meta">0.6 s · duck squeak rubber toy bath</span>
+            </button>
+            <a class="board-link" href="/sounds/duck-squeak/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="clown-horn" aria-label="Play Clown Horn">
+              <span class="board-name">▶ Clown Horn</span>
+              <span class="board-meta">1.0 s · clown horn honk circus awooga</span>
+            </button>
+            <a class="board-link" href="/sounds/clown-horn/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="bubble-pop" aria-label="Play Bubble Pop">
+              <span class="board-name">▶ Bubble Pop</span>
+              <span class="board-meta">0.3 s · pop bubble click blip</span>
+            </button>
+            <a class="board-link" href="/sounds/bubble-pop/">Open sound page ↗</a>
           </li>
           <li class="board-item" data-scene="discord">
-            <button type="button" class="board-btn" data-sound="discord-bruh">
-              <span class="board-name">Discord Bruh</span>
-              <span class="board-meta">1.2 秒 · discord voice funny reaction</span>
+            <button type="button" class="board-btn" data-play-sound="ping" aria-label="Play Notification Ping">
+              <span class="board-name">▶ Notification Ping</span>
+              <span class="board-meta">0.8 s · ping notification discord alert ding message</span>
             </button>
-            <a class="board-link" href="/sounds/discord-bruh/">打开落地页 ↗</a>
+            <a class="board-link" href="/sounds/ping/">Open sound page ↗</a>
           </li>
-          <li class="board-item" data-scene="tiktok">
-            <button type="button" class="board-btn" data-sound="tiktok-ding">
-              <span class="board-name">TikTok Ding</span>
-              <span class="board-meta">0.9 秒 · tiktok edit chime transition</span>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="message-pop" aria-label="Play Message Pop">
+              <span class="board-name">▶ Message Pop</span>
+              <span class="board-meta">0.4 s · message pop dm notification chat</span>
             </button>
-            <a class="board-link" href="/sounds/tiktok-ding/">打开落地页 ↗</a>
+            <a class="board-link" href="/sounds/message-pop/">Open sound page ↗</a>
           </li>
-          <li class="board-item" data-scene="tiktok">
-            <button type="button" class="board-btn" data-sound="tiktok-whoosh">
-              <span class="board-name">TikTok Whoosh</span>
-              <span class="board-meta">1.4 秒 · tiktok edit whoosh transition</span>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="voice-join" aria-label="Play Voice Join">
+              <span class="board-name">▶ Voice Join</span>
+              <span class="board-meta">0.9 s · join voice channel user joined hello</span>
             </button>
-            <a class="board-link" href="/sounds/tiktok-whoosh/">打开落地页 ↗</a>
+            <a class="board-link" href="/sounds/voice-join/">Open sound page ↗</a>
           </li>
-          <li class="board-item" data-scene="streaming">
-            <button type="button" class="board-btn" data-sound="streaming-raid">
-              <span class="board-name">Streaming Raid</span>
-              <span class="board-meta">1.6 秒 · streaming alert hype raid</span>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="voice-leave" aria-label="Play Voice Leave">
+              <span class="board-name">▶ Voice Leave</span>
+              <span class="board-meta">0.9 s · leave voice channel user left bye disconnect</span>
             </button>
-            <a class="board-link" href="/sounds/streaming-raid/">打开落地页 ↗</a>
+            <a class="board-link" href="/sounds/voice-leave/">Open sound page ↗</a>
           </li>
-          <li class="board-item" data-scene="streaming">
-            <button type="button" class="board-btn" data-sound="streaming-hype">
-              <span class="board-name">Streaming Hype</span>
-              <span class="board-meta">1.5 秒 · streaming hype cheer reaction</span>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="mute-blip" aria-label="Play Mute Toggle">
+              <span class="board-name">▶ Mute Toggle</span>
+              <span class="board-meta">0.5 s · mute unmute mic toggle blip</span>
             </button>
-            <a class="board-link" href="/sounds/streaming-hype/">打开落地页 ↗</a>
+            <a class="board-link" href="/sounds/mute-blip/">Open sound page ↗</a>
           </li>
-          <li class="board-item" data-scene="editing">
-            <button type="button" class="board-btn" data-sound="editing-whoosh">
-              <span class="board-name">Editing Whoosh</span>
-              <span class="board-meta">1.1 秒 · editing transition whoosh sfx</span>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="call-ring" aria-label="Play Incoming Call">
+              <span class="board-name">▶ Incoming Call</span>
+              <span class="board-meta">3.4 s · ring ringtone call incoming phone</span>
             </button>
-            <a class="board-link" href="/sounds/editing-whoosh/">打开落地页 ↗</a>
+            <a class="board-link" href="/sounds/call-ring/">Open sound page ↗</a>
           </li>
-          <li class="board-item" data-scene="editing">
-            <button type="button" class="board-btn" data-sound="editing-zoom">
-              <span class="board-name">Editing Zoom</span>
-              <span class="board-meta">0.8 秒 · editing zoom sfx transition</span>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="typing" aria-label="Play Typing Clicks">
+              <span class="board-name">▶ Typing Clicks</span>
+              <span class="board-meta">1.7 s · typing keyboard clicks chat writing</span>
             </button>
-            <a class="board-link" href="/sounds/editing-zoom/">打开落地页 ↗</a>
+            <a class="board-link" href="/sounds/typing/">Open sound page ↗</a>
           </li>
-          <li class="board-item" data-scene="classic">
-            <button type="button" class="board-btn" data-sound="classic-pepe-laugh">
-              <span class="board-name">Classic Pepe Laugh</span>
-              <span class="board-meta">2.0 秒 · classic meme pepe laugh</span>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="ping-spam" aria-label="Play Ping Spam">
+              <span class="board-name">▶ Ping Spam</span>
+              <span class="board-meta">1.6 s · ping spam everyone annoying notifications troll</span>
             </button>
-            <a class="board-link" href="/sounds/classic-pepe-laugh/">打开落地页 ↗</a>
+            <a class="board-link" href="/sounds/ping-spam/">Open sound page ↗</a>
           </li>
-          <li class="board-item" data-scene="classic">
-            <button type="button" class="board-btn" data-sound="classic-doge">
-              <span class="board-name">Classic Doge</span>
-              <span class="board-meta">1.3 秒 · classic meme doge wow</span>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="stream-start" aria-label="Play Stream Start">
+              <span class="board-name">▶ Stream Start</span>
+              <span class="board-meta">1.3 s · stream go live start chime twitch</span>
             </button>
-            <a class="board-link" href="/sounds/classic-doge/">打开落地页 ↗</a>
+            <a class="board-link" href="/sounds/stream-start/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="discord">
+            <button type="button" class="board-btn" data-play-sound="disconnect" aria-label="Play Disconnect">
+              <span class="board-name">▶ Disconnect</span>
+              <span class="board-meta">1.0 s · disconnect dropped call error offline</span>
+            </button>
+            <a class="board-link" href="/sounds/disconnect/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="gaming">
+            <button type="button" class="board-btn" data-play-sound="coin" aria-label="Play Coin Collect">
+              <span class="board-name">▶ Coin Collect</span>
+              <span class="board-meta">0.6 s · coin collect pickup money game item</span>
+            </button>
+            <a class="board-link" href="/sounds/coin/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="gaming">
+            <button type="button" class="board-btn" data-play-sound="power-up" aria-label="Play Power Up">
+              <span class="board-name">▶ Power Up</span>
+              <span class="board-meta">1.0 s · power up powerup item upgrade game</span>
+            </button>
+            <a class="board-link" href="/sounds/power-up/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="gaming">
+            <button type="button" class="board-btn" data-play-sound="game-over" aria-label="Play Game Over">
+              <span class="board-name">▶ Game Over</span>
+              <span class="board-meta">1.9 s · game over lose died fail retro</span>
+            </button>
+            <a class="board-link" href="/sounds/game-over/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="gaming">
+            <button type="button" class="board-btn" data-play-sound="victory" aria-label="Play Victory Fanfare">
+              <span class="board-name">▶ Victory Fanfare</span>
+              <span class="board-meta">1.7 s · victory win fanfare triumph level complete</span>
+            </button>
+            <a class="board-link" href="/sounds/victory/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="gaming">
+            <button type="button" class="board-btn" data-play-sound="laser" aria-label="Play Laser Zap">
+              <span class="board-name">▶ Laser Zap</span>
+              <span class="board-meta">0.5 s · laser zap pew shoot sci-fi blaster</span>
+            </button>
+            <a class="board-link" href="/sounds/laser/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="gaming">
+            <button type="button" class="board-btn" data-play-sound="explosion" aria-label="Play Explosion">
+              <span class="board-name">▶ Explosion</span>
+              <span class="board-meta">1.3 s · explosion boom bomb blast bang</span>
+            </button>
+            <a class="board-link" href="/sounds/explosion/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="gaming">
+            <button type="button" class="board-btn" data-play-sound="jump" aria-label="Play Jump">
+              <span class="board-name">▶ Jump</span>
+              <span class="board-meta">0.4 s · jump boing platformer hop game</span>
+            </button>
+            <a class="board-link" href="/sounds/jump/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="gaming">
+            <button type="button" class="board-btn" data-play-sound="damage-hit" aria-label="Play Damage Hit">
+              <span class="board-name">▶ Damage Hit</span>
+              <span class="board-meta">0.3 s · hit damage hurt ouch punch game</span>
+            </button>
+            <a class="board-link" href="/sounds/damage-hit/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="gaming">
+            <button type="button" class="board-btn" data-play-sound="level-up" aria-label="Play Level Up">
+              <span class="board-name">▶ Level Up</span>
+              <span class="board-meta">1.2 s · level up achievement unlock reward rpg</span>
+            </button>
+            <a class="board-link" href="/sounds/level-up/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="gaming">
+            <button type="button" class="board-btn" data-play-sound="countdown" aria-label="Play Countdown Beeps">
+              <span class="board-name">▶ Countdown Beeps</span>
+              <span class="board-meta">2.7 s · countdown beeps race start timer 3 2 1 go</span>
+            </button>
+            <a class="board-link" href="/sounds/countdown/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="classroom">
+            <button type="button" class="board-btn" data-play-sound="ding" aria-label="Play Correct Ding">
+              <span class="board-name">▶ Correct Ding</span>
+              <span class="board-meta">1.1 s · ding correct right answer quiz bell</span>
+            </button>
+            <a class="board-link" href="/sounds/ding/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="classroom">
+            <button type="button" class="board-btn" data-play-sound="buzzer" aria-label="Play Wrong Buzzer">
+              <span class="board-name">▶ Wrong Buzzer</span>
+              <span class="board-meta">1.1 s · buzzer wrong answer error game show quiz</span>
+            </button>
+            <a class="board-link" href="/sounds/buzzer/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="classroom">
+            <button type="button" class="board-btn" data-play-sound="school-bell" aria-label="Play School Bell">
+              <span class="board-name">▶ School Bell</span>
+              <span class="board-meta">2.5 s · school bell ring class dismissed lesson</span>
+            </button>
+            <a class="board-link" href="/sounds/school-bell/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="classroom">
+            <button type="button" class="board-btn" data-play-sound="doorbell" aria-label="Play Doorbell">
+              <span class="board-name">▶ Doorbell</span>
+              <span class="board-meta">1.5 s · doorbell ding dong door visitor home</span>
+            </button>
+            <a class="board-link" href="/sounds/doorbell/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="classroom">
+            <button type="button" class="board-btn" data-play-sound="alarm-clock" aria-label="Play Alarm Clock">
+              <span class="board-name">▶ Alarm Clock</span>
+              <span class="board-meta">1.7 s · alarm clock beeping wake up timer alert</span>
+            </button>
+            <a class="board-link" href="/sounds/alarm-clock/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="classroom">
+            <button type="button" class="board-btn" data-play-sound="attention-chime" aria-label="Play Attention Chime">
+              <span class="board-name">▶ Attention Chime</span>
+              <span class="board-meta">1.5 s · attention chime teacher quiet please listen</span>
+            </button>
+            <a class="board-link" href="/sounds/attention-chime/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="classroom">
+            <button type="button" class="board-btn" data-play-sound="quiz-winner" aria-label="Play Quiz Winner">
+              <span class="board-name">▶ Quiz Winner</span>
+              <span class="board-meta">1.6 s · winner quiz correct jingle prize champion</span>
+            </button>
+            <a class="board-link" href="/sounds/quiz-winner/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="classroom">
+            <button type="button" class="board-btn" data-play-sound="chalk-squeak" aria-label="Play Chalk Squeak">
+              <span class="board-name">▶ Chalk Squeak</span>
+              <span class="board-meta">0.8 s · chalk squeak blackboard nails scratch teacher</span>
+            </button>
+            <a class="board-link" href="/sounds/chalk-squeak/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="horror">
+            <button type="button" class="board-btn" data-play-sound="thunder" aria-label="Play Thunder Crack">
+              <span class="board-name">▶ Thunder Crack</span>
+              <span class="board-meta">3.0 s · thunder storm lightning rain scary weather</span>
+            </button>
+            <a class="board-link" href="/sounds/thunder/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="horror">
+            <button type="button" class="board-btn" data-play-sound="synth-scream" aria-label="Play Synth Scream">
+              <span class="board-name">▶ Synth Scream</span>
+              <span class="board-meta">1.5 s · scream scary shriek horror yell</span>
+            </button>
+            <a class="board-link" href="/sounds/synth-scream/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="horror">
+            <button type="button" class="board-btn" data-play-sound="heartbeat" aria-label="Play Heartbeat">
+              <span class="board-name">▶ Heartbeat</span>
+              <span class="board-meta">2.3 s · heartbeat heart pulse tense suspense body</span>
+            </button>
+            <a class="board-link" href="/sounds/heartbeat/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="horror">
+            <button type="button" class="board-btn" data-play-sound="creaky-door" aria-label="Play Creaky Door">
+              <span class="board-name">▶ Creaky Door</span>
+              <span class="board-meta">1.9 s · creaky door haunted house old hinge scary</span>
+            </button>
+            <a class="board-link" href="/sounds/creaky-door/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="horror">
+            <button type="button" class="board-btn" data-play-sound="evil-laugh" aria-label="Play Evil Laugh">
+              <span class="board-name">▶ Evil Laugh</span>
+              <span class="board-meta">2.7 s · evil laugh villain muahaha witch halloween</span>
+            </button>
+            <a class="board-link" href="/sounds/evil-laugh/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="horror">
+            <button type="button" class="board-btn" data-play-sound="jumpscare" aria-label="Play Jumpscare Sting">
+              <span class="board-name">▶ Jumpscare Sting</span>
+              <span class="board-meta">1.0 s · jumpscare scare sting sudden horror loud</span>
+            </button>
+            <a class="board-link" href="/sounds/jumpscare/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="horror">
+            <button type="button" class="board-btn" data-play-sound="ghost-wail" aria-label="Play Ghost Wail">
+              <span class="board-name">▶ Ghost Wail</span>
+              <span class="board-meta">2.5 s · ghost wail spirit haunted spooky moan</span>
+            </button>
+            <a class="board-link" href="/sounds/ghost-wail/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="horror">
+            <button type="button" class="board-btn" data-play-sound="bell-toll" aria-label="Play Ominous Bell Toll">
+              <span class="board-name">▶ Ominous Bell Toll</span>
+              <span class="board-meta">3.0 s · bell toll church ominous doom midnight clock</span>
+            </button>
+            <a class="board-link" href="/sounds/bell-toll/">Open sound page ↗</a>
           </li>
         </ul>
       </section>
 
-      <p class="discord-guide">不知道怎么把音效加进 Discord？<a href="/discord-soundboard/">看「如何把音效加进 Discord」指引</a>：为 Discord 服务器准备的现成音效，保存后可直接上传到服务器音效板。</p>
-
-      <form id="search-form" role="search" class="search-form">
-        <label class="visually-hidden" for="site-search">搜索声音：支持声音名、梗说明与标签</label>
-        <input type="search" id="site-search" name="q" placeholder="试试 discord、whoosh、pepe 或 直播警报" autocomplete="off">
-        <button type="submit" class="btn">搜索</button>
-      </form>
-      <p id="search-status" class="search-status" hidden></p>
-      <ul id="search-results" class="sound-list" hidden></ul>
-    </section>
-
-    <section class="section" aria-labelledby="scenes-title">
-      <h2 id="scenes-title">按场景找声音</h2>
-      <ul class="scene-grid">
-        <li><a class="scene-card" href="/discord/"><strong>Discord 语音</strong><span>语音通知、入退频道提示与梗反应音效</span></a></li>
-        <li><a class="scene-card" href="/tiktok/"><strong>TikTok</strong><span>转场 Whoosh、Ding 强调与剪辑常用音效</span></a></li>
-        <li><a class="scene-card" href="/streaming/"><strong>直播</strong><span>Raid 警报、高光欢呼与直播间互动音效</span></a></li>
-        <li><a class="scene-card" href="/editing/"><strong>剪辑</strong><span>Whoosh 转场、Zoom 推进等专业剪辑音效</span></a></li>
-        <li><a class="scene-card" href="/categories/classic-memes/"><strong>经典梗</strong><span>Pepe 笑声、Doge such wow 等经典 meme 声音</span></a></li>
-      </ul>
+      <p class="discord-guide">Want these sounds inside Discord? Read the <a href="/discord-soundboard/">guide to adding sounds to your Discord server soundboard</a> — download an MP3 here, then upload it to your server.</p>
     </section>
 
     <section class="section" id="trending-section" aria-labelledby="trending-title">
-      <h2 id="trending-title">趋势榜 · 按热度分 Top 10</h2>
+      <h2 id="trending-title">Trending · Top 10</h2>
       <ol id="trending-board" class="sound-list trending">
-        <li><a class="sound-card" href="/sounds/discord-haha/"><span class="sound-name">Discord Haha</span><span class="sound-meta">1.8 秒 · discord voice funny laugh</span></a></li>
-        <li><a class="sound-card" href="/sounds/tiktok-ding/"><span class="sound-name">TikTok Ding</span><span class="sound-meta">0.9 秒 · tiktok edit chime transition</span></a></li>
-        <li><a class="sound-card" href="/sounds/streaming-raid/"><span class="sound-name">Streaming Raid</span><span class="sound-meta">1.6 秒 · streaming alert hype raid</span></a></li>
-        <li><a class="sound-card" href="/sounds/discord-bruh/"><span class="sound-name">Discord Bruh</span><span class="sound-meta">1.2 秒 · discord voice funny reaction</span></a></li>
-        <li><a class="sound-card" href="/sounds/editing-whoosh/"><span class="sound-name">Editing Whoosh</span><span class="sound-meta">1.1 秒 · editing transition whoosh sfx</span></a></li>
-        <li><a class="sound-card" href="/sounds/classic-pepe-laugh/"><span class="sound-name">Classic Pepe Laugh</span><span class="sound-meta">2.0 秒 · classic meme pepe laugh</span></a></li>
-        <li><a class="sound-card" href="/sounds/tiktok-whoosh/"><span class="sound-name">TikTok Whoosh</span><span class="sound-meta">1.4 秒 · tiktok edit whoosh transition</span></a></li>
-        <li><a class="sound-card" href="/sounds/streaming-hype/"><span class="sound-name">Streaming Hype</span><span class="sound-meta">1.5 秒 · streaming hype cheer reaction</span></a></li>
-        <li><a class="sound-card" href="/sounds/editing-zoom/"><span class="sound-name">Editing Zoom</span><span class="sound-meta">0.8 秒 · editing zoom sfx transition</span></a></li>
-        <li><a class="sound-card" href="/sounds/classic-doge/"><span class="sound-name">Classic Doge</span><span class="sound-meta">1.3 秒 · classic meme doge wow</span></a></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="airhorn" aria-label="Play Airhorn">▶ Airhorn</button><span class="sound-meta">1.5 s · mlg horn blast loud</span><a class="sound-open" href="/sounds/airhorn/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="vine-boom" aria-label="Play Vine Boom">▶ Vine Boom</button><span class="sound-meta">1.7 s · boom bass deep shock reveal</span><a class="sound-open" href="/sounds/vine-boom/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="ping" aria-label="Play Notification Ping">▶ Notification Ping</button><span class="sound-meta">0.8 s · ping notification discord alert ding message</span><a class="sound-open" href="/sounds/ping/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="bruh" aria-label="Play Bruh">▶ Bruh</button><span class="sound-meta">0.8 s · bruh moment fail deadpan</span><a class="sound-open" href="/sounds/bruh/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="jumpscare" aria-label="Play Jumpscare Sting">▶ Jumpscare Sting</button><span class="sound-meta">1.0 s · jumpscare scare sting sudden horror loud</span><a class="sound-open" href="/sounds/jumpscare/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="sad-trombone" aria-label="Play Sad Trombone">▶ Sad Trombone</button><span class="sound-meta">3.6 s · wah wah fail womp sad trombone</span><a class="sound-open" href="/sounds/sad-trombone/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="game-over" aria-label="Play Game Over">▶ Game Over</button><span class="sound-meta">1.9 s · game over lose died fail retro</span><a class="sound-open" href="/sounds/game-over/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="coin" aria-label="Play Coin Collect">▶ Coin Collect</button><span class="sound-meta">0.6 s · coin collect pickup money game item</span><a class="sound-open" href="/sounds/coin/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="fart" aria-label="Play Fart">▶ Fart</button><span class="sound-meta">1.0 s · fart funny gross prank toot</span><a class="sound-open" href="/sounds/fart/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="ding" aria-label="Play Correct Ding">▶ Correct Ding</button><span class="sound-meta">1.1 s · ding correct right answer quiz bell</span><a class="sound-open" href="/sounds/ding/">Open sound page ↗</a></div></li>
       </ol>
     </section>
 
     <section class="section" id="fresh-section" aria-labelledby="new-title">
-      <h2 id="new-title">本周新增 · 按上架日期</h2>
+      <h2 id="new-title">New this week</h2>
       <ul id="fresh-board" class="sound-list">
-        <li><a class="sound-card" href="/sounds/discord-haha/"><span class="sound-name">Discord Haha</span><span class="sound-meta">1.8 秒 · discord voice funny laugh</span></a></li>
-        <li><a class="sound-card" href="/sounds/discord-bruh/"><span class="sound-name">Discord Bruh</span><span class="sound-meta">1.2 秒 · discord voice funny reaction</span></a></li>
-        <li><a class="sound-card" href="/sounds/tiktok-ding/"><span class="sound-name">TikTok Ding</span><span class="sound-meta">0.9 秒 · tiktok edit chime transition</span></a></li>
-        <li><a class="sound-card" href="/sounds/tiktok-whoosh/"><span class="sound-name">TikTok Whoosh</span><span class="sound-meta">1.4 秒 · tiktok edit whoosh transition</span></a></li>
-        <li><a class="sound-card" href="/sounds/streaming-raid/"><span class="sound-name">Streaming Raid</span><span class="sound-meta">1.6 秒 · streaming alert hype raid</span></a></li>
-        <li><a class="sound-card" href="/sounds/streaming-hype/"><span class="sound-name">Streaming Hype</span><span class="sound-meta">1.5 秒 · streaming hype cheer reaction</span></a></li>
-        <li><a class="sound-card" href="/sounds/editing-whoosh/"><span class="sound-name">Editing Whoosh</span><span class="sound-meta">1.1 秒 · editing transition whoosh sfx</span></a></li>
-        <li><a class="sound-card" href="/sounds/editing-zoom/"><span class="sound-name">Editing Zoom</span><span class="sound-meta">0.8 秒 · editing zoom sfx transition</span></a></li>
-        <li><a class="sound-card" href="/sounds/classic-pepe-laugh/"><span class="sound-name">Classic Pepe Laugh</span><span class="sound-meta">2.0 秒 · classic meme pepe laugh</span></a></li>
-        <li><a class="sound-card" href="/sounds/classic-doge/"><span class="sound-name">Classic Doge</span><span class="sound-meta">1.3 秒 · classic meme doge wow</span></a></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="ping-spam" aria-label="Play Ping Spam">▶ Ping Spam</button><span class="sound-meta">1.6 s · ping spam everyone annoying notifications troll</span><a class="sound-open" href="/sounds/ping-spam/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="synth-scream" aria-label="Play Synth Scream">▶ Synth Scream</button><span class="sound-meta">1.5 s · scream scary shriek horror yell</span><a class="sound-open" href="/sounds/synth-scream/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="chalk-squeak" aria-label="Play Chalk Squeak">▶ Chalk Squeak</button><span class="sound-meta">0.8 s · chalk squeak blackboard nails scratch teacher</span><a class="sound-open" href="/sounds/chalk-squeak/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="plot-twist" aria-label="Play Plot Twist Sting">▶ Plot Twist Sting</button><span class="sound-meta">1.3 s · sting drama suspense hit</span><a class="sound-open" href="/sounds/plot-twist/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="stream-start" aria-label="Play Stream Start">▶ Stream Start</button><span class="sound-meta">1.3 s · stream go live start chime twitch</span><a class="sound-open" href="/sounds/stream-start/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="ghost-wail" aria-label="Play Ghost Wail">▶ Ghost Wail</button><span class="sound-meta">2.5 s · ghost wail spirit haunted spooky moan</span><a class="sound-open" href="/sounds/ghost-wail/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="damage-hit" aria-label="Play Damage Hit">▶ Damage Hit</button><span class="sound-meta">0.3 s · hit damage hurt ouch punch game</span><a class="sound-open" href="/sounds/damage-hit/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="bubble-pop" aria-label="Play Bubble Pop">▶ Bubble Pop</button><span class="sound-meta">0.3 s · pop bubble click blip</span><a class="sound-open" href="/sounds/bubble-pop/">Open sound page ↗</a></div></li>
       </ul>
     </section>
 
+    <section class="section" aria-labelledby="categories-title">
+      <h2 id="categories-title">Browse by category</h2>
+      <ul class="scene-grid">
+        <li><a class="scene-card" href="/categories/meme/"><strong>Meme Sounds</strong><span>Airhorn, vine boom, bruh and other instant-play meme effects. (10 sounds)</span></a></li>
+        <li><a class="scene-card" href="/categories/funny/"><strong>Funny Sounds</strong><span>Applause, laugh track, crickets and cartoon comedy effects. (10 sounds)</span></a></li>
+        <li><a class="scene-card" href="/categories/discord/"><strong>Discord Sounds</strong><span>Pings, voice join and leave chimes, mute blips and call rings. (10 sounds)</span></a></li>
+        <li><a class="scene-card" href="/categories/gaming/"><strong>Gaming Sounds</strong><span>Coin, power-up, game over, victory fanfare and retro effects. (10 sounds)</span></a></li>
+        <li><a class="scene-card" href="/categories/classroom/"><strong>Classroom Sounds</strong><span>Correct ding, wrong buzzer, school bell and attention chime. (8 sounds)</span></a></li>
+        <li><a class="scene-card" href="/categories/horror/"><strong>Horror Sounds</strong><span>Thunder, heartbeat, evil laugh, jumpscare sting and ghost wail. (8 sounds)</span></a></li>
+      </ul>
+      <p class="muted">See <a href="/categories/">all categories</a> for the full overview.</p>
+    </section>
+
+    <section class="section" id="upload-section" aria-labelledby="upload-title">
+      <h2 id="upload-title">Play your own sound</h2>
+      <p class="hero-sub">Pick an audio file from your device and play it right here. The file stays on your device — it is never uploaded to a server.</p>
+      <p>
+        <label class="btn btn-ghost" for="upload-input">Choose an audio file</label>
+        <input type="file" id="upload-input" accept="audio/*" class="visually-hidden">
+      </p>
+      <p id="upload-name" class="muted" hidden></p>
+      <audio id="upload-player" controls preload="metadata" hidden></audio>
+    </section>
+
     <section class="section" aria-labelledby="faq-title">
-      <h2 id="faq-title">常见问题</h2>
+      <h2 id="faq-title">Frequently asked questions</h2>
       <dl class="faq">
         <div>
-          <dt>音效素材是原创的吗？</dt>
-          <dd>本站全部素材均为自编原始音频，每个声音落地页都附带来源、许可类型与署名记录。</dd>
+          <dt>Is the soundboard really free?</dt>
+          <dd>Yes. Every sound plays instantly in your browser and every MP3 download is free. There is no paid plan and no signup.</dd>
         </div>
         <div>
-          <dt>怎么把音效加进 Discord 服务器？</dt>
-          <dd>看<a href="/discord-soundboard/">「如何把音效加进 Discord」指引</a>：为 Discord 服务器准备的现成音效，保存后可直接上传到服务器音效板。</dd>
+          <dt>Do I need to install anything?</dt>
+          <dd>No. The sounds are synthesized live with the Web Audio API, so the board works in any modern browser on desktop or mobile.</dd>
         </div>
         <div>
-          <dt>音效可以下载什么格式？</dt>
-          <dd>每个声音落地页支持在线试听与下载 MP3，并提供可复制的分享链接。</dd>
+          <dt>How do I add a sound to my Discord server?</dt>
+          <dd>Open the sound page, download the MP3, then follow the <a href="/discord-soundboard/">Discord soundboard guide</a> to upload it in your server settings.</dd>
         </div>
         <div>
-          <dt>商用需要注意什么？</dt>
-          <dd>素材均为自编音频，商用与再分发条款以<a href="/legal/">法务与许可</a>页说明为准。</dd>
+          <dt>What format can I download?</dt>
+          <dd>Each sound page offers an MP3 download plus a copyable share link, so you can drop the file into Discord, a stream deck or a video editor.</dd>
+        </div>
+        <div>
+          <dt>Are the sounds copyrighted?</dt>
+          <dd>Every sound here is an original effect synthesized for this site. Each sound page lists its source, license type and attribution text; see the <a href="/legal/">legal &amp; licensing page</a> for details.</dd>
+        </div>
+        <div>
+          <dt>What happens to a file I play with “Play your own sound”?</dt>
+          <dd>Nothing leaves your device. The file is loaded locally in your browser tab and is never uploaded or stored.</dd>
         </div>
       </dl>
     </section>
 
     <section class="section" id="back-to-board-section" aria-labelledby="back-title">
-      <h2 id="back-title">回到音效板</h2>
-      <p>想直接开始？<a class="btn" href="#board">回到音效板 ↑</a></p>
+      <h2 id="back-title">Back to the board</h2>
+      <p>Ready to make some noise? <a class="btn" href="#board">Back to the soundboard ↑</a></p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Soundboard · 首版静态站 · <a href="/legal/">法务与许可</a> · <a href="/contact/">联系我们</a></p>
-    <p><button type="button" class="btn btn-ghost" data-copy-link>复制本页分享链接</button></p>
-    <p class="muted">本站全部素材均为自编原始音频，来源与许可见各声音落地页署名。</p>
+    <p><a href="/">Soundboard</a> · <a href="/categories/">Categories</a> · <a href="/discord-soundboard/">Discord guide</a> · <a href="/legal/">Legal &amp; licensing</a> · <a href="/contact/">Contact</a></p>
+    <p><button type="button" class="btn btn-ghost" data-copy-link>Copy share link for this page</button></p>
+    <p class="muted">Every sound on this site is an original synthesized effect. Source and license details are listed on each sound page.</p>
   </footer>
 
-  <script src="assets/catalog.js"></script>
-  <script src="scripts/soundboard.js"></script>
+  <script src="/assets/catalog.js"></script>
+  <script src="/scripts/soundboard.js"></script>
   <script>
-    /* Homepage board + shelves: click-to-play board, category filter,
-       trending (top 10 by popularity_score) and fresh (by published_at)
-       rendered from the catalog; shelves auto-hide on search / category. */
+    /* Homepage extras: category tab filter, shelf auto-hide while
+       searching or filtering, and the local-file player. Board pads and
+       shelf play buttons are wired up in scripts/soundboard.js. */
     (function () {
       'use strict';
 
-      function onReady(fn) {
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', fn);
-        } else {
-          fn();
-        }
-      }
-
-      var sounds = (typeof SOUNDS !== 'undefined' && Array.isArray(SOUNDS)) ? SOUNDS : [];
-      var byKey = {};
-      sounds.forEach(function (s) {
-        [s.id, s.slug, s.name].forEach(function (key) {
-          if (key) { byKey[String(key).toLowerCase()] = s; }
-        });
-      });
-
-      /* Click-to-play board: one click plays the sound. */
       var board = document.getElementById('board-list');
-      if (board) {
-        board.addEventListener('click', function (ev) {
-          var btn = ev.target && ev.target.closest ? ev.target.closest('.board-btn') : null;
-          if (!btn) { return; }
-          var sound = byKey[String(btn.getAttribute('data-sound') || '').toLowerCase()];
-          if (sound && window.Soundboard && typeof window.Soundboard.playSound === 'function') {
-            window.Soundboard.playSound(sound);
-          }
-          btn.classList.add('is-playing');
-          setTimeout(function () { btn.classList.remove('is-playing'); }, 500);
-        });
-      }
-
-      /* Category tabs filter the board and count as a category switch. */
       var tabs = document.querySelectorAll('#category-tabs .category-tab');
       var boardItems = board ? board.querySelectorAll('.board-item') : [];
       var activeCategory = 'all';
+      var shelfSections = [
+        document.getElementById('trending-section'),
+        document.getElementById('fresh-section')
+      ];
+      var searchInput = document.getElementById('site-search');
+
+      function updateShelfVisibility() {
+        var searching = !!(searchInput && searchInput.value.trim());
+        var hide = searching || activeCategory !== 'all';
+        shelfSections.forEach(function (sec) { if (sec) { sec.hidden = hide; } });
+      }
 
       function applyCategory(category) {
         activeCategory = category || 'all';
@@ -339,73 +607,35 @@
         });
       });
 
-      /* Shelves: trending = top 10 by popularity_score, fresh = by published_at. */
-      function scoreOf(s) {
-        var n = Number(s.popularity_score != null ? s.popularity_score : s.popularity);
-        return isNaN(n) ? null : n;
-      }
-      function publishedOf(s) {
-        return String(s.published_at || s.added || s.added_date || '');
-      }
-      function cardFor(s) {
-        var li = document.createElement('li');
-        var a = document.createElement('a');
-        a.className = 'sound-card';
-        a.href = '/sounds/' + (s.id || s.slug) + '/';
-        var name = document.createElement('span');
-        name.className = 'sound-name';
-        name.textContent = s.name;
-        var meta = document.createElement('span');
-        meta.className = 'sound-meta';
-        var d = Number(s.dur != null ? s.dur : s.duration_seconds) || 0;
-        meta.textContent = d.toFixed(1) + ' 秒 · ' + String(s.tags || '');
-        a.appendChild(name);
-        a.appendChild(meta);
-        li.appendChild(a);
-        return li;
-      }
-      function renderShelf(el, items) {
-        if (!el) { return; }
-        while (el.firstChild) { el.removeChild(el.firstChild); }
-        items.forEach(function (s) { el.appendChild(cardFor(s)); });
-        el.hidden = items.length === 0;
-      }
-      function refreshShelves() {
-        if (!sounds.length || !sounds.every(function (s) { return scoreOf(s) !== null; })) {
-          return; /* static markup already mirrors data/sounds.json */
-        }
-        var trending = sounds.slice()
-          .sort(function (a, b) { return scoreOf(b) - scoreOf(a); })
-          .slice(0, 10);
-        var fresh = sounds.slice()
-          .sort(function (a, b) { return publishedOf(b).localeCompare(publishedOf(a)); });
-        renderShelf(document.getElementById('trending-board'), trending);
-        renderShelf(document.getElementById('fresh-board'), fresh);
-      }
-
-      /* Auto-hide both shelves while searching or while a category is active. */
-      var shelfSections = [
-        document.getElementById('trending-section'),
-        document.getElementById('fresh-section')
-      ];
-      var searchInput = document.getElementById('site-search');
-
-      function updateShelfVisibility() {
-        var searching = !!(searchInput && searchInput.value.trim());
-        var hide = searching || activeCategory !== 'all';
-        shelfSections.forEach(function (sec) { if (sec) { sec.hidden = hide; } });
-      }
-
       if (searchInput) {
         searchInput.addEventListener('input', updateShelfVisibility);
         var form = document.getElementById('search-form');
         if (form) { form.addEventListener('submit', updateShelfVisibility); }
       }
 
-      onReady(function () {
-        refreshShelves();
-        updateShelfVisibility();
-      });
+      /* Play your own sound: local file only, never uploaded. */
+      var uploadInput = document.getElementById('upload-input');
+      var uploadPlayer = document.getElementById('upload-player');
+      var uploadName = document.getElementById('upload-name');
+      var uploadUrl = null;
+      if (uploadInput && uploadPlayer) {
+        uploadInput.addEventListener('change', function () {
+          var file = uploadInput.files && uploadInput.files[0];
+          if (!file) { return; }
+          if (uploadUrl) { URL.revokeObjectURL(uploadUrl); }
+          uploadUrl = URL.createObjectURL(file);
+          uploadPlayer.src = uploadUrl;
+          uploadPlayer.hidden = false;
+          if (uploadName) {
+            uploadName.textContent = 'Now playing from your device: ' + file.name;
+            uploadName.hidden = false;
+          }
+          if (window.Soundboard && typeof window.Soundboard.markToolUsed === 'function') {
+            window.Soundboard.markToolUsed('upload');
+          }
+          uploadPlayer.play();
+        });
+      }
     })();
   </script>
 </body>

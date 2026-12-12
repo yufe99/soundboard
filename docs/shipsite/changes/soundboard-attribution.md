@@ -95,3 +95,66 @@
 
 - 目录中不含任何搜索量、竞品流量或未经核实的指标字段；`scripts/validate-catalog.py` 会拒绝此类字段。
 - 音频文件为最小合法 ID3v2.3 标签占位，仅保证为非空有效 MP3 容器；正式授权片段待生产阶段替换。
+
+## English 56-sound catalog (2026-12-12)
+
+The English 56-sound catalog replaced the earlier 10-sound set on 2026-12-12. Every entry below is an original effect synthesized for this project (self-authored), rendered to `assets/audio/<slug>.mp3` by `scripts/render-audio.mjs` from the same play() definitions in `assets/catalog.js`. No third-party attribution is required.
+
+| slug | Source URL | License | Attribution required | Attribution text |
+| --- | --- | --- | --- | --- |
+| airhorn | https://soundboard.guru/sounds/airhorn/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| vine-boom | https://soundboard.guru/sounds/vine-boom/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| bruh | https://soundboard.guru/sounds/bruh/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| sad-trombone | https://soundboard.guru/sounds/sad-trombone/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| record-scratch | https://soundboard.guru/sounds/record-scratch/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| fart | https://soundboard.guru/sounds/fart/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| boing | https://soundboard.guru/sounds/boing/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| dun-dun | https://soundboard.guru/sounds/dun-dun/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| plot-twist | https://soundboard.guru/sounds/plot-twist/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| bass-drop | https://soundboard.guru/sounds/bass-drop/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| applause | https://soundboard.guru/sounds/applause/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| laugh | https://soundboard.guru/sounds/laugh/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| crickets | https://soundboard.guru/sounds/crickets/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| drumroll | https://soundboard.guru/sounds/drumroll/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| rimshot | https://soundboard.guru/sounds/rimshot/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| slide-whistle | https://soundboard.guru/sounds/slide-whistle/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| party-horn | https://soundboard.guru/sounds/party-horn/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| duck-squeak | https://soundboard.guru/sounds/duck-squeak/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| clown-horn | https://soundboard.guru/sounds/clown-horn/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| bubble-pop | https://soundboard.guru/sounds/bubble-pop/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| ping | https://soundboard.guru/sounds/ping/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| message-pop | https://soundboard.guru/sounds/message-pop/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| voice-join | https://soundboard.guru/sounds/voice-join/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| voice-leave | https://soundboard.guru/sounds/voice-leave/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| mute-blip | https://soundboard.guru/sounds/mute-blip/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| call-ring | https://soundboard.guru/sounds/call-ring/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| typing | https://soundboard.guru/sounds/typing/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| ping-spam | https://soundboard.guru/sounds/ping-spam/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| stream-start | https://soundboard.guru/sounds/stream-start/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| disconnect | https://soundboard.guru/sounds/disconnect/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| coin | https://soundboard.guru/sounds/coin/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| power-up | https://soundboard.guru/sounds/power-up/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| game-over | https://soundboard.guru/sounds/game-over/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| victory | https://soundboard.guru/sounds/victory/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| laser | https://soundboard.guru/sounds/laser/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| explosion | https://soundboard.guru/sounds/explosion/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| jump | https://soundboard.guru/sounds/jump/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| damage-hit | https://soundboard.guru/sounds/damage-hit/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| level-up | https://soundboard.guru/sounds/level-up/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| countdown | https://soundboard.guru/sounds/countdown/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| ding | https://soundboard.guru/sounds/ding/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| buzzer | https://soundboard.guru/sounds/buzzer/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| school-bell | https://soundboard.guru/sounds/school-bell/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| doorbell | https://soundboard.guru/sounds/doorbell/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| alarm-clock | https://soundboard.guru/sounds/alarm-clock/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| attention-chime | https://soundboard.guru/sounds/attention-chime/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| quiz-winner | https://soundboard.guru/sounds/quiz-winner/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| chalk-squeak | https://soundboard.guru/sounds/chalk-squeak/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| thunder | https://soundboard.guru/sounds/thunder/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| synth-scream | https://soundboard.guru/sounds/synth-scream/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| heartbeat | https://soundboard.guru/sounds/heartbeat/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| creaky-door | https://soundboard.guru/sounds/creaky-door/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| evil-laugh | https://soundboard.guru/sounds/evil-laugh/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| jumpscare | https://soundboard.guru/sounds/jumpscare/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| ghost-wail | https://soundboard.guru/sounds/ghost-wail/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |
+| bell-toll | https://soundboard.guru/sounds/bell-toll/ | self-authored | No | Self-authored by Soundboard (soundboard.guru). |

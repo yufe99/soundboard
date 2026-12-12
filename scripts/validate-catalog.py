@@ -4,7 +4,7 @@
 Checks:
   * JSON structure and required fields
   * Required license / attribution fields
-  * Scene coverage (discord, tiktok, streaming, editing, classic)
+  * Category coverage (meme, funny, discord, gaming, classroom, horror)
   * Audio file existence, non-empty, and one-to-one with the catalog
   * Rejects market-traffic / search-volume fields
 """
@@ -22,7 +22,7 @@ REQUIRED_FIELDS = [
     "duration_seconds", "audio_path", "added_date",
 ]
 LICENSE_FIELDS = ["source_url", "license", "attribution_required", "attribution_text"]
-SCENES = {"discord", "tiktok", "streaming", "editing", "classic"}
+SCENES = {"meme", "funny", "discord", "gaming", "classroom", "horror"}
 FORBIDDEN_KEYS = {
     "search_volume", "search_volume_monthly", "search_volume_global",
     "search_volume_local", "search_volume_us", "search_volume_uk",
