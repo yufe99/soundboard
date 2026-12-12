@@ -7,6 +7,20 @@
   <meta name="description" content="Soundboard 首页：首屏点一下即响的在线音效板，Discord/TikTok/直播/剪辑梗音效可搜索、可试听；趋势榜按热度分排 Top 10，本周新增按上架日期排，在线试听并跳转单声音落地页免费下载 MP3。">
   <link rel="canonical" href="https://soundboard.guru/">
   <link rel="stylesheet" href="styles.css">
+<script src="/scripts/site-settings.js"></script>
+<script>
+  /* Clarity loads from the site's own settings (scripts/site-settings.js). */
+  (function () {
+    'use strict';
+    var clarityId = window.__siteSettings__ && window.__siteSettings__.analyticsTags && window.__siteSettings__.analyticsTags.clarity;
+    if (!clarityId) { return; }
+    var s = document.createElement('script');
+    s.src = 'https://clarity.microsoft.com/' + clarityId + '.js';
+    s.async = true;
+    document.head.appendChild(s);
+  })();
+</script>
+<script src="/scripts/site-events.js"></script>
   <style>
     /* Homepage board extras — kept inline so index.html stays self-contained. */
     .category-tabs {
