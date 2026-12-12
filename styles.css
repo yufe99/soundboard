@@ -219,6 +219,50 @@ input:focus-visible {
 .site-footer a { text-decoration: underline; }
 .muted { color: var(--muted); }
 
+/* ---------- trending & fresh shelves (homepage) ---------- */
+/* Trending ranks cards 1–10 by popularity score, fresh lists by
+   publish date. Both shelves share the sound-card grid and hide
+   together while the visitor searches or filters a category. */
+#trending-board,
+#fresh-board { min-width: 0; }
+.sound-list > li { min-width: 0; }
+.sound-card { min-width: 0; }
+.sound-card span { overflow-wrap: break-word; }
+
+/* ---------- FAQ accordions (discord-soundboard & reuse) ---------- */
+details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 0.15rem 1rem;
+  margin: 0.7rem 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.65rem 0;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before {
+  content: "▸";
+  display: inline-block;
+  margin-right: 0.45em;
+  color: var(--accent);
+  transition: transform 0.15s ease;
+}
+details[open] summary::before { transform: rotate(90deg); }
+details[open] summary { border-top: 1px solid var(--border); }
+details > p { margin: 0.45rem 0 0.65rem; color: var(--muted); }
+summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* hero action row (discord-soundboard back-to-home + related link) */
+.hero .btn + .btn { margin-left: 0.6rem; }
+
 /* ---------- mobile ---------- */
 @media (max-width: 640px) {
   .site-header { padding: 0.7rem 0.9rem; }
@@ -228,4 +272,11 @@ input:focus-visible {
   .search-form input[type="search"] { flex-basis: 100%; }
   .section { padding: 1.4rem 0.9rem; }
   .sound-list { grid-template-columns: 1fr; }
+  details { padding: 0.15rem 0.8rem; }
+}
+
+@media (max-width: 480px) {
+  h2 { font-size: 1.15rem; }
+  .sound-card { padding: 0.75rem 0.85rem; }
+  .sound-list.trending > li::before { min-width: 1.5em; }
 }
