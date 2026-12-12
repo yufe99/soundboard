@@ -1,5 +1,87 @@
 const INDEX_PATH = '/index.html';
 
+const WORKER_ONLY_EVENT_NAMES = new Set([
+  'purchase',
+  'refund',
+  'checkout_started',
+  'checkout_completed'
+]);
+
+function isNonEmptyString(value) {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function randomHex(count) {
+  const hex = '0123456789abcdef';
+  const bytes = new Uint8Array(count);
+  crypto.getRandomValues(bytes);
+  let out = '';
+  for (let i = 0; i < count; i += 1) {
+    out += hex[bytes[i] & 15];
+  }
+  return out;
+}
+
+function jsonResponse(payload, status) {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: { 'Content-Type': 'application/json' }
+  });
+}
+
+async function handleSiteEvents(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch (error) {
+    return jsonResponse({ error: 'invalid JSON body' }, 400);
+  }
+
+  if (body === null || typeof body !== 'object' || Array.isArray(body)) {
+    return jsonResponse({ error: 'invalid body' }, 400);
+  }
+
+  const { name, path, props } = body;
+
+  if (!isNonEmptyString(name)) {
+    return jsonResponse({ error: 'name must be a non-empty string' }, 400);
+  }
+
+  if (WORKER_ONLY_EVENT_NAMES.has(name)) {
+    return jsonResponse({ error: 'event name is reserved' }, 400);
+  }
+
+  if (path !== undefined && !isNonEmptyString(path)) {
+    return jsonResponse({ error: 'path must be a string' }, 400);
+  }
+
+  if (props !== undefined && props !== null && (typeof props !== 'object' || Array.isArray(props))) {
+    return jsonResponse({ error: 'props must be an object' }, 400);
+  }
+
+  if (!env.DB) {
+    return jsonResponse({ error: 'database unavailable' }, 500);
+  }
+
+  const id = `evt_${randomHex(16)}`;
+  const occurredAt = new Date().toISOString();
+
+  await env.DB
+    .prepare(
+      'INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)'
+    )
+    .bind(
+      id,
+      name,
+      String(path || ''),
+      JSON.stringify(props === undefined ? {} : props),
+      occurredAt
+    )
+    .run();
+
+  return jsonResponse({ ok: true, id }, 200);
+}
+
 function staticContentType(pathname) {
   if (pathname === '/styles.css') {
     return 'text/css';
@@ -59,6 +141,11 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const pathname = url.pathname;
+
+    if (request.method === 'POST' && pathname === '/api/_site/events') {
+      return handleSiteEvents(request, env);
+    }
+
     const isAssetRequest = pathname === '/assets' || pathname.startsWith('/assets/');
     const isConfiguredStaticFile = pathname === '/styles.css' || pathname === '/scripts/soundboard.js';
 
