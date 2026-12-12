@@ -103,8 +103,24 @@ function staticContentType(pathname) {
     return 'text/css';
   }
 
-  if (pathname === '/scripts/soundboard.js' || pathname === '/assets/catalog.js') {
+  if (pathname === '/sitemap.xml') {
+    return 'application/xml';
+  }
+
+  if (pathname === '/robots.txt') {
+    return 'text/plain';
+  }
+
+  if (pathname.startsWith('/scripts/') && pathname.endsWith('.js')) {
     return 'application/javascript';
+  }
+
+  if (pathname === '/assets/catalog.js') {
+    return 'application/javascript';
+  }
+
+  if (pathname.startsWith('/data/') && pathname.endsWith('.json')) {
+    return 'application/json';
   }
 
   if (/^\/assets\/audio\/[^/]+\.mp3$/.test(pathname)) {
@@ -163,7 +179,7 @@ export default {
     }
 
     const isAssetRequest = pathname === '/assets' || pathname.startsWith('/assets/');
-    const isConfiguredStaticFile = pathname === '/styles.css' || pathname === '/scripts/soundboard.js';
+    const isConfiguredStaticFile = pathname === '/styles.css' || pathname === '/sitemap.xml' || pathname === '/robots.txt' || (pathname.startsWith('/scripts/') && pathname.endsWith('.js')) || (pathname.startsWith('/data/') && pathname.endsWith('.json'));
 
     if (isAssetRequest || isConfiguredStaticFile) {
       const response = await env.ASSETS.fetch(request);
