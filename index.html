@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://soundboard.guru/">
   <link rel="stylesheet" href="styles.css">
 <script src="/scripts/site-settings.js"></script>
+<script defer data-domain="soundboard.guru" src="https://plausible.shipsolo.io/js/script.js"></script>
 <script>
   /* Clarity loads from the site's own settings (scripts/site-settings.js). */
   (function () {
@@ -15,7 +16,7 @@
     var clarityId = window.__siteSettings__ && window.__siteSettings__.analyticsTags && window.__siteSettings__.analyticsTags.clarity;
     if (!clarityId) { return; }
     var s = document.createElement('script');
-    s.src = 'https://clarity.microsoft.com/' + clarityId + '.js';
+    s.src = 'https://www.clarity.ms/tag/' + clarityId;
     s.async = true;
     document.head.appendChild(s);
   })();
