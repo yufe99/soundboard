@@ -18,6 +18,10 @@
 
 * { box-sizing: border-box; }
 
+/* The hidden attribute must win over component display rules
+   (e.g. .board-item { display:flex } broke the category tab filter). */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;

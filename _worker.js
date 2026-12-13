@@ -76,24 +76,30 @@ async function handleSiteEvents(request, env) {
   }
 
   if (!env.DB) {
-    return jsonResponse({ error: 'database unavailable' }, 500);
+    /* No D1 bound yet: accept and drop the event instead of 500ing
+       on every page view / play. Starts recording once DB is bound. */
+    return jsonResponse({ ok: false, skipped: 'database unavailable' }, 200);
   }
 
   const id = `evt_${randomHex(16)}`;
   const occurredAt = new Date().toISOString();
 
-  await env.DB
-    .prepare(
-      'INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)'
-    )
-    .bind(
-      id,
-      name,
-      String(path || ''),
-      JSON.stringify(props === undefined ? {} : props),
-      occurredAt
-    )
-    .run();
+  try {
+    await env.DB
+      .prepare(
+        'INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)'
+      )
+      .bind(
+        id,
+        name,
+        String(path || ''),
+        JSON.stringify(props === undefined ? {} : props),
+        occurredAt
+      )
+      .run();
+  } catch (error) {
+    return jsonResponse({ ok: false, skipped: 'database write failed' }, 200);
+  }
 
   return jsonResponse({ ok: true, id }, 200);
 }

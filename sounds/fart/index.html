@@ -19,6 +19,9 @@
     'use strict';
     var clarityId = window.__siteSettings__ && window.__siteSettings__.analyticsTags && window.__siteSettings__.analyticsTags.clarity;
     if (!clarityId) { return; }
+    window.clarity = window.clarity || function () {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
     var s = document.createElement('script');
     s.src = 'https://www.clarity.ms/tag/' + clarityId;
     s.async = true;

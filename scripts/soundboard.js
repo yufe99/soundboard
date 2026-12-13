@@ -239,10 +239,12 @@
       if (matchSound(SOUNDS[i], query)) { matches.push(SOUNDS[i]); }
     }
     if (status) {
-      status.textContent = matches.length === 1
-        ? 'Found 1 sound:'
-        : 'Found ' + matches.length + ' sounds:';
-      status.hidden = matches.length === 0;
+      status.textContent = matches.length === 0
+        ? 'No sounds match "' + query + '". Try a name or tag like "boom", "horn" or "discord".'
+        : matches.length === 1
+          ? 'Found 1 sound:'
+          : 'Found ' + matches.length + ' sounds:';
+      status.hidden = false;
     }
     renderList(results, matches);
   }
