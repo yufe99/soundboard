@@ -12,20 +12,50 @@
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="/styles.css">
 <script src="/scripts/site-settings.js"></script>
-<script defer data-domain="soundboard.guru" src="https://plausible.shipsolo.io/js/script.js"></script>
 <script>
-  /* Clarity loads from the site's own settings (scripts/site-settings.js). */
+  /* Load analytics from the site's own settings without duplicating ids or URLs. */
   (function () {
     'use strict';
-    var clarityId = window.__siteSettings__ && window.__siteSettings__.analyticsTags && window.__siteSettings__.analyticsTags.clarity;
-    if (!clarityId) { return; }
-    window.clarity = window.clarity || function () {
-      (window.clarity.q = window.clarity.q || []).push(arguments);
-    };
-    var s = document.createElement('script');
-    s.src = 'https://www.clarity.ms/tag/' + clarityId;
-    s.async = true;
-    document.head.appendChild(s);
+    var tags = window.__siteSettings__ && window.__siteSettings__.analyticsTags;
+    if (!tags) { return; }
+
+    if (tags.ga4) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', tags.ga4);
+      var ga = document.createElement('script');
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(tags.ga4);
+      ga.async = true;
+      document.head.appendChild(ga);
+    }
+
+    if (tags.clarity) {
+      window.clarity = window.clarity || function () {
+        (window.clarity.q = window.clarity.q || []).push(arguments);
+      };
+      var clarity = document.createElement('script');
+      clarity.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(tags.clarity);
+      clarity.async = true;
+      document.head.appendChild(clarity);
+    }
+
+    if (location.hostname === 'soundboard.guru') {
+      if (tags.cloudflare) {
+        var cloudflare = document.createElement('script');
+        cloudflare.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        cloudflare.defer = true;
+        cloudflare.setAttribute('data-cf-beacon', JSON.stringify({ token: tags.cloudflare }));
+        document.head.appendChild(cloudflare);
+      }
+      if (tags.plausible && tags.plausible.src && tags.plausible.domain) {
+        var plausible = document.createElement('script');
+        plausible.src = tags.plausible.src;
+        plausible.defer = true;
+        plausible.setAttribute('data-domain', tags.plausible.domain);
+        document.head.appendChild(plausible);
+      }
+    }
   })();
 </script>
 <script src="/scripts/site-events.js"></script>
