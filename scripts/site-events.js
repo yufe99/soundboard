@@ -19,6 +19,50 @@
   var settings = (typeof window.__siteSettings__ === 'object' && window.__siteSettings__) || {};
   var analyticsTags = settings.analyticsTags || {};
 
+  function appendScript(src) {
+    var script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    document.head.appendChild(script);
+    return script;
+  }
+
+  function loadGa4(ga4) {
+    if (!ga4) { return; }
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('js', new Date());
+    window.gtag('config', ga4);
+    appendScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4));
+  }
+
+  function loadClarity(clarityId) {
+    if (!clarityId) { return; }
+    window.clarity = window.clarity || function () {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+    appendScript('https://www.clarity.ms/tag/' + encodeURIComponent(clarityId));
+  }
+
+  function loadCloudflare(token) {
+    if (!token || location.hostname !== 'soundboard.guru') { return; }
+    var script = appendScript('https://static.cloudflareinsights.com/beacon.min.js');
+    script.setAttribute('data-cf-beacon', JSON.stringify({ token: token }));
+  }
+
+  function loadPlausible(config) {
+    if (!config || !config.src || !config.domain || location.hostname !== 'soundboard.guru') { return; }
+    var script = appendScript(config.src);
+    script.setAttribute('data-domain', config.domain);
+  }
+
+  loadGa4(analyticsTags.ga4);
+  loadClarity(analyticsTags.clarity);
+  loadCloudflare(analyticsTags.cloudflare);
+  loadPlausible(analyticsTags.plausible);
+
   /* Events only the Worker's own code may write (payments): a browser must
      never be able to report a payment that did not happen. */
   var WORKER_ONLY = { purchase: 1, refund: 1, checkout_started: 1, checkout_completed: 1 };
