@@ -175,13 +175,35 @@ async function serveCatalog(request, env) {
   });
 }
 
+function withContentSecurityPolicy(response) {
+  const headers = new Headers(response.headers);
+  const existingPolicy = headers.get('Content-Security-Policy');
+  const analyticsPolicy = [
+    "script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://static.cloudflareinsights.com https://plausible.shipsolo.io",
+    "img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com https://stats.g.doubleclick.net https://www.clarity.ms https://cloudflareinsights.com https://static.cloudflareinsights.com https://plausible.shipsolo.io",
+    "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://www.clarity.ms https://cloudflareinsights.com https://static.cloudflareinsights.com https://plausible.shipsolo.io"
+  ];
+
+  if (existingPolicy) {
+    headers.set('Content-Security-Policy', existingPolicy + '; ' + analyticsPolicy.join('; '));
+  } else {
+    headers.set('Content-Security-Policy', analyticsPolicy.join('; '));
+  }
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: headers
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const pathname = url.pathname;
 
     if (request.method === 'POST' && pathname === '/api/_site/events') {
-      return handleSiteEvents(request, env);
+      return withContentSecurityPolicy(await handleSiteEvents(request, env));
     }
 
     const isAssetRequest = pathname === '/assets' || pathname.startsWith('/assets/');
@@ -191,10 +213,10 @@ export default {
       const response = await env.ASSETS.fetch(request);
 
       if (pathname === '/assets/catalog.js') {
-        return serveCatalog(request, env);
+        return withContentSecurityPolicy(await serveCatalog(request, env));
       }
 
-      return withContentType(response, staticContentType(pathname));
+      return withContentSecurityPolicy(withContentType(response, staticContentType(pathname)));
     }
 
     const pageUrl = new URL(pageCleanPath(pathname), url);
@@ -205,6 +227,6 @@ export default {
     });
     const pageResponse = await env.ASSETS.fetch(pageRequest);
 
-    return withContentType(pageResponse, null);
+    return withContentSecurityPolicy(withContentType(pageResponse, null));
   }
 };
