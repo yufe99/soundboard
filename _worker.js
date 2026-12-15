@@ -205,6 +205,25 @@ export default {
     });
     const pageResponse = await env.ASSETS.fetch(pageRequest);
 
-    return withContentType(pageResponse, null);
+    const contentSecurityPolicy = [
+      "default-src 'self'",
+      "script-src 'self' https://www.googletagmanager.com/ https://static.cloudflareinsights.com/ https://www.clarity.ms/ https://plausible.shipsolo.io/",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: https://www.clarity.ms/",
+      "connect-src 'self' https://www.googletagmanager.com/ https://static.cloudflareinsights.com/ https://www.clarity.ms/ https://plausible.shipsolo.io/",
+      "font-src 'self'",
+      "media-src 'self'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "frame-ancestors 'none'"
+    ].join('; ');
+    const headers = new Headers(pageResponse.headers);
+    headers.set('Content-Security-Policy', contentSecurityPolicy);
+
+    return withContentType(new Response(pageResponse.body, {
+      status: pageResponse.status,
+      statusText: pageResponse.statusText,
+      headers
+    }), null);
   }
 };
