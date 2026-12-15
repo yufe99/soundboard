@@ -14,6 +14,53 @@
 <script src="/scripts/site-settings.js"></script>
 <script defer data-domain="soundboard.guru" src="https://plausible.shipsolo.io/js/script.js"></script>
 <script>
+  /* Load owner analytics only on the production hostname, using the site's settings. */
+  (function () {
+    'use strict';
+    if (window.location.hostname !== 'soundboard.guru') { return; }
+
+    var settings = window.__siteSettings__ || {};
+    var tags = settings.analyticsTags || {};
+    var runtimePrivacy = settings.runtimePrivacy || settings.privacy || {};
+    var analyticsMode = runtimePrivacy.analytics;
+    if (analyticsMode === 'none') { return; }
+
+    function addScript(src, attributes) {
+      var script = document.createElement('script');
+      script.src = src;
+      script.async = true;
+      Object.keys(attributes || {}).forEach(function (name) {
+        script.setAttribute(name, attributes[name]);
+      });
+      document.head.appendChild(script);
+    }
+
+    if (tags.ga4) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', tags.ga4);
+      addScript('https://www.googletagmanager.com/gtag/js?id=' + tags.ga4);
+    }
+
+    if (tags.gtm) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      addScript('https://www.googletagmanager.com/gtm.js?id=' + tags.gtm);
+    }
+
+    if (tags.cloudflare) {
+      addScript('https://static.cloudflareinsights.com/beacon.min.js', {
+        'data-cf-beacon': JSON.stringify({ token: tags.cloudflare })
+      });
+    }
+
+    if (tags.plausible && tags.plausible.src) {
+      addScript(tags.plausible.src, { 'data-domain': tags.plausible.domain });
+    }
+  })();
+</script>
+<script>
   /* Clarity loads from the site's own settings (scripts/site-settings.js). */
   (function () {
     'use strict';
