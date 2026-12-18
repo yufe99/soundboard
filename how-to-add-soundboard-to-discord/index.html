@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Add a Soundboard to Discord — Upload Custom Sounds | Soundboard</title>
+  <meta name="description" content="How to add soundboards to Discord: upload a free MP3 in Server Settings, the MP3/OGG file type, 512 KB and 5.2-second limits, permissions, and what to do without them.">
+  <link rel="canonical" href="https://soundboard.guru/how-to-add-soundboard-to-discord/">
+  <meta property="og:title" content="How to Add a Soundboard to Discord — Upload Custom Sounds | Soundboard">
+  <meta property="og:description" content="How to add soundboards to Discord: upload a free MP3 in Server Settings, the MP3/OGG file type, 512 KB and 5.2-second limits, permissions, and what to do without them.">
+  <meta property="og:url" content="https://soundboard.guru/how-to-add-soundboard-to-discord/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/styles.css">
+<script src="/scripts/site-settings.js"></script>
+<script defer data-domain="soundboard.guru" src="https://plausible.shipsolo.io/js/script.js"></script>
+<script>
+  /* Clarity loads from the site's own settings (scripts/site-settings.js). */
+  (function () {
+    'use strict';
+    var clarityId = window.__siteSettings__ && window.__siteSettings__.analyticsTags && window.__siteSettings__.analyticsTags.clarity;
+    if (!clarityId) { return; }
+    window.clarity = window.clarity || function () {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+    var s = document.createElement('script');
+    s.src = 'https://www.clarity.ms/tag/' + clarityId;
+    s.async = true;
+    document.head.appendChild(s);
+  })();
+</script>
+<script src="/scripts/site-events.js"></script>
+<script>
+  /* Events go through the site's one helper (window.siteEvents.record) at
+     the moment each happens; key events are never reported on page load. */
+  (function () {
+    'use strict';
+    function send(name, props) {
+      if (window.siteEvents && typeof window.siteEvents.record === 'function') {
+        window.siteEvents.record(name, props || {});
+      }
+    }
+    /* page_view: once, when the page is viewed. */
+    function pageView() {
+      var nav = (performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null) || {};
+      var ref = document.referrer || '';
+      var same = false;
+      if (ref) { try { same = new URL(ref, location.href).origin === location.origin; } catch (e) {} }
+      var props = {};
+      if ((!ref || !same) && nav.type !== 'reload') {
+        props.entrance = true;
+        if (ref && !same) { try { props.referrer = new URL(ref).hostname; } catch (e) {} }
+      }
+      try { var u = new URL(location.href).searchParams.get('utm_source'); if (u) { props.utm_source = u; } } catch (e) {}
+      send('page_view', props);
+    }
+    /* checkout: when a checkout action happens (a buy/upgrade press or the
+       selling funnel's CTA) — at the moment of the press, never on page
+       load; quiet on this site, which sells no plan. */
+    document.addEventListener('click', function (ev) {
+      var el = ev.target && ev.target.closest
+        ? ev.target.closest('[data-shipsite-cta],a[href*="/api/pay/checkout"],a[href*="/pricing"]')
+        : null;
+      if (el) { send('checkout', {}); }
+    });
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', pageView); }
+    else { pageView(); }
+  })();
+</script>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-PCK8W79XBE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PCK8W79XBE');</script></head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <p class="brand"><a href="/">Soundboard</a></p>
+    <nav class="scene-nav" aria-label="Browse by category">
+      <a href="/categories/meme/">Meme</a>
+      <a href="/categories/funny/">Funny</a>
+      <a href="/categories/discord/">Discord</a>
+      <a href="/categories/gaming/">Gaming</a>
+      <a href="/categories/classroom/">Classroom</a>
+      <a href="/categories/horror/">Horror</a>
+      <a href="/discord-soundboard/">Discord guide</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="breadcrumb"><a href="/">Home</a> / <a href="/discord-soundboard/">Discord guide</a> / Add a soundboard</p>
+      <h1>How to add a soundboard to Discord</h1>
+      <p class="hero-sub">Every Discord server has a built-in soundboard: short clips anyone in a voice channel can play for the whole channel. Adding your own sound takes a free MP3, the right permission, and about a minute in Server Settings. This guide covers the upload steps, the file limits Discord enforces, and your options when you cannot upload.</p>
+      <p><a class="btn" href="/discord-soundboard/">Get free Discord sounds</a> <a class="btn btn-ghost" href="#file-limits">Check the file limits</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="steps-title">
+      <h2 id="steps-title">Add a custom sound to your server, step by step</h2>
+      <ol>
+        <li><strong>Download a short MP3.</strong> Pick a sound on this site, open its sound page, and use the “Download MP3” button. Popular picks for voice chat include the <a href="/sounds/airhorn/">airhorn</a>, <a href="/sounds/vine-boom/">vine boom</a> and <a href="/sounds/bruh/">bruh</a> sounds; the <a href="/discord-soundboard/">Discord soundboard page</a> collects ping, voice-join and other Discord-style effects.</li>
+        <li><strong>Open Discord on desktop or in a browser.</strong> Custom sounds can only be uploaded from the desktop app or a desktop web browser — the mobile apps can play sounds but not add them.</li>
+        <li><strong>Open Server Settings, then Soundboard.</strong> Click your server name at the top left, choose Server Settings, and find the Soundboard section.</li>
+        <li><strong>Choose “Upload Sound” and select your file.</strong> Give the sound a name (2–32 characters), optionally pick an emoji, set its volume, and upload.</li>
+        <li><strong>Play it in a voice channel.</strong> Join voice, open the soundboard button next to the mute controls, and tap your new sound. Everyone in the channel hears it.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="file-limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">Discord soundboard file type, size and length limits</h2>
+      <p>Most failed uploads break one of these rules from Discord's own documentation:</p>
+      <ul>
+        <li><strong>File type: MP3 or OGG only.</strong> WAV, M4A and FLAC files are not accepted — convert them to MP3 first. Every download on this site is already an MP3.</li>
+        <li><strong>File size: 512 KB maximum.</strong> A few seconds of MP3 is far below this; if your file is too big, re-export at a lower bitrate such as 128 kbps.</li>
+        <li><strong>Length: 5.2 seconds maximum.</strong> Discord's developer documentation allows up to 5.2 seconds, while its consumer-facing pages round this to 5 seconds, so keeping clips at 5 seconds or less is the safe choice. Trim any silence at the start and end — it counts toward the limit.</li>
+        <li><strong>Name: 2–32 characters,</strong> with an optional emoji.</li>
+        <li><strong>Slots:</strong> every server starts with 8 soundboard slots; Server Boosting unlocks more (24, 36 and 48 at boost levels 1, 2 and 3). If uploads stop working, check whether the server is out of slots.</li>
+      </ul>
+      <p class="muted">Discord can change these limits; if the upload screen shows different numbers, follow the prompt in Discord itself.</p>
+    </section>
+
+    <section class="section" aria-labelledby="permission-title">
+      <h2 id="permission-title">Permission you need</h2>
+      <p>Adding a sound requires the <strong>Create Expressions</strong> permission on that server (editing or deleting other members' sounds takes <strong>Manage Expressions</strong>). Server owners have these by default, and admins can grant them per role under Server Settings → Roles. You do not need Discord Nitro to add a sound to a server where you have the permission — Nitro mainly expands where you can use sounds, such as playing another server's sounds elsewhere.</p>
+    </section>
+
+    <section class="section" aria-labelledby="free-title">
+      <h2 id="free-title">Free soundboards for Discord, ready to upload</h2>
+      <p>Every sound here is free to download with no account and no signup, and the short effects are already MP3s within Discord's size and length limits. Start with the <a href="/discord-soundboard/">Discord sounds collection</a> or browse the <a href="/categories/discord/">Discord category</a>, then add meme and gaming staples like the <a href="/sounds/airhorn/">airhorn</a>, <a href="/sounds/vine-boom/">vine boom</a> and <a href="/sounds/bruh/">bruh</a> from their sound pages. Each sound page lists its license and attribution details.</p>
+    </section>
+
+    <section class="section" aria-labelledby="no-permission-title">
+      <h2 id="no-permission-title">No permission or no free slots? Alternatives</h2>
+      <ul>
+        <li><strong>Ask an admin.</strong> Send them the MP3 (or a link to the sound page) and ask them to upload it, or to grant your role the Create Expressions permission.</li>
+        <li><strong>Play sounds from your browser in voice.</strong> Open this site in a tab while you are in a voice channel and play a pad — if your microphone picks up your speakers, the channel hears it, though quality is worse than a real upload. A virtual audio cable or a stream-deck style setup routes the sound cleanly instead.</li>
+        <li><strong>Use the sounds that are already there.</strong> Discord's default sounds and whatever your server has uploaded work for everyone in voice, no upload permission needed. Members can also mute or adjust soundboard volume per user if a sound gets spammed.</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Discord soundboard questions</h2>
+      <details>
+        <summary>What file type does the Discord soundboard accept?</summary>
+        <p>MP3 or OGG, up to 512 KB and 5.2 seconds long. WAV files must be converted to MP3 before upload.</p>
+      </details>
+      <details>
+        <summary>How long can a Discord soundboard sound be?</summary>
+        <p>At most 5.2 seconds according to Discord's developer documentation; Discord's help pages round this to 5 seconds, so aim for 5 seconds or less, including any silence.</p>
+      </details>
+      <details>
+        <summary>Can I add sounds from my phone?</summary>
+        <p>No. Uploading custom sounds works only in the Discord desktop app or a desktop browser. On mobile you can play sounds that are already on the server.</p>
+      </details>
+      <details>
+        <summary>Do I need Nitro to add a soundboard sound?</summary>
+        <p>No. Adding a sound to a server depends on the Create Expressions permission, not Nitro. Nitro expands where you can use sounds across servers.</p>
+      </details>
+      <details>
+        <summary>Why did Discord reject my upload?</summary>
+        <p>Usually the file is the wrong type (WAV instead of MP3/OGG), longer than the limit, bigger than 512 KB, or the server has no free slots. Trim, convert to MP3, and check the slot count in Server Settings → Soundboard.</p>
+      </details>
+      <details>
+        <summary>How many sounds can a server have?</summary>
+        <p>8 slots to start, rising to 24, 36 and 48 with Server Boost levels 1, 2 and 3.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="/">Soundboard</a> · <a href="/categories/">Categories</a> · <a href="/discord-soundboard/">Discord guide</a> · <a href="/legal/">Legal &amp; licensing</a> · <a href="/contact/">Contact</a></p>
+    <p><button type="button" class="btn btn-ghost" data-copy-link>Copy share link for this page</button></p>
+    <p class="muted">Every sound on this site is an original synthesized effect. Source and license details are listed on each sound page.</p>
+  </footer>
+
+  <script src="/assets/catalog.js"></script>
+  <script src="/scripts/soundboard.js"></script>
+</body>
+</html>
