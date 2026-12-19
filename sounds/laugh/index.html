@@ -125,14 +125,20 @@
   <main id="main" class="section">
     <p class="breadcrumb"><a href="/">Home</a> / <a href="/categories/funny/">Funny Sounds</a> / Laugh Track</p>
     <h1>Laugh Track</h1>
-    <p class="hero-sub">A sitcom laugh track for jokes that deserve an audience.</p>
+    <p class="hero-sub">A sitcom laugh track for jokes that deserve an audience — preview it inline, download the 2.4 s MP3, or load your own file locally (it never leaves your device).</p>
     <audio controls src="/assets/audio/laugh.mp3" preload="metadata"></audio>
     <p style="display:flex;gap:0.6rem;flex-wrap:wrap;margin:1rem 0;">
       <button type="button" class="btn" data-play-sound="laugh">▶ Play preview</button>
       <a class="btn" download href="/assets/audio/laugh.mp3">Download MP3</a>
       <button type="button" class="btn btn-ghost" data-copy-link data-share-url="https://soundboard.guru/sounds/laugh/">Copy share link</button>
     </p>
-    <dl style="display:grid;grid-template-columns:auto 1fr;gap:0.5rem 1rem;margin-top:1.5rem;">
+    <div id="local-file-player" style="margin:0 0 1.25rem;display:flex;flex-direction:column;gap:0.5rem;align-items:flex-start;max-width:32rem;">
+      <label class="btn btn-ghost" for="local-file-input">Load a local audio file (stays on this device)</label>
+      <input id="local-file-input" type="file" accept="audio/*" style="max-width:100%;font:inherit;color:var(--text);">
+      <audio id="upload-player" controls hidden preload="metadata"></audio>
+      <p id="local-file-status" class="muted" style="margin:0;" hidden></p>
+    </div>
+    <dl style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:0.5rem 1rem;margin-top:1.5rem;overflow-wrap:anywhere;">
       <dt>Duration</dt><dd>2.4 s</dd>
       <dt>Category</dt><dd><a href="/categories/funny/">Funny Sounds</a></dd>
       <dt>Tags</dt><dd>laugh, haha, laughing, funny, sitcom</dd>
@@ -142,6 +148,73 @@
       <dt>Attribution required</dt><dd>No</dd>
       <dt>Attribution</dt><dd>Self-authored by Soundboard (soundboard.guru).</dd>
     </dl>
+
+    <section aria-labelledby="laugh-preview-title" style="margin-top:2rem;">
+      <h2 id="laugh-preview-title">Laugh Track 即时试听与 MP3 下载</h2>
+      <p>这一页就是 <strong>laugh track sound</strong> 的试听台：上面的播放器和 ▶ Play preview 会在页内直接响起这 2.4 秒的 <strong>laugh track</strong>，点 Download MP3 则拿到同一个文件 <code>/assets/audio/laugh.mp3</code>。如果你手上是一段自己的 <strong>crowd laughing sound</strong>，用上面的“Load a local audio file”选中它就能试听——文件只在你的浏览器里解码播放，不会上传，也不会为用户文件发出任何网络请求。</p>
+      <ul>
+        <li>页内试听：播放器与 ▶ Play preview 按钮，播放的是本站原创合成音效。</li>
+        <li>MP3 下载：2.4 秒，<code>audio/mpeg</code>，可直接拖进剪辑软件、语音房间或音效板。</li>
+        <li>本地文件试听：<code>&lt;input type="file"&gt;</code> + object URL，仅在本机解码播放。</li>
+      </ul>
+      <p class="muted">播放器、文件选择框和下载按钮始终直接显示在页面上，没有折叠菜单；320×568 的手机宽度与桌面宽度下都能直接点。</p>
+    </section>
+
+    <section aria-labelledby="laugh-facts-title" style="margin-top:2rem;">
+      <h2 id="laugh-facts-title">时长、来源与署名口径（可核对清单）</h2>
+      <p>下面每一条都能在本页、<code>data/sounds.json</code> 和本页的 AudioObject 结构化数据里对上，逐项核对即可：</p>
+      <dl class="faq">
+        <div><dt>时长</dt><dd>2.4 秒（浏览器播放器显示 0:02，JSON-LD 写作 <code>PT2.4S</code>）。</dd></div>
+        <div><dt>格式</dt><dd>MP3 / <code>audio/mpeg</code>，路径 <code>/assets/audio/laugh.mp3</code>。</dd></div>
+        <div><dt>来源</dt><dd>本站原创合成，源页面 <a href="https://soundboard.guru/sounds/laugh/">https://soundboard.guru/sounds/laugh/</a>。</dd></div>
+        <div><dt>署名</dt><dd>不强制（<code>attribution_required: false</code>）。想标注就写“Sound: Laugh Track — soundboard.guru”。</dd></div>
+        <div><dt>许可</dt><dd><code>license: self-authored</code>；具体使用条款见 <a href="/legal/">Legal &amp; licensing</a>。</dd></div>
+        <div><dt>收录日期</dt><dd>2026-11-07（<code>data/sounds.json</code> 中的 <code>added_date</code>）。</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="laugh-use-title" style="margin-top:2rem;">
+      <h2 id="laugh-use-title">怎么用：脱口秀、直播、剪辑、课堂反应</h2>
+      <p>laugh track 的作用是替观众先笑出来，所以时机比音量更重要。2.4 秒大约是一句包袱加一小段笑的长度：接在梗的最后一个字之后，不要压住台词。</p>
+      <ul>
+        <li><strong>脱口秀 / 播客</strong>：讲完 punchline 停 0.2–0.4 秒再触发，让笑点先落地。</li>
+        <li><strong>直播</strong>：把 <code>laugh.mp3</code> 绑到音效板的一个键，观众刷礼物或翻车时手动触发；别连点，一串 laugh track sound 会盖住人声。</li>
+        <li><strong>剪辑</strong>：放在对白轨下方约 −12 dB 做背景，切入前留两帧淡入，避免爆音。</li>
+        <li><strong>课堂反应</strong>：学生答对或你讲了句冷幽默时播一次，当作“全班笑了”的替身；一节课控制在两三次内更自然。</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="laugh-example-title" style="margin-top:2rem;">
+      <h2 id="laugh-example-title">一个已核对的真实示例（含播放时长与格式）</h2>
+      <p>示例就是这一页本身，打开即可核对，不需要额外素材：</p>
+      <ul>
+        <li>播放地址：<a href="/assets/audio/laugh.mp3">https://soundboard.guru/assets/audio/laugh.mp3</a></li>
+        <li>播放时长：2.4 秒（播放器显示 0:02，与 <code>data/sounds.json</code> 的 <code>duration_seconds: 2.4</code> 一致）。</li>
+        <li>格式：MP3 / <code>audio/mpeg</code>（与本页 JSON-LD 的 <code>"encodingFormat": "audio/mpeg"</code>、<code>"duration": "PT2.4S"</code> 一致）。</li>
+      </ul>
+      <p class="muted">核对方法：右键播放器里的音频“另存为”，保存的就是同一个文件；用任意播放器或 <code>ffprobe</code> 查看，时长与容器格式应与上表一致。</p>
+    </section>
+
+    <section aria-labelledby="laugh-similar-title" style="margin-top:2rem;">
+      <h2 id="laugh-similar-title">相似笑声类音效（crickets / applause / rimshot）</h2>
+      <p>一个笑话通常有三种结局：全场大笑、一片死寂，或者一声干脆的收尾鼓点。除了这 2.4 秒的 laugh track，这三条最常被拿来搭配：</p>
+      <ul class="sound-list">
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="crickets" aria-label="Play Crickets">▶ Crickets</button><span class="sound-meta">2.8 s · 冷场时替观众保持沉默</span><a class="sound-open" href="/sounds/crickets/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="applause" aria-label="Play Applause">▶ Applause</button><span class="sound-meta">3.0 s · 掌声与欢呼，适合揭晓和收尾</span><a class="sound-open" href="/sounds/applause/">Open sound page ↗</a></div></li>
+        <li><div class="sound-card"><button type="button" class="sound-play" data-play-sound="rimshot" aria-label="Play Rimshot">▶ Rimshot</button><span class="sound-meta">1.0 s · ba-dum-tss，给冷梗一个体面的结束</span><a class="sound-open" href="/sounds/rimshot/">Open sound page ↗</a></div></li>
+      </ul>
+      <p class="muted">组合顺序建议：先用 <a href="/sounds/rimshot/">rimshot</a> 收尾，真的冷场再接 <a href="/sounds/crickets/">crickets</a>，暖场或揭晓时上 <a href="/sounds/applause/">applause</a>。</p>
+    </section>
+
+    <section aria-labelledby="laugh-faq-title" style="margin-top:2rem;">
+      <h2 id="laugh-faq-title">常见问题：能不能商用、要不要署名、能不能改时长</h2>
+      <dl class="faq">
+        <div><dt>能不能商用？</dt><dd>这条 laugh track 是本站自研合成，页面标注 <code>license: self-authored</code>，不包含任何第三方采样；具体商用条款以 <a href="/legal/">Legal &amp; licensing</a> 为准。</dd></div>
+        <div><dt>要不要署名？</dt><dd>不强制（<code>attribution_required: false</code>）。想注明就写“Sound: Laugh Track — soundboard.guru”。</dd></div>
+        <div><dt>能不能改时长？</dt><dd>可以：剪短、加长或复制循环都行。本站不提供在线剪辑器，改完请自己保留一份原始文件备份。</dd></div>
+        <div><dt>能上传自己的笑声吗？</dt><dd>不需要，也不会上传：本地文件只通过 object URL 在你的浏览器内播放，服务器收不到文件内容。</dd></div>
+      </dl>
+    </section>
 
     <section aria-labelledby="related-title" style="margin-top:2rem;">
       <h2 id="related-title">Related funny sounds</h2>
@@ -179,6 +252,49 @@
           }
         });
       }
+    })();
+    /* Local file preview: the visitor's own audio file is decoded from an
+       object URL inside this page only. Nothing is uploaded and no network
+       request is made for the user's file. */
+    (function () {
+      'use strict';
+      var input = document.getElementById('local-file-input');
+      var player = document.getElementById('upload-player');
+      var status = document.getElementById('local-file-status');
+      if (!input || !player) { return; }
+      var objectUrl = null;
+      function say(message) {
+        if (!status) { return; }
+        status.textContent = message;
+        status.hidden = !message;
+      }
+      input.addEventListener('change', function () {
+        var file = input.files && input.files[0];
+        if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = null; }
+        if (!file) {
+          player.hidden = true;
+          player.removeAttribute('src');
+          say('');
+          return;
+        }
+        var looksLikeAudio = /^audio\//.test(file.type || '') || !file.type ||
+          /\.(mp3|wav|ogg|oga|m4a|aac|flac|webm)$/i.test(file.name);
+        if (!looksLikeAudio) {
+          player.hidden = true;
+          player.removeAttribute('src');
+          say('That file does not look like audio. Try an MP3, WAV, OGG or M4A file.');
+          return;
+        }
+        objectUrl = URL.createObjectURL(file);
+        player.src = objectUrl;
+        player.hidden = false;
+        say('Playing "' + file.name + '" — loaded locally on this device, never uploaded.');
+        var started = player.play();
+        if (started && typeof started.catch === 'function') { started.catch(function () {}); }
+      });
+      window.addEventListener('pagehide', function () {
+        if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = null; }
+      });
     })();
   </script>
 </body>
