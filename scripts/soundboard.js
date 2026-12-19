@@ -325,9 +325,105 @@
     setTimeout(function () { btn.classList.remove('is-playing'); }, 500);
   });
 
+  /* ---------- Inline Discord soundboard ---------- */
+  /* Contract for the categories/discord inline board:
+       <div data-discord-soundboard>
+         <button type="button" data-sound-id="ping" aria-pressed="false">Play</button>
+         <audio data-audio-for="ping" src="/assets/audio/ping.mp3"></audio>
+       </div>
+     One tap plays the MP3 for that id, one inline sound at a time;
+     tapping the active pad pauses it again. Download anchors (plain
+     hrefs to /assets/audio/*.mp3 with [download]) are ordinary links
+     and are never intercepted here, so they keep working with
+     JavaScript disabled. Nothing is auto-played. */
+  var inlineAudio = null;
+  var inlineButton = null;
+
+  function clearInlineButton(btn) {
+    if (!btn) { return; }
+    btn.setAttribute('aria-pressed', 'false');
+    btn.classList.remove('is-playing');
+  }
+
+  function setInlineButton(btn) {
+    if (!btn) { return; }
+    btn.setAttribute('aria-pressed', 'true');
+    btn.classList.add('is-playing');
+  }
+
+  function stopInlineSound() {
+    if (inlineAudio) {
+      try { inlineAudio.pause(); } catch (err) {}
+      try { inlineAudio.currentTime = 0; } catch (err) {}
+    }
+    clearInlineButton(inlineButton);
+    inlineAudio = null;
+    inlineButton = null;
+  }
+
+  function inlineAudioFor(board, soundId) {
+    if (!board || !soundId) { return null; }
+    var nodes = board.querySelectorAll('[data-audio-for]');
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].getAttribute('data-audio-for') === soundId) { return nodes[i]; }
+    }
+    return null;
+  }
+
+  function initInlineBoards() {
+    var boards = document.querySelectorAll('[data-discord-soundboard]');
+    Array.prototype.forEach.call(boards, function (board) {
+      var audios = board.querySelectorAll('[data-audio-for]');
+      Array.prototype.forEach.call(audios, function (audio) {
+        /* Explicit tap only: never start a sound on load. */
+        audio.autoplay = false;
+        audio.addEventListener('ended', function () {
+          if (inlineAudio === audio) { stopInlineSound(); }
+        });
+      });
+      var buttons = board.querySelectorAll('[data-sound-id]');
+      Array.prototype.forEach.call(buttons, function (btn) {
+        if (!btn.hasAttribute('aria-pressed')) {
+          btn.setAttribute('aria-pressed', 'false');
+        }
+      });
+    });
+  }
+
+  document.addEventListener('click', function (ev) {
+    var target = ev.target;
+    var btn = target && target.closest ? target.closest('[data-sound-id]') : null;
+    /* Links keep their native behaviour (download / navigation). */
+    if (!btn || btn.tagName === 'A') { return; }
+    var board = btn.closest('[data-discord-soundboard]');
+    if (!board) { return; }
+    var soundId = btn.getAttribute('data-sound-id');
+    var audio = inlineAudioFor(board, soundId);
+    if (!audio) { return; }
+    if (inlineAudio === audio) {
+      stopInlineSound();
+      return;
+    }
+    stopInlineSound();
+    inlineAudio = audio;
+    inlineButton = btn;
+    setInlineButton(btn);
+    markToolUsed('play');
+    markTaskStart(soundId);
+    try { audio.currentTime = 0; } catch (err) {}
+    var played = null;
+    try { played = audio.play(); } catch (err) { played = null; }
+    if (played && typeof played.catch === 'function') {
+      played.catch(function () {
+        if (inlineAudio === audio) { stopInlineSound(); }
+      });
+    }
+  });
+
   /* ---------- Boot ---------- */
   document.addEventListener('DOMContentLoaded', function () {
     renderShelves();
+    initInlineBoards();
 
     var form = document.getElementById('search-form');
     var input = document.getElementById('site-search');

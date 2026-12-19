@@ -366,3 +366,95 @@ label.btn { display: inline-block; cursor: pointer; }
   .board-list { grid-template-columns: 1fr; }
   .category-tabs { gap: 0.35rem; }
 }
+
+/* ---------- inline Discord soundboard (categories/discord) ---------- */
+/* Markup contract: a [data-discord-soundboard] container holds one card
+   per sound — a [data-sound-id] play button, a matching
+   <audio data-audio-for="…">, a duration/size/license label row and a
+   plain MP3 download anchor. Everything below is nested under the
+   container so the homepage board, category boards and shelf cards keep
+   their existing look. */
+[data-discord-soundboard] {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.8rem;
+}
+[data-discord-soundboard] > li { min-width: 0; }
+
+[data-discord-soundboard] .discord-card,
+[data-discord-soundboard] .sound-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+}
+
+[data-discord-soundboard] [data-sound-id] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+[data-discord-soundboard] [data-sound-id]:hover { border-color: var(--accent); }
+[data-discord-soundboard] [data-sound-id]:active { transform: scale(0.99); }
+[data-discord-soundboard] [data-sound-id][aria-pressed="true"],
+[data-discord-soundboard] [data-sound-id].is-playing {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #fff;
+}
+
+[data-discord-soundboard] a[download],
+[data-discord-soundboard] .discord-download {
+  align-self: flex-start;
+  padding: 0.1rem 0;
+  font-size: 0.88rem;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+[data-discord-soundboard] a[download]:hover,
+[data-discord-soundboard] a[download]:focus-visible,
+[data-discord-soundboard] .discord-download:hover,
+[data-discord-soundboard] .discord-download:focus-visible {
+  border-bottom-color: var(--accent);
+}
+
+[data-discord-soundboard] .discord-meta,
+[data-discord-soundboard] .discord-facts,
+[data-discord-soundboard] .sound-meta,
+[data-discord-soundboard] [data-duration],
+[data-discord-soundboard] [data-size],
+[data-discord-soundboard] [data-license] {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 640px) {
+  [data-discord-soundboard] { grid-template-columns: 1fr; }
+  [data-discord-soundboard] .discord-card,
+  [data-discord-soundboard] .sound-card { padding: 0.75rem 0.85rem; }
+}
