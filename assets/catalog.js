@@ -12,6 +12,9 @@
    after both files have loaded. The same play() functions are
    rendered offline to assets/audio/<id>.mp3 by
    scripts/render-audio.mjs.
+   CATEGORIES, below the sounds, carries the category-page metadata
+   (title, description, board order); it never changes a sound's
+   primary cat.
    ================================================================ */
 var SOUNDS = [
       /* ----- MEME ----- */
@@ -308,3 +311,8 @@ var SOUNDS = [
         });
       } },
     ];
+
+/* ----- CATEGORY PAGES ----- */
+var CATEGORIES = [
+  { slug: 'prank', title: 'Prank Soundboard', path: '/categories/prank/', description: 'Prank soundboard — fart, evil laugh, clown horn, rimshot, sad trombone and more. Tap a pad to play instantly and download any prank sound as MP3, no signup.', related: ['funny', 'meme', 'discord'], sounds: ['fart', 'record-scratch', 'sad-trombone', 'evil-laugh', 'clown-horn', 'rimshot', 'vine-boom', 'dun-dun', 'boing', 'duck-squeak'] },
+];
