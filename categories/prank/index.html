@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prank soundboard — play prank sounds instantly and download MP3s</title>
+  <meta name="description" content="A prank soundboard with 10 real sounds — fart, evil laugh, clown horn, rimshot, sad trombone and more. Tap a pad to play instantly and download any one as MP3, no signup.">
+  <link rel="canonical" href="https://soundboard.guru/categories/prank/">
+  <meta property="og:title" content="Prank soundboard — play prank sounds instantly and download MP3s">
+  <meta property="og:description" content="A prank soundboard with 10 real sounds — fart, evil laugh, clown horn, rimshot, sad trombone and more. Tap a pad to play instantly and download any one as MP3, no signup.">
+  <meta property="og:url" content="https://soundboard.guru/categories/prank/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/styles.css">
+<script src="/scripts/site-settings.js"></script>
+<script defer data-domain="soundboard.guru" src="https://plausible.shipsolo.io/js/script.js"></script>
+<script>
+  /* Clarity loads from the site's own settings (scripts/site-settings.js). */
+  (function () {
+    'use strict';
+    var clarityId = window.__siteSettings__ && window.__siteSettings__.analyticsTags && window.__siteSettings__.analyticsTags.clarity;
+    if (!clarityId) { return; }
+    window.clarity = window.clarity || function () {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+    var s = document.createElement('script');
+    s.src = 'https://www.clarity.ms/tag/' + clarityId;
+    s.async = true;
+    document.head.appendChild(s);
+  })();
+</script>
+<script src="/scripts/site-events.js"></script>
+<script>
+  /* Events go through the site's one helper (window.siteEvents.record) at
+     the moment each happens; key events are never reported on page load. */
+  (function () {
+    'use strict';
+    function send(name, props) {
+      if (window.siteEvents && typeof window.siteEvents.record === 'function') {
+        window.siteEvents.record(name, props || {});
+      }
+    }
+    /* page_view: once, when the page is viewed. */
+    function pageView() {
+      var nav = (performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null) || {};
+      var ref = document.referrer || '';
+      var same = false;
+      if (ref) { try { same = new URL(ref, location.href).origin === location.origin; } catch (e) {} }
+      var props = {};
+      if ((!ref || !same) && nav.type !== 'reload') {
+        props.entrance = true;
+        if (ref && !same) { try { props.referrer = new URL(ref).hostname; } catch (e) {} }
+      }
+      try { var u = new URL(location.href).searchParams.get('utm_source'); if (u) { props.utm_source = u; } } catch (e) {}
+      send('page_view', props);
+    }
+    /* checkout: when a checkout action happens (a buy/upgrade press or the
+       selling funnel's CTA) — at the moment of the press, never on page
+       load; quiet on this site, which sells no plan. */
+    document.addEventListener('click', function (ev) {
+      var el = ev.target && ev.target.closest
+        ? ev.target.closest('[data-shipsite-cta],a[href*="/api/pay/checkout"],a[href*="/pricing"]')
+        : null;
+      if (el) { send('checkout', {}); }
+    });
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', pageView); }
+    else { pageView(); }
+  })();
+</script>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-PCK8W79XBE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PCK8W79XBE');</script></head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <p class="brand"><a href="/">Soundboard</a></p>
+    <nav class="scene-nav" aria-label="Browse by category">
+      <a href="/categories/prank/">Prank</a>
+      <a href="/categories/meme/">Meme</a>
+      <a href="/categories/funny/">Funny</a>
+      <a href="/categories/discord/">Discord</a>
+      <a href="/categories/gaming/">Gaming</a>
+      <a href="/categories/classroom/">Classroom</a>
+      <a href="/categories/horror/">Horror</a>
+      <a href="/discord-soundboard/">Discord guide</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="breadcrumb"><a href="/">Home</a> / <a href="/categories/">Categories</a> / Prank</p>
+      <h1>Prank Soundboard</h1>
+      <p class="hero-sub">Tap a pad to play the prank sound instantly, then download that single sound as MP3 for calls, streams and unsuspecting friends.</p>
+
+      <form id="search-form" class="search-form" role="search" action="/" method="get">
+        <label class="visually-hidden" for="site-search">Search all sounds</label>
+        <input id="site-search" name="q" type="search" placeholder="Search sounds — fart, clown horn, evil laugh…" autocomplete="off">
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <p id="search-status" class="search-status" hidden></p>
+      <ul id="search-results" class="sound-list" hidden></ul>
+
+      <div class="board-wrap">
+        <ul id="board-list" class="board-list">
+          <li class="board-item" data-scene="prank">
+            <button type="button" class="board-btn" data-play-sound="fart" aria-label="Play Fart">
+              <span class="board-name">▶ Fart</span>
+              <span class="board-meta">1.0 s · fart funny gross prank toot</span>
+            </button>
+            <a class="board-link" href="/assets/audio/fart.mp3" download="fart.mp3" data-sound="fart">Download MP3 ⬇</a>
+            <a class="board-link" href="/sounds/fart/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="prank">
+            <button type="button" class="board-btn" data-play-sound="evil-laugh" aria-label="Play Evil Laugh">
+              <span class="board-name">▶ Evil Laugh</span>
+              <span class="board-meta">2.7 s · evil laugh villain muahaha witch halloween</span>
+            </button>
+            <a class="board-link" href="/assets/audio/evil-laugh.mp3" download="evil-laugh.mp3" data-sound="evil-laugh">Download MP3 ⬇</a>
+            <a class="board-link" href="/sounds/evil-laugh/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="prank">
+            <button type="button" class="board-btn" data-play-sound="clown-horn" aria-label="Play Clown Horn">
+              <span class="board-name">▶ Clown Horn</span>
+              <span class="board-meta">1.0 s · clown horn honk circus awooga</span>
+            </button>
+            <a class="board-link" href="/assets/audio/clown-horn.mp3" download="clown-horn.mp3" data-sound="clown-horn">Download MP3 ⬇</a>
+            <a class="board-link" href="/sounds/clown-horn/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="prank">
+            <button type="button" class="board-btn" data-play-sound="rimshot" aria-label="Play Rimshot">
+              <span class="board-name">▶ Rimshot</span>
+              <span class="board-meta">1.0 s · rimshot ba dum tss joke drum</span>
+            </button>
+            <a class="board-link" href="/assets/audio/rimshot.mp3" download="rimshot.mp3" data-sound="rimshot">Download MP3 ⬇</a>
+            <a class="board-link" href="/sounds/rimshot/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="prank">
+            <button type="button" class="board-btn" data-play-sound="sad-trombone" aria-label="Play Sad Trombone">
+              <span class="board-name">▶ Sad Trombone</span>
+              <span class="board-meta">3.6 s · wah wah fail womp sad trombone</span>
+            </button>
+            <a class="board-link" href="/assets/audio/sad-trombone.mp3" download="sad-trombone.mp3" data-sound="sad-trombone">Download MP3 ⬇</a>
+            <a class="board-link" href="/sounds/sad-trombone/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="prank">
+            <button type="button" class="board-btn" data-play-sound="record-scratch" aria-label="Play Record Scratch">
+              <span class="board-name">▶ Record Scratch</span>
+              <span class="board-meta">1.2 s · scratch dj freeze rewind vinyl</span>
+            </button>
+            <a class="board-link" href="/assets/audio/record-scratch.mp3" download="record-scratch.mp3" data-sound="record-scratch">Download MP3 ⬇</a>
+            <a class="board-link" href="/sounds/record-scratch/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="prank">
+            <button type="button" class="board-btn" data-play-sound="vine-boom" aria-label="Play Vine Boom">
+              <span class="board-name">▶ Vine Boom</span>
+              <span class="board-meta">1.7 s · boom bass deep shock reveal</span>
+            </button>
+            <a class="board-link" href="/assets/audio/vine-boom.mp3" download="vine-boom.mp3" data-sound="vine-boom">Download MP3 ⬇</a>
+            <a class="board-link" href="/sounds/vine-boom/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="prank">
+            <button type="button" class="board-btn" data-play-sound="dun-dun" aria-label="Play Dun Dun Duuun">
+              <span class="board-name">▶ Dun Dun Duuun</span>
+              <span class="board-meta">1.9 s · dramatic dun dun duuun shock sting</span>
+            </button>
+            <a class="board-link" href="/assets/audio/dun-dun.mp3" download="dun-dun.mp3" data-sound="dun-dun">Download MP3 ⬇</a>
+            <a class="board-link" href="/sounds/dun-dun/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="prank">
+            <button type="button" class="board-btn" data-play-sound="boing" aria-label="Play Cartoon Boing">
+              <span class="board-name">▶ Cartoon Boing</span>
+              <span class="board-meta">0.9 s · boing spring cartoon bounce</span>
+            </button>
+            <a class="board-link" href="/assets/audio/boing.mp3" download="boing.mp3" data-sound="boing">Download MP3 ⬇</a>
+            <a class="board-link" href="/sounds/boing/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="prank">
+            <button type="button" class="board-btn" data-play-sound="duck-squeak" aria-label="Play Rubber Duck">
+              <span class="board-name">▶ Rubber Duck</span>
+              <span class="board-meta">0.6 s · duck squeak rubber toy bath</span>
+            </button>
+            <a class="board-link" href="/assets/audio/duck-squeak.mp3" download="duck-squeak.mp3" data-sound="duck-squeak">Download MP3 ⬇</a>
+            <a class="board-link" href="/sounds/duck-squeak/">Open sound page ↗</a>
+          </li>
+        </ul>
+      </div>
+      <p class="muted">More categories: <a href="/categories/funny/">Funny Sounds</a> · <a href="/categories/meme/">Meme Sounds</a> · <a href="/categories/discord/">Discord Sounds</a> · <a href="/categories/gaming/">Gaming Sounds</a> · <a href="/categories/classroom/">Classroom Sounds</a> · <a href="/categories/horror/">Horror Sounds</a> · <a href="/categories/">All categories</a></p>
+    </section>
+
+    <section class="section">
+      <h2>How to use this prank soundboard</h2>
+      <p>Every pad above is a real sound from the catalog: press it once and it plays in your browser with no plugin, no account and no upload. When one lands, use the “Download MP3” link under the same pad to save just that single sound file — no zip, no batch download, no signup.</p>
+      <h2>Where the MP3s work</h2>
+      <p>Drop a single prank sound into a Discord soundboard slot, a stream deck, a video edit, or a group call. Fart and clown horn are the short, loud ones; evil laugh and sad trombone carry a whole bit on their own. Keep the volume reasonable in voice chats and don’t spam the same pad.</p>
+      <details>
+        <summary>Can I download one sound instead of the whole board?</summary>
+        <p>Yes. Each pad has its own “Download MP3” link, so you save exactly the sound you want as a separate MP3 file.</p>
+      </details>
+      <details>
+        <summary>Do I need to install anything to play a sound?</summary>
+        <p>No. Pads play instantly in the browser on desktop and mobile; the MP3 is only needed when you want to use the sound somewhere else.</p>
+      </details>
+      <details>
+        <summary>Are these sounds free to use?</summary>
+        <p>Every sound is an original synthesized effect made by Soundboard. The license and attribution details for each one are listed on its sound page.</p>
+      </details>
+      <p class="muted">Want more material? Browse <a href="/categories/funny/">funny sounds</a> for crowd reactions, <a href="/categories/meme/">meme sounds</a> for punchlines, or <a href="/categories/discord/">Discord sounds</a> for pings and voice-channel effects.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="/">Soundboard</a> · <a href="/categories/">Categories</a> · <a href="/discord-soundboard/">Discord guide</a> · <a href="/legal/">Legal &amp; licensing</a> · <a href="/contact/">Contact</a></p>
+    <p><button type="button" class="btn btn-ghost" data-copy-link>Copy share link for this page</button></p>
+    <p class="muted">Every sound on this site is an original synthesized effect. Source and license details are listed on each sound page.</p>
+  </footer>
+
+  <script src="/assets/catalog.js"></script>
+  <script src="/scripts/soundboard.js"></script>
+</body>
+</html>
