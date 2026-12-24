@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated": "2026-12-12",
+  "generated": "2026-12-24",
   "sounds": [
     {
       "slug": "airhorn",
@@ -1715,6 +1715,31 @@
       "popularity_score": 71,
       "featured": false,
       "new_this_week": false
+    }
+  ],
+  "categories": [
+    {
+      "slug": "prank",
+      "title": "Prank Soundboard",
+      "description": "Prank soundboard — fart, evil laugh, clown horn, rimshot, sad trombone and more. Tap a pad to play instantly and download any prank sound as MP3, no signup.",
+      "path": "/categories/prank/",
+      "related": [
+        "funny",
+        "meme",
+        "discord"
+      ],
+      "sounds": [
+        "fart",
+        "record-scratch",
+        "sad-trombone",
+        "evil-laugh",
+        "clown-horn",
+        "rimshot",
+        "vine-boom",
+        "dun-dun",
+        "boing",
+        "duck-squeak"
+      ]
     }
   ]
 }
