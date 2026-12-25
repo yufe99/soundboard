@@ -113,7 +113,7 @@ function staticContentType(pathname) {
     return 'application/xml';
   }
 
-  if (pathname === '/robots.txt') {
+  if (pathname === '/robots.txt' || pathname === '/ads.txt' || pathname === '/ads.txt') {
     return 'text/plain';
   }
 
