@@ -113,7 +113,7 @@ function staticContentType(pathname) {
     return 'application/xml';
   }
 
-  if (pathname === '/robots.txt' || pathname === '/ads.txt' || pathname === '/ads.txt') {
+  if (pathname === '/robots.txt' || pathname === '/ads.txt') {
     return 'text/plain';
   }
 
@@ -193,7 +193,7 @@ export default {
     }
 
     const isAssetRequest = pathname === '/assets' || pathname.startsWith('/assets/');
-    const isConfiguredStaticFile = pathname === '/styles.css' || pathname === '/sitemap.xml' || pathname === '/robots.txt' || pathname === '/favicon.ico' || pathname === '/favicon.png' || pathname === '/favicon-32x32.png' || pathname === '/apple-touch-icon.png' || (pathname.startsWith('/scripts/') && pathname.endsWith('.js')) || (pathname.startsWith('/data/') && pathname.endsWith('.json'));
+    const isConfiguredStaticFile = pathname === '/styles.css' || pathname === '/sitemap.xml' || pathname === '/robots.txt' || pathname === '/ads.txt' || pathname === '/favicon.ico' || pathname === '/favicon.png' || pathname === '/favicon-32x32.png' || pathname === '/apple-touch-icon.png' || (pathname.startsWith('/scripts/') && pathname.endsWith('.js')) || (pathname.startsWith('/data/') && pathname.endsWith('.json'));
 
     if (isAssetRequest || isConfiguredStaticFile) {
       const response = await env.ASSETS.fetch(request);
