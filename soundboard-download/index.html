@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soundboard Download — Save Soundboard Sounds as MP3 | Soundboard</title>
+  <meta name="description" content="How to download a soundboard sound as MP3 and use it in Discord, OBS or an editing app. Four checkable steps with the Bruh sound (0.8 s) as a live example.">
+  <link rel="canonical" href="https://soundboard.guru/soundboard-download/">
+  <meta property="og:title" content="Soundboard Download — Save Soundboard Sounds as MP3 | Soundboard">
+  <meta property="og:description" content="How to download a soundboard sound as MP3 and use it in Discord, OBS or an editing app. Four checkable steps with the Bruh sound (0.8 s) as a live example.">
+  <meta property="og:url" content="https://soundboard.guru/soundboard-download/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/styles.css">
+<script src="/scripts/site-settings.js"></script>
+<script defer data-domain="soundboard.guru" src="https://plausible.shipsolo.io/js/script.js"></script>
+<script>
+  /* Clarity loads from the site's own settings (scripts/site-settings.js). */
+  (function () {
+    'use strict';
+    var clarityId = window.__siteSettings__ && window.__siteSettings__.analyticsTags && window.__siteSettings__.analyticsTags.clarity;
+    if (!clarityId) { return; }
+    window.clarity = window.clarity || function () {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+    var s = document.createElement('script');
+    s.src = 'https://www.clarity.ms/tag/' + clarityId;
+    s.async = true;
+    document.head.appendChild(s);
+  })();
+</script>
+<script src="/scripts/site-events.js"></script>
+<script>
+  /* Events go through the site's one helper (window.siteEvents.record) at
+     the moment each happens; key events are never reported on page load. */
+  (function () {
+    'use strict';
+    function send(name, props) {
+      if (window.siteEvents && typeof window.siteEvents.record === 'function') {
+        window.siteEvents.record(name, props || {});
+      }
+    }
+    /* page_view: once, when the page is viewed. */
+    function pageView() {
+      var nav = (performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null) || {};
+      var ref = document.referrer || '';
+      var same = false;
+      if (ref) { try { same = new URL(ref, location.href).origin === location.origin; } catch (e) {} }
+      var props = {};
+      if ((!ref || !same) && nav.type !== 'reload') {
+        props.entrance = true;
+        if (ref && !same) { try { props.referrer = new URL(ref).hostname; } catch (e) {} }
+      }
+      try { var u = new URL(location.href).searchParams.get('utm_source'); if (u) { props.utm_source = u; } } catch (e) {}
+      send('page_view', props);
+    }
+    /* checkout: when a checkout action happens (a buy/upgrade press or the
+       selling funnel's CTA) — at the moment of the press, never on page
+       load; quiet on this site, which sells no plan. */
+    document.addEventListener('click', function (ev) {
+      var el = ev.target && ev.target.closest
+        ? ev.target.closest('[data-shipsite-cta],a[href*="/api/pay/checkout"],a[href*="/pricing"]')
+        : null;
+      if (el) { send('checkout', {}); }
+    });
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', pageView); }
+    else { pageView(); }
+  })();
+</script>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-PCK8W79XBE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PCK8W79XBE');</script></head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <p class="brand"><a href="/">Soundboard</a></p>
+    <nav class="scene-nav" aria-label="Browse by category">
+      <a href="/categories/meme/">Meme</a>
+      <a href="/categories/funny/">Funny</a>
+      <a href="/categories/discord/">Discord</a>
+      <a href="/categories/gaming/">Gaming</a>
+      <a href="/categories/classroom/">Classroom</a>
+      <a href="/categories/horror/">Horror</a>
+      <a href="/discord-soundboard/">Discord guide</a>
+      <a href="/soundboard-download/">MP3 download</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="breadcrumb"><a href="/">Home</a> / Soundboard download</p>
+      <h1>Soundboard download: save a sound as MP3</h1>
+      <p class="hero-sub">Want to keep a soundboard effect as an MP3 and use it in Discord, OBS or an editing app? Every sound on this site has its own page with a “Download MP3” button. The Bruh sound below is the worked example — you can play it and download the exact file the steps describe.</p>
+      <p><a class="btn" href="#example">Try the Bruh download</a> <a class="btn btn-ghost" href="/">Back to the soundboard</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="steps-title">
+      <h2 id="steps-title">Download a sound in four steps</h2>
+      <ol>
+        <li><strong>Open a sound from the homepage or a category page.</strong> On the <a href="/">homepage</a> tap a pad or search by name (for example “bruh”), or start from <a href="/categories/">all categories</a> and pick a sound from one of the six categories. Each sound card has an “Open sound page” link.</li>
+        <li><strong>Press the “Download MP3” button on the sound page.</strong> That button saves the sound’s MP3 file straight to your device. For the Bruh sound the file is <code>/assets/audio/bruh.mp3</code>.</li>
+        <li><strong>Confirm you got an MP3 file of the right length.</strong> The Bruh file is an MP3 (audio/mpeg) that lasts 0.8 seconds. Check that the file name ends in <code>.mp3</code> and that your player or the file properties show about 0.8 s — that is the same length the <a href="/sounds/bruh/">Bruh sound page</a> lists.</li>
+        <li><strong>Import it where you need it.</strong> In Discord, open Server Settings → Soundboard and upload the file (Discord takes MP3 or OGG, up to 512 KB and up to 5.2 seconds — see the <a href="/discord-soundboard/">Discord soundboard guide</a>). In OBS or an editing app, add the MP3 as a media source or drag it onto the timeline.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="example" aria-labelledby="example-title">
+      <h2 id="example-title">Worked example: the Bruh sound</h2>
+      <p class="hero-sub">Bruh is a real sound on this site: 0.8 seconds long, synthesized for Soundboard, and free to download. Play it here, then download the same file with the same button the sound page uses.</p>
+      <audio controls src="/assets/audio/bruh.mp3" preload="metadata"></audio>
+      <p style="display:flex;gap:0.6rem;flex-wrap:wrap;margin:1rem 0;">
+        <a class="btn" download href="/assets/audio/bruh.mp3">Download MP3</a>
+        <a class="btn btn-ghost" href="/sounds/bruh/">Open the Bruh sound page ↗</a>
+      </p>
+      <p class="muted">This is the same link the sound page uses: <code>/assets/audio/bruh.mp3</code>, MP3, 0.8 s. The sound page also lists the source and license for the file.</p>
+    </section>
+
+    <section class="section" aria-labelledby="license-title">
+      <h2 id="license-title">License and attribution</h2>
+      <p>Bruh is an original 0.8-second synthesized effect made for this site — it is not a recording of someone else’s audio. Its source and license are documented on the sound page itself: source <a href="https://soundboard.guru/sounds/bruh/">https://soundboard.guru/sounds/bruh/</a>, license “self-authored”, and attribution text “Self-authored by Soundboard (soundboard.guru).”.</p>
+      <p class="muted">Every sound on this site follows the same pattern: the sound page states where the file comes from, its license type and whether attribution is required. The site-wide summary lives on the <a href="/legal/">legal &amp; licensing page</a>.</p>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Download questions</h2>
+      <details>
+        <summary>The download does not start — what can I do?</summary>
+        <p>Try right-clicking (or long-pressing) the “Download MP3” button and choosing “Save link as…”, or open <code>/assets/audio/bruh.mp3</code> directly and use your browser’s save option. Also check your downloads folder and whether the browser blocked the download; no account or signup is needed at any point.</p>
+      </details>
+      <details>
+        <summary>The file is not the format I expected.</summary>
+        <p>Every download here is an MP3 (<code>audio/mpeg</code>). If a program refuses it, check the file name really ends in <code>.mp3</code> and was not renamed by a messenger app. Discord accepts MP3 or OGG; some editors prefer WAV, so convert the MP3 with any audio tool if needed.</p>
+      </details>
+      <details>
+        <summary>The file is too large or too long to upload.</summary>
+        <p>Discord’s soundboard accepts files up to 512 KB and 5.2 seconds. Short effects like Bruh (0.8 s) fit as they are; longer sounds from this site need a quick trim or a lower-bitrate export in an audio editor before upload.</p>
+      </details>
+    </section>
+
+    <section class="section" aria-labelledby="more-title">
+      <h2 id="more-title">Keep exploring</h2>
+      <ul class="scene-grid">
+        <li><a class="scene-card" href="/"><strong>Soundboard home</strong><span>56 instant-play sounds and the search box. (home)</span></a></li>
+        <li><a class="scene-card" href="/categories/"><strong>All categories</strong><span>Meme, funny, Discord, gaming, classroom and horror sounds. (categories)</span></a></li>
+        <li><a class="scene-card" href="/discord-soundboard/"><strong>Discord soundboard guide</strong><span>Upload the MP3 you just downloaded to your server. (guide)</span></a></li>
+        <li><a class="scene-card" href="/sounds/bruh/"><strong>Bruh sound page</strong><span>The example used on this page: 0.8 s, source and license listed. (sound)</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="/">Soundboard</a> · <a href="/categories/">Categories</a> · <a href="/discord-soundboard/">Discord guide</a> · <a href="/soundboard-download/">MP3 download</a> · <a href="/legal/">Legal &amp; licensing</a> · <a href="/contact/">Contact</a></p>
+    <p><button type="button" class="btn btn-ghost" data-copy-link>Copy share link for this page</button></p>
+    <p class="muted">Every sound on this site is an original synthesized effect. Source and license details are listed on each sound page.</p>
+  </footer>
+
+  <script src="/assets/catalog.js"></script>
+  <script src="/scripts/soundboard.js"></script>
+  <script>
+    /* task_start: the sound action begins when the visitor plays the
+       example MP3 — at the moment of the play press, never on page load. */
+    (function () {
+      'use strict';
+      var audio = document.querySelector('main audio');
+      if (audio) {
+        audio.addEventListener('play', function () {
+          if (window.siteEvents && typeof window.siteEvents.record === 'function') {
+            window.siteEvents.record('task_start', { sound: 'bruh' });
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
