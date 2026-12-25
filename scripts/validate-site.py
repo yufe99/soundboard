@@ -80,7 +80,8 @@ TRAFFIC_RE = re.compile(
 ASSET_TAG_RE = re.compile(r"<(script|audio|img|source|link)\b[^>]*>", re.I)
 SRC_HREF_RE = re.compile(r'\b(?:src|href)="(https?://[^"]+)"', re.I)
 # The site's own analytics endpoints are not a CDN dependency.
-ANALYTICS_ALLOWLIST = ("https://plausible.shipsolo.io/", "https://www.clarity.ms/")
+ANALYTICS_ALLOWLIST = ("https://plausible.shipsolo.io/", "https://www.clarity.ms/",
+                       "https://www.googletagmanager.com/")
 CDN_HINTS = ("cdn", "unpkg", "jsdelivr", "cdnjs", "googleapis", "npmjs",
              "node_modules", "require(", "import ", "__NEXT_DATA__", "_next/")
 

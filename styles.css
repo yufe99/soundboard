@@ -366,3 +366,11 @@ label.btn { display: inline-block; cursor: pointer; }
   .board-list { grid-template-columns: 1fr; }
   .category-tabs { gap: 0.35rem; }
 }
+
+/* Reserved advertising slots (AdSense pending approval).
+   Space is held below the board so enabling ads later does not
+   shift the play controls. Replace the placeholder content with
+   the ad unit code once the publisher account is approved. */
+.ad-slot{max-width:970px;margin:2rem auto;padding:0 1rem}
+.ad-slot-inner{min-height:90px;border:1px dashed rgba(127,127,127,.45);border-radius:12px;display:flex;align-items:center;justify-content:center;color:rgba(127,127,127,.9);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(127,127,127,.06)}
+@media (max-width:640px){.ad-slot-inner{min-height:100px}}

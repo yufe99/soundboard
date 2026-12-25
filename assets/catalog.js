@@ -1,5 +1,5 @@
 /* ================================================================
-   Soundboard catalog — all 56 sounds, kept in sync with
+   Soundboard catalog — all 80 sounds, kept in sync with
    data/sounds.json. Each entry: id, name, cat (category),
    description, dur (seconds), pop (editorial popularity score
    1-100, drives the Trending shelf), added (YYYY-MM-DD the sound
@@ -61,7 +61,7 @@ var SOUNDS = [
         T(c, o, { f: 65, f2: 38, type: 'triangle', at: 0.9, dur: 0.95, vol: 0.85 });
         N(c, o, { at: 0.9, dur: 0.5, vol: 0.2, ft: 'lowpass', f: 300 });
       } },
-      { id: 'plot-twist', name: 'Plot Twist Sting', cat: 'meme', description: 'A tense orchestral sting that lands right on the plot twist.', dur: 1.3, pop: 70, added: '2026-12-05', tags: 'sting drama suspense hit', scenes: ['meme'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+      { id: 'plot-twist', name: 'Plot Twist Sting', cat: 'meme', description: 'A tense orchestral sting that lands right on the plot twist.', dur: 1.3, pop: 70, added: '2026-12-05', tags: 'sting drama suspense hit', scenes: ['meme'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
         [0, 0.16, 0.32].forEach(function (at) {
           T(c, o, { f: 233, type: 'sawtooth', at: at, dur: 0.13, vol: 0.3 });
           T(c, o, { f: 277, type: 'sawtooth', at: at, dur: 0.13, vol: 0.3 });
@@ -124,7 +124,7 @@ var SOUNDS = [
         T(c, o, { f: 330, type: 'square', at: 0.3, dur: 0.34, vol: 0.34 });
         T(c, o, { f: 660, type: 'sawtooth', at: 0.3, dur: 0.34, vol: 0.15 });
       } },
-      { id: 'bubble-pop', name: 'Bubble Pop', cat: 'funny', description: 'A soft bubble pop for clicks, taps and tiny interface moments.', dur: 0.35, pop: 61, added: '2026-12-02', tags: 'pop bubble click blip', scenes: ['funny'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+      { id: 'bubble-pop', name: 'Bubble Pop', cat: 'funny', description: 'A soft bubble pop for clicks, taps and tiny interface moments.', dur: 0.35, pop: 61, added: '2026-12-02', tags: 'pop bubble click blip', scenes: ['funny'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
         T(c, o, { f: 380, f2: 950, at: 0, dur: 0.09, vol: 0.6 });
         N(c, o, { at: 0, dur: 0.05, vol: 0.2, ft: 'highpass', f: 2500 });
       } },
@@ -160,13 +160,13 @@ var SOUNDS = [
         var times = [0, 0.14, 0.31, 0.44, 0.62, 0.75, 0.95, 1.1, 1.28, 1.45], i;
         for (i = 0; i < times.length; i++) N(c, o, { at: times[i], dur: 0.025, vol: 0.28, ft: 'highpass', f: 2800 });
       } },
-      { id: 'ping-spam', name: 'Ping Spam', cat: 'discord', description: 'A rapid burst of notification pings for troll moments and ping spam jokes.', dur: 1.6, pop: 81, added: '2026-12-08', tags: 'ping spam everyone annoying notifications troll', scenes: ['discord'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+      { id: 'ping-spam', name: 'Ping Spam', cat: 'discord', description: 'A rapid burst of notification pings for troll moments and ping spam jokes.', dur: 1.6, pop: 81, added: '2026-12-08', tags: 'ping spam everyone annoying notifications troll', scenes: ['discord'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
         var i; for (i = 0; i < 6; i++) {
           T(c, o, { f: 880, type: 'triangle', at: i * 0.24, dur: 0.1, vol: 0.42 });
           T(c, o, { f: 1318, type: 'triangle', at: i * 0.24 + 0.08, dur: 0.16, vol: 0.42 });
         }
       } },
-      { id: 'stream-start', name: 'Stream Start', cat: 'discord', description: 'A go-live chime for starting a stream or opening a show.', dur: 1.3, pop: 64, added: '2026-12-04', tags: 'stream go live start chime twitch', scenes: ['discord'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+      { id: 'stream-start', name: 'Stream Start', cat: 'discord', description: 'A go-live chime for starting a stream or opening a show.', dur: 1.3, pop: 64, added: '2026-12-04', tags: 'stream go live start chime twitch', scenes: ['discord'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
         [523, 659, 784, 1047].forEach(function (f, i) {
           T(c, o, { f: f, type: 'triangle', at: i * 0.13, dur: 0.45, vol: 0.4 });
         });
@@ -204,7 +204,7 @@ var SOUNDS = [
       { id: 'jump', name: 'Jump', cat: 'gaming', description: 'A platformer jump blip for hops, bounces and retro games.', dur: 0.4, pop: 73, added: '2026-09-24', tags: 'jump boing platformer hop game', scenes: ['gaming'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
         T(c, o, { f: 210, f2: 720, type: 'square', at: 0, dur: 0.3, vol: 0.3, curve: 'lin' });
       } },
-      { id: 'damage-hit', name: 'Damage Hit', cat: 'gaming', description: 'A short damage hit thud for punches, hits and ouch moments.', dur: 0.35, pop: 67, added: '2026-12-02', tags: 'hit damage hurt ouch punch game', scenes: ['gaming'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+      { id: 'damage-hit', name: 'Damage Hit', cat: 'gaming', description: 'A short damage hit thud for punches, hits and ouch moments.', dur: 0.35, pop: 67, added: '2026-12-02', tags: 'hit damage hurt ouch punch game', scenes: ['gaming'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
         N(c, o, { at: 0, dur: 0.14, vol: 0.6, f: 300, q: 0.7 });
         T(c, o, { f: 150, f2: 55, at: 0, dur: 0.22, vol: 0.7 });
       } },
@@ -253,7 +253,7 @@ var SOUNDS = [
         });
         T(c, o, { f: 1319, type: 'triangle', at: 0.58, dur: 0.7, vol: 0.4 });
       } },
-      { id: 'chalk-squeak', name: 'Chalk Squeak', cat: 'classroom', description: 'A chalkboard squeak that sets teeth on edge in any classroom.', dur: 0.8, pop: 55, added: '2026-12-06', tags: 'chalk squeak blackboard nails scratch teacher', scenes: ['classroom'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+      { id: 'chalk-squeak', name: 'Chalk Squeak', cat: 'classroom', description: 'A chalkboard squeak that sets teeth on edge in any classroom.', dur: 0.8, pop: 55, added: '2026-12-06', tags: 'chalk squeak blackboard nails scratch teacher', scenes: ['classroom'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
         N(c, o, { at: 0, dur: 0.55, vol: 0.16, f: 2700, f2: 3700, q: 11 });
         T(c, o, { f: 3100, f2: 3500, at: 0, dur: 0.5, vol: 0.05, curve: 'lin' });
       } },
@@ -263,7 +263,7 @@ var SOUNDS = [
         N(c, o, { at: 0.08, dur: 2.5, vol: 0.65, ft: 'lowpass', f: 170, a: 0.3 });
         T(c, o, { f: 54, at: 0.08, dur: 2.2, vol: 0.4, a: 0.3 });
       } },
-      { id: 'synth-scream', name: 'Synth Scream', cat: 'horror', description: 'A synthesized scream for jump scares and horror moments.', dur: 1.5, pop: 72, added: '2026-12-07', tags: 'scream scary shriek horror yell', scenes: ['horror'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+      { id: 'synth-scream', name: 'Synth Scream', cat: 'horror', description: 'A synthesized scream for jump scares and horror moments.', dur: 1.5, pop: 72, added: '2026-12-07', tags: 'scream scary shriek horror yell', scenes: ['horror'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
         T(c, o, { f: 1250, f2: 280, type: 'sawtooth', at: 0, dur: 1.25, vol: 0.3 });
         T(c, o, { f: 1330, f2: 320, type: 'sawtooth', at: 0, dur: 1.25, vol: 0.22 });
         N(c, o, { at: 0, dur: 1.1, vol: 0.14, f: 1600, f2: 480, q: 3 });
@@ -294,7 +294,7 @@ var SOUNDS = [
         T(c, o, { f: 220, type: 'sawtooth', at: 0, dur: 0.8, vol: 0.3, a: 0.003 });
         N(c, o, { at: 0, dur: 0.5, vol: 0.4, ft: 'highpass', f: 3000, a: 0.003 });
       } },
-      { id: 'ghost-wail', name: 'Ghost Wail', cat: 'horror', description: 'A ghostly wail for haunted houses and spooky ambience.', dur: 2.5, pop: 69, added: '2026-12-03', tags: 'ghost wail spirit haunted spooky moan', scenes: ['horror'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+      { id: 'ghost-wail', name: 'Ghost Wail', cat: 'horror', description: 'A ghostly wail for haunted houses and spooky ambience.', dur: 2.5, pop: 69, added: '2026-12-03', tags: 'ghost wail spirit haunted spooky moan', scenes: ['horror'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
         T(c, o, { f: 580, f2: 920, at: 0, dur: 1.1, vol: 0.34, a: 0.25 });
         T(c, o, { f: 920, f2: 430, at: 1.1, dur: 1.25, vol: 0.34 });
         T(c, o, { f: 1160, f2: 860, at: 0, dur: 2.3, vol: 0.07, a: 0.4 });
@@ -306,5 +306,77 @@ var SOUNDS = [
           T(c, o, { f: 196, at: s[0], dur: 0.7, vol: s[1] * 0.32 });
           T(c, o, { f: 294, at: s[0], dur: 0.4, vol: s[1] * 0.18 });
         });
+      } },
+      { id: 'record-rewind', name: 'Record Rewind', cat: 'meme', description: 'A fast vinyl rewind whoosh for flashbacks, edits and do-overs.', dur: 1.1, pop: 78, added: '2026-12-25', tags: 'rewind vinyl reverse flashback edit', scenes: ['meme'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        var i; for (i = 0; i < 7; i++) { N(c, o, { at: i * 0.13, dur: 0.12, vol: 0.42, f: 700 + i * 420, f2: 2400 - i * 180, q: 6 }); } T(c, o, { f: 300, f2: 1400, type: 'sawtooth', at: 0, dur: 0.95, vol: 0.12 });
+      } },
+      { id: 'cartoon-slip', name: 'Cartoon Slip', cat: 'meme', description: 'A slippery cartoon slide-and-thud for pratfalls and wipeouts.', dur: 1.2, pop: 73, added: '2026-12-25', tags: 'slip fall cartoon pratfall thud', scenes: ['meme'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        T(c, o, { f: 900, f2: 220, at: 0, dur: 0.55, vol: 0.42, curve: 'lin' }); T(c, o, { f: 120, f2: 45, at: 0.6, dur: 0.45, vol: 0.8 }); N(c, o, { at: 0.6, dur: 0.25, vol: 0.3, ft: 'lowpass', f: 500 });
+      } },
+      { id: 'epic-riser', name: 'Epic Riser', cat: 'meme', description: 'A rising synth sweep that builds to a trailer-style hit.', dur: 2.2, pop: 81, added: '2026-12-25', tags: 'riser build trailer sweep hype', scenes: ['meme'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        T(c, o, { f: 110, f2: 880, type: 'sawtooth', at: 0, dur: 1.7, vol: 0.22, a: 0.4 }); N(c, o, { at: 0, dur: 1.7, vol: 0.14, ft: 'highpass', f: 300, f2: 5000, a: 0.4 }); T(c, o, { f: 65, f2: 34, at: 1.75, dur: 0.45, vol: 0.9 });
+      } },
+      { id: 'dramatic-piano', name: 'Dramatic Piano Hit', cat: 'meme', description: 'A low dramatic piano-style chord hit for shocking announcements.', dur: 1.8, pop: 76, added: '2026-12-25', tags: 'piano dramatic chord shock announcement', scenes: ['meme'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        [110, 130.8, 164.8, 220].forEach(function (f) { T(c, o, { f: f, type: 'triangle', at: 0, dur: 1.6, vol: 0.34 }); T(c, o, { f: f * 2, at: 0, dur: 0.7, vol: 0.1 }); });
+      } },
+      { id: 'squeaky-toy', name: 'Squeaky Toy', cat: 'funny', description: 'A dog-toy squeak for cute interruptions and pet comedy.', dur: 0.7, pop: 68, added: '2026-12-25', tags: 'squeak toy dog pet cute', scenes: ['funny'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        T(c, o, { f: 1600, f2: 2300, at: 0, dur: 0.16, vol: 0.36 }); T(c, o, { f: 2300, f2: 1500, at: 0.2, dur: 0.2, vol: 0.34 }); T(c, o, { f: 1700, f2: 2400, at: 0.45, dur: 0.14, vol: 0.3 });
+      } },
+      { id: 'whoopee-cushion', name: 'Whoopee Cushion', cat: 'funny', description: 'A whoopee-cushion raspberry for pranks and classroom chaos.', dur: 1.0, pop: 79, added: '2026-12-25', tags: 'whoopee cushion prank raspberry funny', scenes: ['funny'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        var i; for (i = 0; i < 9; i++) { T(c, o, { f: 90 + (i % 3) * 22, f2: 55, type: 'sawtooth', at: i * 0.09, dur: 0.1, vol: 0.44 }); } N(c, o, { at: 0, dur: 0.85, vol: 0.16, ft: 'lowpass', f: 420 });
+      } },
+      { id: 'cartoon-snore', name: 'Cartoon Snore', cat: 'funny', description: 'A cartoon snore loop for sleepy characters and boring meetings.', dur: 2.4, pop: 64, added: '2026-12-25', tags: 'snore sleep cartoon boring tired', scenes: ['funny'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        [0, 1.2].forEach(function (at) { N(c, o, { at: at, dur: 0.55, vol: 0.4, f: 320, f2: 180, q: 2, a: 0.18 }); T(c, o, { f: 85, f2: 60, type: 'sawtooth', at: at, dur: 0.55, vol: 0.24, a: 0.18 }); N(c, o, { at: at + 0.7, dur: 0.35, vol: 0.18, f: 900, q: 1, a: 0.1 }); });
+      } },
+      { id: 'popcorn-pop', name: 'Popcorn Pop', cat: 'funny', description: 'A burst of popcorn pops for movie nights and snack breaks.', dur: 1.6, pop: 62, added: '2026-12-25', tags: 'popcorn pop movie snack burst', scenes: ['funny'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        var i; for (i = 0; i < 16; i++) { var at = Math.random() * 1.3; T(c, o, { f: 700 + Math.random() * 900, f2: 300, at: at, dur: 0.07, vol: 0.3 }); N(c, o, { at: at, dur: 0.05, vol: 0.2, f: 2600, q: 1 }); }
+      } },
+      { id: 'screen-share-chime', name: 'Screen Share Chime', cat: 'discord', description: 'A soft two-note chime for starting a screen share or stream segment.', dur: 0.9, pop: 71, added: '2026-12-25', tags: 'screen share chime stream start present', scenes: ['discord'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        T(c, o, { f: 784, type: 'triangle', at: 0, dur: 0.35, vol: 0.4 }); T(c, o, { f: 1047, type: 'triangle', at: 0.22, dur: 0.55, vol: 0.4 });
+      } },
+      { id: 'message-whoosh', name: 'Message Whoosh', cat: 'discord', description: 'A quick whoosh for sending a message, swipe or transition.', dur: 0.6, pop: 74, added: '2026-12-25', tags: 'whoosh send message swipe transition', scenes: ['discord'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        N(c, o, { at: 0, dur: 0.45, vol: 0.45, f: 500, f2: 3400, q: 1.5 }); T(c, o, { f: 600, f2: 1500, at: 0, dur: 0.4, vol: 0.1 });
+      } },
+      { id: 'boost-sparkle', name: 'Boost Sparkle', cat: 'discord', description: 'A sparkly arpeggio for server boosts, rewards and celebrations.', dur: 1.2, pop: 77, added: '2026-12-25', tags: 'boost sparkle reward celebration server', scenes: ['discord'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        [1047, 1319, 1568, 2093].forEach(function (f, i) { T(c, o, { f: f, type: 'triangle', at: i * 0.14, dur: 0.55, vol: 0.32 }); });
+      } },
+      { id: 'mic-test-beep', name: 'Mic Test Beep', cat: 'discord', description: 'A clean mic-test beep for checking levels before a call or stream.', dur: 0.8, pop: 66, added: '2026-12-25', tags: 'mic test beep check levels call', scenes: ['discord'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        T(c, o, { f: 880, at: 0, dur: 0.5, vol: 0.4, a: 0.01 }); T(c, o, { f: 1760, at: 0, dur: 0.5, vol: 0.08, a: 0.01 });
+      } },
+      { id: 'checkpoint-chime', name: 'Checkpoint Chime', cat: 'gaming', description: 'A checkpoint chime for saves, respawns and progress markers.', dur: 1.1, pop: 80, added: '2026-12-25', tags: 'checkpoint save respawn progress game', scenes: ['gaming'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        [659, 988].forEach(function (f, i) { T(c, o, { f: f, type: 'square', at: i * 0.18, dur: 0.6, vol: 0.2 }); T(c, o, { f: f * 2, at: i * 0.18, dur: 0.4, vol: 0.08 }); });
+      } },
+      { id: 'health-pickup', name: 'Health Pickup', cat: 'gaming', description: 'A warm health-pickup shimmer for heals and item grabs.', dur: 1.0, pop: 75, added: '2026-12-25', tags: 'health pickup heal item restore game', scenes: ['gaming'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        [523, 659, 784].forEach(function (f, i) { T(c, o, { f: f, type: 'triangle', at: i * 0.12, dur: 0.65, vol: 0.34 }); });
+      } },
+      { id: 'sword-swing', name: 'Sword Swing', cat: 'gaming', description: 'A sharp sword swing whoosh for melee attacks and edits.', dur: 0.7, pop: 83, added: '2026-12-25', tags: 'sword swing slash melee attack game', scenes: ['gaming'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        N(c, o, { at: 0, dur: 0.4, vol: 0.55, f: 3600, f2: 700, q: 2 }); T(c, o, { f: 1900, f2: 500, type: 'sawtooth', at: 0, dur: 0.35, vol: 0.1 });
+      } },
+      { id: 'boss-warning', name: 'Boss Warning', cat: 'gaming', description: 'A two-tone boss warning alarm for big fights and danger moments.', dur: 1.8, pop: 84, added: '2026-12-25', tags: 'boss warning alarm danger fight game', scenes: ['gaming'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        [0, 0.45, 0.9].forEach(function (at) { T(c, o, { f: 392, type: 'square', at: at, dur: 0.32, vol: 0.3 }); T(c, o, { f: 311, type: 'square', at: at + 0.16, dur: 0.32, vol: 0.3 }); });
+      } },
+      { id: 'thinking-tick', name: 'Thinking Clock Tick', cat: 'classroom', description: 'A ticking clock for quizzes, timers and thinking time.', dur: 2.0, pop: 72, added: '2026-12-25', tags: 'clock tick timer quiz thinking classroom', scenes: ['classroom'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        var i; for (i = 0; i < 8; i++) { T(c, o, { f: i % 2 ? 1500 : 1900, at: i * 0.24, dur: 0.045, vol: 0.32 }); N(c, o, { at: i * 0.24, dur: 0.03, vol: 0.14, f: 3200, q: 1 }); }
+      } },
+      { id: 'page-turn', name: 'Page Turn', cat: 'classroom', description: 'A soft page turn for reading, lessons and transitions.', dur: 0.8, pop: 61, added: '2026-12-25', tags: 'page turn book reading lesson paper', scenes: ['classroom'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        N(c, o, { at: 0, dur: 0.55, vol: 0.34, f: 900, f2: 2600, q: 0.8, a: 0.12 }); N(c, o, { at: 0.35, dur: 0.3, vol: 0.18, f: 2400, f2: 1100, q: 0.8 });
+      } },
+      { id: 'presentation-click', name: 'Presentation Click', cat: 'classroom', description: 'A presentation remote click for slide changes and talks.', dur: 0.4, pop: 63, added: '2026-12-25', tags: 'presentation click slide remote talk', scenes: ['classroom'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        N(c, o, { at: 0, dur: 0.05, vol: 0.55, f: 2400, q: 1 }); T(c, o, { f: 1250, at: 0, dur: 0.12, vol: 0.25 }); N(c, o, { at: 0.18, dur: 0.05, vol: 0.45, f: 2000, q: 1 });
+      } },
+      { id: 'hand-raise-chime', name: 'Hand Raise Chime', cat: 'classroom', description: 'A gentle chime for questions, hand raises and attention checks.', dur: 0.9, pop: 67, added: '2026-12-25', tags: 'hand raise question chime attention class', scenes: ['classroom'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        T(c, o, { f: 1319, type: 'triangle', at: 0, dur: 0.7, vol: 0.36 }); T(c, o, { f: 2637, at: 0, dur: 0.4, vol: 0.1 });
+      } },
+      { id: 'owl-hoot', name: 'Owl Hoot', cat: 'horror', description: 'A distant owl hoot for night scenes and haunted woods.', dur: 1.6, pop: 70, added: '2026-12-25', tags: 'owl hoot night woods haunted', scenes: ['horror'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        [0, 0.75].forEach(function (at, i) { T(c, o, { f: 392, f2: 349, type: 'triangle', at: at, dur: i ? 0.6 : 0.4, vol: 0.42, a: 0.08 }); });
+      } },
+      { id: 'wind-howl', name: 'Wind Howl', cat: 'horror', description: 'A howling wind gust for storms, moors and spooky ambience.', dur: 2.6, pop: 74, added: '2026-12-25', tags: 'wind howl storm gust spooky ambience', scenes: ['horror'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        N(c, o, { at: 0, dur: 2.4, vol: 0.4, f: 420, f2: 1150, q: 6, a: 0.7 }); T(c, o, { f: 310, f2: 620, at: 0.3, dur: 1.8, vol: 0.07, a: 0.6 });
+      } },
+      { id: 'music-box-creep', name: 'Creepy Music Box', cat: 'horror', description: 'A slow, detuned music-box melody for creepy dollhouse scenes.', dur: 2.8, pop: 82, added: '2026-12-25', tags: 'music box creepy melody dollhouse horror', scenes: ['horror'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        [1047, 784, 880, 659, 784].forEach(function (f, i) { T(c, o, { f: f * 1.003, at: i * 0.5, dur: 0.85, vol: 0.3 }); T(c, o, { f: f * 3, at: i * 0.5, dur: 0.3, vol: 0.05 }); });
+      } },
+      { id: 'whisper-whoosh', name: 'Whisper Whoosh', cat: 'horror', description: 'A breathy whisper whoosh for ghostly passes and jump-scare builds.', dur: 1.4, pop: 76, added: '2026-12-25', tags: 'whisper ghost whoosh breath scary', scenes: ['horror'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        N(c, o, { at: 0, dur: 1.15, vol: 0.36, f: 1400, f2: 700, q: 3, a: 0.35 }); N(c, o, { at: 0.55, dur: 0.7, vol: 0.22, f: 2100, f2: 900, q: 4, a: 0.2 });
       } },
     ];

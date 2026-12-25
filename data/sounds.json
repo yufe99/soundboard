@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated": "2026-12-12",
+  "generated": "2026-12-25",
   "sounds": [
     {
       "slug": "airhorn",
@@ -268,7 +268,7 @@
       "published_at": "2026-12-05",
       "popularity_score": 70,
       "featured": false,
-      "new_this_week": true
+      "new_this_week": false
     },
     {
       "slug": "bass-drop",
@@ -598,7 +598,7 @@
       "published_at": "2026-12-02",
       "popularity_score": 61,
       "featured": false,
-      "new_this_week": true
+      "new_this_week": false
     },
     {
       "slug": "ping",
@@ -843,7 +843,7 @@
       "published_at": "2026-12-08",
       "popularity_score": 81,
       "featured": false,
-      "new_this_week": true
+      "new_this_week": false
     },
     {
       "slug": "stream-start",
@@ -874,7 +874,7 @@
       "published_at": "2026-12-04",
       "popularity_score": 64,
       "featured": false,
-      "new_this_week": true
+      "new_this_week": false
     },
     {
       "slug": "disconnect",
@@ -1150,7 +1150,7 @@
       "published_at": "2026-12-02",
       "popularity_score": 67,
       "featured": false,
-      "new_this_week": true
+      "new_this_week": false
     },
     {
       "slug": "level-up",
@@ -1465,7 +1465,7 @@
       "published_at": "2026-12-06",
       "popularity_score": 55,
       "featured": false,
-      "new_this_week": true
+      "new_this_week": false
     },
     {
       "slug": "thunder",
@@ -1526,7 +1526,7 @@
       "published_at": "2026-12-07",
       "popularity_score": 72,
       "featured": false,
-      "new_this_week": true
+      "new_this_week": false
     },
     {
       "slug": "heartbeat",
@@ -1682,7 +1682,7 @@
       "published_at": "2026-12-03",
       "popularity_score": 69,
       "featured": false,
-      "new_this_week": true
+      "new_this_week": false
     },
     {
       "slug": "bell-toll",
@@ -1713,6 +1713,736 @@
       "added_date": "2026-08-25",
       "published_at": "2026-08-25",
       "popularity_score": 71,
+      "featured": false,
+      "new_this_week": false
+    },
+    {
+      "slug": "record-rewind",
+      "name": "Record Rewind",
+      "category": "meme",
+      "description": "A fast vinyl rewind whoosh for flashbacks, edits and do-overs.",
+      "tags": [
+        "rewind",
+        "vinyl",
+        "reverse",
+        "flashback",
+        "edit"
+      ],
+      "scenes": [
+        "meme"
+      ],
+      "source_url": "https://soundboard.guru/sounds/record-rewind/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/record-rewind/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 1.1,
+      "audio_path": "assets/audio/record-rewind.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 78,
+      "featured": false,
+      "new_this_week": true
+    },
+    {
+      "slug": "cartoon-slip",
+      "name": "Cartoon Slip",
+      "category": "meme",
+      "description": "A slippery cartoon slide-and-thud for pratfalls and wipeouts.",
+      "tags": [
+        "slip",
+        "fall",
+        "cartoon",
+        "pratfall",
+        "thud"
+      ],
+      "scenes": [
+        "meme"
+      ],
+      "source_url": "https://soundboard.guru/sounds/cartoon-slip/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/cartoon-slip/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 1.2,
+      "audio_path": "assets/audio/cartoon-slip.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 73,
+      "featured": false,
+      "new_this_week": true
+    },
+    {
+      "slug": "epic-riser",
+      "name": "Epic Riser",
+      "category": "meme",
+      "description": "A rising synth sweep that builds to a trailer-style hit.",
+      "tags": [
+        "riser",
+        "build",
+        "trailer",
+        "sweep",
+        "hype"
+      ],
+      "scenes": [
+        "meme"
+      ],
+      "source_url": "https://soundboard.guru/sounds/epic-riser/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/epic-riser/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 2.2,
+      "audio_path": "assets/audio/epic-riser.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 81,
+      "featured": false,
+      "new_this_week": true
+    },
+    {
+      "slug": "dramatic-piano",
+      "name": "Dramatic Piano Hit",
+      "category": "meme",
+      "description": "A low dramatic piano-style chord hit for shocking announcements.",
+      "tags": [
+        "piano",
+        "dramatic",
+        "chord",
+        "shock",
+        "announcement"
+      ],
+      "scenes": [
+        "meme"
+      ],
+      "source_url": "https://soundboard.guru/sounds/dramatic-piano/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/dramatic-piano/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 1.8,
+      "audio_path": "assets/audio/dramatic-piano.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 76,
+      "featured": false,
+      "new_this_week": true
+    },
+    {
+      "slug": "squeaky-toy",
+      "name": "Squeaky Toy",
+      "category": "funny",
+      "description": "A dog-toy squeak for cute interruptions and pet comedy.",
+      "tags": [
+        "squeak",
+        "toy",
+        "dog",
+        "pet",
+        "cute"
+      ],
+      "scenes": [
+        "funny"
+      ],
+      "source_url": "https://soundboard.guru/sounds/squeaky-toy/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/squeaky-toy/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 0.7,
+      "audio_path": "assets/audio/squeaky-toy.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 68,
+      "featured": false,
+      "new_this_week": true
+    },
+    {
+      "slug": "whoopee-cushion",
+      "name": "Whoopee Cushion",
+      "category": "funny",
+      "description": "A whoopee-cushion raspberry for pranks and classroom chaos.",
+      "tags": [
+        "whoopee",
+        "cushion",
+        "prank",
+        "raspberry",
+        "funny"
+      ],
+      "scenes": [
+        "funny"
+      ],
+      "source_url": "https://soundboard.guru/sounds/whoopee-cushion/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/whoopee-cushion/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 1.0,
+      "audio_path": "assets/audio/whoopee-cushion.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 79,
+      "featured": false,
+      "new_this_week": true
+    },
+    {
+      "slug": "cartoon-snore",
+      "name": "Cartoon Snore",
+      "category": "funny",
+      "description": "A cartoon snore loop for sleepy characters and boring meetings.",
+      "tags": [
+        "snore",
+        "sleep",
+        "cartoon",
+        "boring",
+        "tired"
+      ],
+      "scenes": [
+        "funny"
+      ],
+      "source_url": "https://soundboard.guru/sounds/cartoon-snore/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/cartoon-snore/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 2.4,
+      "audio_path": "assets/audio/cartoon-snore.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 64,
+      "featured": false,
+      "new_this_week": true
+    },
+    {
+      "slug": "popcorn-pop",
+      "name": "Popcorn Pop",
+      "category": "funny",
+      "description": "A burst of popcorn pops for movie nights and snack breaks.",
+      "tags": [
+        "popcorn",
+        "pop",
+        "movie",
+        "snack",
+        "burst"
+      ],
+      "scenes": [
+        "funny"
+      ],
+      "source_url": "https://soundboard.guru/sounds/popcorn-pop/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/popcorn-pop/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 1.6,
+      "audio_path": "assets/audio/popcorn-pop.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 62,
+      "featured": false,
+      "new_this_week": true
+    },
+    {
+      "slug": "screen-share-chime",
+      "name": "Screen Share Chime",
+      "category": "discord",
+      "description": "A soft two-note chime for starting a screen share or stream segment.",
+      "tags": [
+        "screen",
+        "share",
+        "chime",
+        "stream",
+        "start",
+        "present"
+      ],
+      "scenes": [
+        "discord"
+      ],
+      "source_url": "https://soundboard.guru/sounds/screen-share-chime/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/screen-share-chime/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 0.9,
+      "audio_path": "assets/audio/screen-share-chime.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 71,
+      "featured": false,
+      "new_this_week": false
+    },
+    {
+      "slug": "message-whoosh",
+      "name": "Message Whoosh",
+      "category": "discord",
+      "description": "A quick whoosh for sending a message, swipe or transition.",
+      "tags": [
+        "whoosh",
+        "send",
+        "message",
+        "swipe",
+        "transition"
+      ],
+      "scenes": [
+        "discord"
+      ],
+      "source_url": "https://soundboard.guru/sounds/message-whoosh/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/message-whoosh/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 0.6,
+      "audio_path": "assets/audio/message-whoosh.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 74,
+      "featured": false,
+      "new_this_week": false
+    },
+    {
+      "slug": "boost-sparkle",
+      "name": "Boost Sparkle",
+      "category": "discord",
+      "description": "A sparkly arpeggio for server boosts, rewards and celebrations.",
+      "tags": [
+        "boost",
+        "sparkle",
+        "reward",
+        "celebration",
+        "server"
+      ],
+      "scenes": [
+        "discord"
+      ],
+      "source_url": "https://soundboard.guru/sounds/boost-sparkle/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/boost-sparkle/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 1.2,
+      "audio_path": "assets/audio/boost-sparkle.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 77,
+      "featured": false,
+      "new_this_week": false
+    },
+    {
+      "slug": "mic-test-beep",
+      "name": "Mic Test Beep",
+      "category": "discord",
+      "description": "A clean mic-test beep for checking levels before a call or stream.",
+      "tags": [
+        "mic",
+        "test",
+        "beep",
+        "check",
+        "levels",
+        "call"
+      ],
+      "scenes": [
+        "discord"
+      ],
+      "source_url": "https://soundboard.guru/sounds/mic-test-beep/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/mic-test-beep/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 0.8,
+      "audio_path": "assets/audio/mic-test-beep.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 66,
+      "featured": false,
+      "new_this_week": false
+    },
+    {
+      "slug": "checkpoint-chime",
+      "name": "Checkpoint Chime",
+      "category": "gaming",
+      "description": "A checkpoint chime for saves, respawns and progress markers.",
+      "tags": [
+        "checkpoint",
+        "save",
+        "respawn",
+        "progress",
+        "game"
+      ],
+      "scenes": [
+        "gaming"
+      ],
+      "source_url": "https://soundboard.guru/sounds/checkpoint-chime/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/checkpoint-chime/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 1.1,
+      "audio_path": "assets/audio/checkpoint-chime.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 80,
+      "featured": false,
+      "new_this_week": false
+    },
+    {
+      "slug": "health-pickup",
+      "name": "Health Pickup",
+      "category": "gaming",
+      "description": "A warm health-pickup shimmer for heals and item grabs.",
+      "tags": [
+        "health",
+        "pickup",
+        "heal",
+        "item",
+        "restore",
+        "game"
+      ],
+      "scenes": [
+        "gaming"
+      ],
+      "source_url": "https://soundboard.guru/sounds/health-pickup/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/health-pickup/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 1.0,
+      "audio_path": "assets/audio/health-pickup.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 75,
+      "featured": false,
+      "new_this_week": false
+    },
+    {
+      "slug": "sword-swing",
+      "name": "Sword Swing",
+      "category": "gaming",
+      "description": "A sharp sword swing whoosh for melee attacks and edits.",
+      "tags": [
+        "sword",
+        "swing",
+        "slash",
+        "melee",
+        "attack",
+        "game"
+      ],
+      "scenes": [
+        "gaming"
+      ],
+      "source_url": "https://soundboard.guru/sounds/sword-swing/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/sword-swing/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 0.7,
+      "audio_path": "assets/audio/sword-swing.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 83,
+      "featured": false,
+      "new_this_week": false
+    },
+    {
+      "slug": "boss-warning",
+      "name": "Boss Warning",
+      "category": "gaming",
+      "description": "A two-tone boss warning alarm for big fights and danger moments.",
+      "tags": [
+        "boss",
+        "warning",
+        "alarm",
+        "danger",
+        "fight",
+        "game"
+      ],
+      "scenes": [
+        "gaming"
+      ],
+      "source_url": "https://soundboard.guru/sounds/boss-warning/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/boss-warning/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 1.8,
+      "audio_path": "assets/audio/boss-warning.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 84,
+      "featured": false,
+      "new_this_week": false
+    },
+    {
+      "slug": "thinking-tick",
+      "name": "Thinking Clock Tick",
+      "category": "classroom",
+      "description": "A ticking clock for quizzes, timers and thinking time.",
+      "tags": [
+        "clock",
+        "tick",
+        "timer",
+        "quiz",
+        "thinking",
+        "classroom"
+      ],
+      "scenes": [
+        "classroom"
+      ],
+      "source_url": "https://soundboard.guru/sounds/thinking-tick/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/thinking-tick/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 2.0,
+      "audio_path": "assets/audio/thinking-tick.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 72,
+      "featured": false,
+      "new_this_week": false
+    },
+    {
+      "slug": "page-turn",
+      "name": "Page Turn",
+      "category": "classroom",
+      "description": "A soft page turn for reading, lessons and transitions.",
+      "tags": [
+        "page",
+        "turn",
+        "book",
+        "reading",
+        "lesson",
+        "paper"
+      ],
+      "scenes": [
+        "classroom"
+      ],
+      "source_url": "https://soundboard.guru/sounds/page-turn/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/page-turn/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 0.8,
+      "audio_path": "assets/audio/page-turn.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 61,
+      "featured": false,
+      "new_this_week": false
+    },
+    {
+      "slug": "presentation-click",
+      "name": "Presentation Click",
+      "category": "classroom",
+      "description": "A presentation remote click for slide changes and talks.",
+      "tags": [
+        "presentation",
+        "click",
+        "slide",
+        "remote",
+        "talk"
+      ],
+      "scenes": [
+        "classroom"
+      ],
+      "source_url": "https://soundboard.guru/sounds/presentation-click/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/presentation-click/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 0.4,
+      "audio_path": "assets/audio/presentation-click.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 63,
+      "featured": false,
+      "new_this_week": false
+    },
+    {
+      "slug": "hand-raise-chime",
+      "name": "Hand Raise Chime",
+      "category": "classroom",
+      "description": "A gentle chime for questions, hand raises and attention checks.",
+      "tags": [
+        "hand",
+        "raise",
+        "question",
+        "chime",
+        "attention",
+        "class"
+      ],
+      "scenes": [
+        "classroom"
+      ],
+      "source_url": "https://soundboard.guru/sounds/hand-raise-chime/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/hand-raise-chime/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 0.9,
+      "audio_path": "assets/audio/hand-raise-chime.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 67,
+      "featured": false,
+      "new_this_week": false
+    },
+    {
+      "slug": "owl-hoot",
+      "name": "Owl Hoot",
+      "category": "horror",
+      "description": "A distant owl hoot for night scenes and haunted woods.",
+      "tags": [
+        "owl",
+        "hoot",
+        "night",
+        "woods",
+        "haunted"
+      ],
+      "scenes": [
+        "horror"
+      ],
+      "source_url": "https://soundboard.guru/sounds/owl-hoot/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/owl-hoot/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 1.6,
+      "audio_path": "assets/audio/owl-hoot.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 70,
+      "featured": false,
+      "new_this_week": false
+    },
+    {
+      "slug": "wind-howl",
+      "name": "Wind Howl",
+      "category": "horror",
+      "description": "A howling wind gust for storms, moors and spooky ambience.",
+      "tags": [
+        "wind",
+        "howl",
+        "storm",
+        "gust",
+        "spooky",
+        "ambience"
+      ],
+      "scenes": [
+        "horror"
+      ],
+      "source_url": "https://soundboard.guru/sounds/wind-howl/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/wind-howl/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 2.6,
+      "audio_path": "assets/audio/wind-howl.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 74,
+      "featured": false,
+      "new_this_week": false
+    },
+    {
+      "slug": "music-box-creep",
+      "name": "Creepy Music Box",
+      "category": "horror",
+      "description": "A slow, detuned music-box melody for creepy dollhouse scenes.",
+      "tags": [
+        "music",
+        "box",
+        "creepy",
+        "melody",
+        "dollhouse",
+        "horror"
+      ],
+      "scenes": [
+        "horror"
+      ],
+      "source_url": "https://soundboard.guru/sounds/music-box-creep/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/music-box-creep/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 2.8,
+      "audio_path": "assets/audio/music-box-creep.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 82,
+      "featured": false,
+      "new_this_week": false
+    },
+    {
+      "slug": "whisper-whoosh",
+      "name": "Whisper Whoosh",
+      "category": "horror",
+      "description": "A breathy whisper whoosh for ghostly passes and jump-scare builds.",
+      "tags": [
+        "whisper",
+        "ghost",
+        "whoosh",
+        "breath",
+        "scary"
+      ],
+      "scenes": [
+        "horror"
+      ],
+      "source_url": "https://soundboard.guru/sounds/whisper-whoosh/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/whisper-whoosh/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 1.4,
+      "audio_path": "assets/audio/whisper-whoosh.mp3",
+      "added_date": "2026-12-25",
+      "published_at": "2026-12-25",
+      "popularity_score": 76,
       "featured": false,
       "new_this_week": false
     }
