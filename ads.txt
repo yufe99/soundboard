@@ -1,4 +1,1 @@
-# ads.txt for soundboard.guru
-# No advertising account is active yet (25 December 2026), so no
-# authorized sellers are declared. This file will list the
-# publisher line once an ad account is approved.
+google.com, pub-4907271903690620, DIRECT, f08c47fec0942fa0
