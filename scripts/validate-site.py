@@ -105,6 +105,8 @@ def collect_pages():
     pages = {}
     fixed = ["index.html", "categories/index.html",
              "discord-soundboard/index.html",
+             "how-to-add-soundboard-to-discord/index.html",
+             "soundboard-unblocked/index.html",
              "legal/index.html", "contact/index.html"]
     for rel in fixed + list(CATEGORY_PAGES):
         text = read_text(rel)
