@@ -213,6 +213,27 @@ export default {
     });
     const pageResponse = await env.ASSETS.fetch(pageRequest);
 
+    /* Unknown paths must be a real 404, not a soft-404 copy of the
+       homepage. The assets layer answers unknown page paths with the
+       homepage (200), so detect that by comparing the served page's
+       canonical URL with the requested path: every real page's
+       canonical is itself. On mismatch, serve /404.html with a 404
+       status. */
+    if (pageResponse.ok && request.method === 'GET') {
+      const body = await pageResponse.text();
+      const canon = body.match(/<link rel="canonical" href="https:\/\/soundboard\.guru([^"]*)"/);
+      if (!canon || canon[1] !== pageCleanPath(pathname)) {
+        const notFound = await env.ASSETS.fetch(new URL('/404.html', url).toString());
+        const headers = new Headers(notFound.headers);
+        headers.set('Content-Type', 'text/html; charset=utf-8');
+        return new Response(await notFound.text(), { status: 404, headers: headers });
+      }
+      return new Response(body, {
+        status: pageResponse.status,
+        headers: pageResponse.headers
+      });
+    }
+
     return withContentType(pageResponse, null);
   }
 };

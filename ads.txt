@@ -1,8 +1,4 @@
 # ads.txt for soundboard.guru
-# Status: advertising account pending approval (2026-12-25).
-# Once the Google AdSense publisher account is approved, replace this
-# placeholder with the single authorized-seller line AdSense provides,
-# in the form:
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
-# (pub-XXXXXXXXXXXXXXXX = the real publisher ID from the AdSense account.
-#  Do not publish a guessed or borrowed publisher ID here.)
+# No advertising account is active yet (25 December 2026), so no
+# authorized sellers are declared. This file will list the
+# publisher line once an ad account is approved.

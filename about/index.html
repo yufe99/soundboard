@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Soundboard — Original Synthesized Sounds, Free to Use</title>
+  <meta name="description" content="About Soundboard: 80 free instant-play sound effects, every one an original synthesized recording with MP3 files, clear licensing and no signup.">
+  <link rel="canonical" href="https://soundboard.guru/about/">
+  <meta property="og:title" content="About Soundboard — Original Synthesized Sounds, Free to Use">
+  <meta property="og:description" content="About Soundboard: 80 free instant-play sound effects, every one an original synthesized recording with MP3 files, clear licensing and no signup.">
+  <meta property="og:url" content="https://soundboard.guru/about/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/styles.css">
+<script src="/scripts/site-settings.js"></script>
+<script defer data-domain="soundboard.guru" src="https://plausible.shipsolo.io/js/script.js"></script>
+<script>
+  /* Clarity loads from the site's own settings (scripts/site-settings.js). */
+  (function () {
+    'use strict';
+    var clarityId = window.__siteSettings__ && window.__siteSettings__.analyticsTags && window.__siteSettings__.analyticsTags.clarity;
+    if (!clarityId) { return; }
+    window.clarity = window.clarity || function () {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+    var s = document.createElement('script');
+    s.src = 'https://www.clarity.ms/tag/' + clarityId;
+    s.async = true;
+    document.head.appendChild(s);
+  })();
+</script>
+<script src="/scripts/site-events.js"></script>
+<script>
+  /* Events go through the site's one helper (window.siteEvents.record) at
+     the moment each happens; key events are never reported on page load. */
+  (function () {
+    'use strict';
+    function send(name, props) {
+      if (window.siteEvents && typeof window.siteEvents.record === 'function') {
+        window.siteEvents.record(name, props || {});
+      }
+    }
+    /* page_view: once, when the page is viewed. */
+    function pageView() {
+      var nav = (performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null) || {};
+      var ref = document.referrer || '';
+      var same = false;
+      if (ref) { try { same = new URL(ref, location.href).origin === location.origin; } catch (e) {} }
+      var props = {};
+      if ((!ref || !same) && nav.type !== 'reload') {
+        props.entrance = true;
+        if (ref && !same) { try { props.referrer = new URL(ref).hostname; } catch (e) {} }
+      }
+      try { var u = new URL(location.href).searchParams.get('utm_source'); if (u) { props.utm_source = u; } } catch (e) {}
+      send('page_view', props);
+    }
+    /* checkout: when a checkout action happens (a buy/upgrade press or the
+       selling funnel's CTA) — at the moment of the press, never on page
+       load; quiet on this site, which sells no plan. */
+    document.addEventListener('click', function (ev) {
+      var el = ev.target && ev.target.closest
+        ? ev.target.closest('[data-shipsite-cta],a[href*="/api/pay/checkout"],a[href*="/pricing"]')
+        : null;
+      if (el) { send('checkout', {}); }
+    });
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', pageView); }
+    else { pageView(); }
+  })();
+</script>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-PCK8W79XBE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PCK8W79XBE');</script></head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <p class="brand"><a href="/">Soundboard</a></p>
+    <nav class="scene-nav" aria-label="Browse by category">
+      <a href="/categories/meme/">Meme</a>
+      <a href="/categories/funny/">Funny</a>
+      <a href="/categories/discord/">Discord</a>
+      <a href="/categories/gaming/">Gaming</a>
+      <a href="/categories/classroom/">Classroom</a>
+      <a href="/categories/horror/">Horror</a>
+      <a href="/discord-soundboard/">Discord guide</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="breadcrumb"><a href="/">Home</a> / About</p>
+      <h1>About Soundboard</h1>
+      <p class="hero-sub">Soundboard (soundboard.guru) is a free online soundboard of 80 instant-play effects for Discord, streams, games, classrooms and video edits — every sound an original synthesized recording, playable in the browser and downloadable as MP3, with no signup and nothing to install.</p>
+    </section>
+
+    <section class="section" id="why">
+      <h2>Why this site exists</h2>
+      <p>Most soundboard sites are walls of unlabeled buttons backed by clips ripped from videos, games and other people's uploads. That creates two problems: you cannot tell whether a sound is safe to use in a monetized video or a classroom, and half the buttons stop working when the original upload disappears. Soundboard was built to fix both. Every effect here is made for this site, labeled with its duration, category and license, and given its own page so you can preview it, download it and share a direct link.</p>
+      <p>The library is organized around the moments people actually reach for a sound: meme reactions, comedy punctuation, Discord voice-channel cues, retro gaming effects, classroom signals and horror atmosphere. If you know the moment, you can find the sound in seconds by category or search.</p>
+    </section>
+
+    <section class="section" id="how-made">
+      <h2>How the sounds are made</h2>
+      <p>Each effect is synthesized from scratch with the Web Audio API — oscillators, filtered noise and pitch envelopes shaped into an airhorn blast, a coin chime, a creaky door or a heartbeat. No audio is sampled from films, games, shows, apps or other creators, and no voices are recorded; even the laugh track and the evil laugh are generated tones. The same sound definitions that play live in your browser are rendered offline into the MP3 files you can download, so what you preview is exactly what you get.</p>
+      <p>Because the sounds are original, the licensing is simple: use them in videos, streams, lessons, games and Discord servers, including monetized projects, without attribution. The full terms are on the <a href="/legal/">legal &amp; licensing page</a>, and every sound page lists its own source and license record.</p>
+    </section>
+
+    <section class="section" id="who">
+      <h2>Who runs it</h2>
+      <p>Soundboard is an independent project, built and maintained by a small team that also runs other free browser tools. There are no accounts, no paid plans and no tracking of what you download; the site is free to use, and advertising may be shown below the board in future to cover hosting costs. New sounds are added in batches — the library grew from 56 to 80 effects in December 2026 — and each addition gets the same treatment: synthesized original, its own page, an MP3 file and license record.</p>
+      <p>Corrections and suggestions genuinely shape the library. If a sound is mislabeled, a link is broken, or a moment you need has no sound yet, tell us.</p>
+    </section>
+
+    <section class="section" id="contact-about">
+      <h2>Get in touch</h2>
+      <p>Email <a href="mailto:hello@soundboard.guru">hello@soundboard.guru</a> for anything — rights questions, privacy, broken links, sound suggestions — or use the <a href="/contact/">contact page</a> for the public GitHub tracker. Start exploring from the <a href="/">soundboard</a>, browse the <a href="/categories/">categories</a>, or read the <a href="/discord-soundboard/">Discord soundboard guide</a> if you want these sounds inside your server.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="/">Soundboard</a> · <a href="/categories/">Categories</a> · <a href="/discord-soundboard/">Discord guide</a> · <a href="/about/">About</a> · <a href="/legal/">Legal &amp; licensing</a> · <a href="/legal/#privacy">Privacy</a> · <a href="/legal/#terms">Terms</a> · <a href="/contact/">Contact</a></p>
+    <p><button type="button" class="btn btn-ghost" data-copy-link>Copy share link for this page</button></p>
+    <p class="muted">Every sound on this site is an original synthesized effect. Source and license details are listed on each sound page.</p>
+  </footer>
+
+  <script src="/assets/catalog.js"></script>
+  <script src="/scripts/soundboard.js"></script>
+</body>
+</html>
