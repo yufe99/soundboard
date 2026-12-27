@@ -1,5 +1,5 @@
 /* ================================================================
-   Soundboard catalog — all 80 sounds, kept in sync with
+   Soundboard catalog — all 83 sounds, kept in sync with
    data/sounds.json. Each entry: id, name, cat (category),
    description, dur (seconds), pop (editorial popularity score
    1-100, drives the Trending shelf), added (YYYY-MM-DD the sound
@@ -378,5 +378,14 @@ var SOUNDS = [
       } },
       { id: 'whisper-whoosh', name: 'Whisper Whoosh', cat: 'horror', description: 'A breathy whisper whoosh for ghostly passes and jump-scare builds.', dur: 1.4, pop: 76, added: '2026-12-25', tags: 'whisper ghost whoosh breath scary', scenes: ['horror'], featured: false, newThisWeek: false, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
         N(c, o, { at: 0, dur: 1.15, vol: 0.36, f: 1400, f2: 700, q: 3, a: 0.35 }); N(c, o, { at: 0.55, dur: 0.7, vol: 0.22, f: 2100, f2: 900, q: 4, a: 0.2 });
+      } },
+      { id: 'dog-bark', name: 'Dog Bark', cat: 'funny', description: 'A double woof dog bark for pet jokes, doorbell pranks and attention-grabbing moments.', dur: 1.2, pop: 82, added: '2026-12-26', tags: 'dog bark barking woof pet puppy', scenes: ['funny'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        [0, 0.42].forEach(function (at) { T(c, o, { f: 420, f2: 180, type: 'sawtooth', at: at, dur: 0.24, vol: 0.5 }); T(c, o, { f: 840, f2: 360, type: 'square', at: at, dur: 0.2, vol: 0.18 }); N(c, o, { at: at, dur: 0.18, vol: 0.3, f: 1100, f2: 500, q: 1.2 }); });
+      } },
+      { id: 'long-fart', name: 'Long Fart', cat: 'meme', description: 'A long, drawn-out cartoon fart that keeps going well past the point of politeness.', dur: 2.4, pop: 78, added: '2026-12-26', tags: 'long fart funny gross prank toot', scenes: ['meme'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        var i; for (i = 0; i < 22; i++) { T(c, o, { f: 58 + ((i * 29) % 40), f2: 42, type: 'sawtooth', at: i * 0.1, dur: 0.12, vol: 0.48 }); } N(c, o, { at: 0, dur: 2.2, vol: 0.18, ft: 'lowpass', f: 360 });
+      } },
+      { id: 'wet-fart', name: 'Wet Fart', cat: 'meme', description: 'A wet, squelchy cartoon fart for maximum gross-out comedy timing.', dur: 1.4, pop: 74, added: '2026-12-26', tags: 'wet fart funny gross prank squelch', scenes: ['meme'], featured: false, newThisWeek: true, license: 'self-authored', attribution: 'Self-authored by Soundboard (soundboard.guru).', play: function (c, o) {
+        var i; for (i = 0; i < 10; i++) { T(c, o, { f: 95 - i * 4, f2: 50, type: 'sawtooth', at: i * 0.12, dur: 0.13, vol: 0.46 }); N(c, o, { at: i * 0.12, dur: 0.09, vol: 0.26, f: 700 - i * 40, q: 2 }); }
       } },
     ];
