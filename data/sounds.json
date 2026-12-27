@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "sounds": [
     {
       "slug": "airhorn",
@@ -214,7 +214,7 @@
       "slug": "dun-dun",
       "name": "Dun Dun Duuun",
       "category": "meme",
-      "description": "Dun dun duuun — a dramatic sting for shocking reveals and cliffhangers.",
+      "description": "Dun dun duuun \u2014 a dramatic sting for shocking reveals and cliffhangers.",
       "tags": [
         "dramatic",
         "dun",
@@ -423,7 +423,7 @@
       "slug": "rimshot",
       "name": "Rimshot",
       "category": "funny",
-      "description": "Ba-dum-tss — the rimshot that punctuates a punchline.",
+      "description": "Ba-dum-tss \u2014 the rimshot that punctuates a punchline.",
       "tags": [
         "rimshot",
         "ba",
@@ -1595,7 +1595,7 @@
       "slug": "evil-laugh",
       "name": "Evil Laugh",
       "category": "horror",
-      "description": "A villain evil laugh — muahaha — for schemes and Halloween.",
+      "description": "A villain evil laugh \u2014 muahaha \u2014 for schemes and Halloween.",
       "tags": [
         "evil",
         "laugh",
@@ -2445,6 +2445,99 @@
       "popularity_score": 76,
       "featured": false,
       "new_this_week": false
+    },
+    {
+      "slug": "dog-bark",
+      "name": "Dog Bark",
+      "category": "funny",
+      "description": "A double woof dog bark for pet jokes, doorbell pranks and attention-grabbing moments.",
+      "tags": [
+        "dog",
+        "bark",
+        "barking",
+        "woof",
+        "pet",
+        "puppy"
+      ],
+      "scenes": [
+        "funny"
+      ],
+      "source_url": "https://soundboard.guru/sounds/dog-bark/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/dog-bark/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 1.2,
+      "audio_path": "assets/audio/dog-bark.mp3",
+      "added_date": "2026-12-26",
+      "published_at": "2026-12-26",
+      "popularity_score": 82,
+      "featured": false,
+      "new_this_week": true
+    },
+    {
+      "slug": "long-fart",
+      "name": "Long Fart",
+      "category": "meme",
+      "description": "A long, drawn-out cartoon fart that keeps going well past the point of politeness.",
+      "tags": [
+        "long",
+        "fart",
+        "funny",
+        "gross",
+        "prank",
+        "toot"
+      ],
+      "scenes": [
+        "meme"
+      ],
+      "source_url": "https://soundboard.guru/sounds/long-fart/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/long-fart/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 2.4,
+      "audio_path": "assets/audio/long-fart.mp3",
+      "added_date": "2026-12-26",
+      "published_at": "2026-12-26",
+      "popularity_score": 78,
+      "featured": false,
+      "new_this_week": true
+    },
+    {
+      "slug": "wet-fart",
+      "name": "Wet Fart",
+      "category": "meme",
+      "description": "A wet, squelchy cartoon fart for maximum gross-out comedy timing.",
+      "tags": [
+        "wet",
+        "fart",
+        "funny",
+        "gross",
+        "prank",
+        "squelch"
+      ],
+      "scenes": [
+        "meme"
+      ],
+      "source_url": "https://soundboard.guru/sounds/wet-fart/",
+      "license": "self-authored",
+      "attribution_required": false,
+      "attribution_text": "Self-authored by Soundboard (soundboard.guru).",
+      "source": "https://soundboard.guru/sounds/wet-fart/",
+      "license_type": "self-authored",
+      "attribution": "Self-authored by Soundboard (soundboard.guru).",
+      "duration_seconds": 1.4,
+      "audio_path": "assets/audio/wet-fart.mp3",
+      "added_date": "2026-12-26",
+      "published_at": "2026-12-26",
+      "popularity_score": 74,
+      "featured": false,
+      "new_this_week": true
     }
   ]
 }
