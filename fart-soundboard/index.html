@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fart Soundboard — Free Fart Sounds & Prank Buttons</title>
+  <meta name="description" content="Fart soundboard with free fart sounds: classic toot, long fart, wet fart and whoopee cushion. Tap to play instantly or download the MP3 for pranks and Discord.">
+  <link rel="canonical" href="https://soundboard.guru/fart-soundboard/">
+  <meta property="og:title" content="Fart Soundboard — Free Fart Sounds & Prank Buttons">
+  <meta property="og:description" content="Fart soundboard with free fart sounds: classic toot, long fart, wet fart and whoopee cushion. Tap to play instantly or download the MP3 for pranks and Discord.">
+  <meta property="og:url" content="https://soundboard.guru/fart-soundboard/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/styles.css">
+<script src="/scripts/site-settings.js"></script>
+<script defer data-domain="soundboard.guru" src="https://plausible.shipsolo.io/js/script.js"></script>
+<script>
+  /* Clarity loads from the site's own settings (scripts/site-settings.js). */
+  (function () {
+    'use strict';
+    var clarityId = window.__siteSettings__ && window.__siteSettings__.analyticsTags && window.__siteSettings__.analyticsTags.clarity;
+    if (!clarityId) { return; }
+    window.clarity = window.clarity || function () {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+    var s = document.createElement('script');
+    s.src = 'https://www.clarity.ms/tag/' + clarityId;
+    s.async = true;
+    document.head.appendChild(s);
+  })();
+</script>
+<script src="/scripts/site-events.js"></script>
+<script>
+  /* Events go through the site's one helper (window.siteEvents.record) at
+     the moment each happens; key events are never reported on page load. */
+  (function () {
+    'use strict';
+    function send(name, props) {
+      if (window.siteEvents && typeof window.siteEvents.record === 'function') {
+        window.siteEvents.record(name, props || {});
+      }
+    }
+    /* page_view: once, when the page is viewed. */
+    function pageView() {
+      var nav = (performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null) || {};
+      var ref = document.referrer || '';
+      var same = false;
+      if (ref) { try { same = new URL(ref, location.href).origin === location.origin; } catch (e) {} }
+      var props = {};
+      if ((!ref || !same) && nav.type !== 'reload') {
+        props.entrance = true;
+        if (ref && !same) { try { props.referrer = new URL(ref).hostname; } catch (e) {} }
+      }
+      try { var u = new URL(location.href).searchParams.get('utm_source'); if (u) { props.utm_source = u; } } catch (e) {}
+      send('page_view', props);
+    }
+    /* checkout: when a checkout action happens (a buy/upgrade press or the
+       selling funnel's CTA) — at the moment of the press, never on page
+       load; quiet on this site, which sells no plan. */
+    document.addEventListener('click', function (ev) {
+      var el = ev.target && ev.target.closest
+        ? ev.target.closest('[data-shipsite-cta],a[href*="/api/pay/checkout"],a[href*="/pricing"]')
+        : null;
+      if (el) { send('checkout', {}); }
+    });
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', pageView); }
+    else { pageView(); }
+  })();
+</script>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-PCK8W79XBE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PCK8W79XBE');</script><meta name="google-adsense-account" content="ca-pub-4907271903690620">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <p class="brand"><a href="/">Soundboard</a></p>
+    <nav class="scene-nav" aria-label="Browse by category">
+      <a href="/categories/meme/">Meme</a>
+      <a href="/categories/funny/">Funny</a>
+      <a href="/categories/discord/">Discord</a>
+      <a href="/categories/gaming/">Gaming</a>
+      <a href="/categories/classroom/">Classroom</a>
+      <a href="/categories/horror/">Horror</a>
+      <a href="/discord-soundboard/">Discord guide</a>
+      <a href="/soundboard-unblocked/">Unblocked</a>
+      <a href="/soundboard-sounds/">Sounds</a>
+      <a href="/soundboard-buttons/">Buttons</a>
+      <a href="/fart-soundboard/">Fart</a>
+      <a href="/funny-soundboard/">Funny</a>
+      <a href="/meme-soundboard/">Meme</a>
+      <a href="/dog-barking-soundboard/">Dog barking</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="breadcrumb"><a href="/">Home</a> / Fart Soundboard</p>
+      <h1>Fart Soundboard</h1>
+      <p class="hero-sub">The fart soundboard: a classic toot, a long fart that overstays its welcome, a wet squelchy one and the whoopee cushion. Tap a pad to play it instantly, or download the MP3 for your next prank.</p>
+      <ul id="board-list" class="board-list">
+          <li class="board-item" data-scene="meme">
+            <button type="button" class="board-btn" data-play-sound="fart" aria-label="Play Fart">
+              <span class="board-name">▶ Fart</span>
+              <span class="board-meta">1 s · fart funny gross prank toot</span>
+            </button>
+            <a class="board-link" href="/sounds/fart/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="meme">
+            <button type="button" class="board-btn" data-play-sound="long-fart" aria-label="Play Long Fart">
+              <span class="board-name">▶ Long Fart</span>
+              <span class="board-meta">2.4 s · long fart funny gross prank toot</span>
+            </button>
+            <a class="board-link" href="/sounds/long-fart/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="meme">
+            <button type="button" class="board-btn" data-play-sound="wet-fart" aria-label="Play Wet Fart">
+              <span class="board-name">▶ Wet Fart</span>
+              <span class="board-meta">1.4 s · wet fart funny gross prank squelch</span>
+            </button>
+            <a class="board-link" href="/sounds/wet-fart/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="whoopee-cushion" aria-label="Play Whoopee Cushion">
+              <span class="board-name">▶ Whoopee Cushion</span>
+              <span class="board-meta">1.0 s · whoopee cushion prank raspberry funny</span>
+            </button>
+            <a class="board-link" href="/sounds/whoopee-cushion/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="duck-squeak" aria-label="Play Rubber Duck">
+              <span class="board-name">▶ Rubber Duck</span>
+              <span class="board-meta">0.6 s · duck squeak rubber toy bath</span>
+            </button>
+            <a class="board-link" href="/sounds/duck-squeak/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="meme">
+            <button type="button" class="board-btn" data-play-sound="boing" aria-label="Play Cartoon Boing">
+              <span class="board-name">▶ Cartoon Boing</span>
+              <span class="board-meta">0.9 s · boing spring cartoon bounce</span>
+            </button>
+            <a class="board-link" href="/sounds/boing/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="meme">
+            <button type="button" class="board-btn" data-play-sound="cartoon-slip" aria-label="Play Cartoon Slip">
+              <span class="board-name">▶ Cartoon Slip</span>
+              <span class="board-meta">1.2 s · slip fall cartoon pratfall thud</span>
+            </button>
+            <a class="board-link" href="/sounds/cartoon-slip/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="clown-horn" aria-label="Play Clown Horn">
+              <span class="board-name">▶ Clown Horn</span>
+              <span class="board-meta">1 s · clown horn honk circus awooga</span>
+            </button>
+            <a class="board-link" href="/sounds/clown-horn/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="squeaky-toy" aria-label="Play Squeaky Toy">
+              <span class="board-name">▶ Squeaky Toy</span>
+              <span class="board-meta">0.7 s · squeak toy dog pet cute</span>
+            </button>
+            <a class="board-link" href="/sounds/squeaky-toy/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="cartoon-snore" aria-label="Play Cartoon Snore">
+              <span class="board-name">▶ Cartoon Snore</span>
+              <span class="board-meta">2.4 s · snore sleep cartoon boring tired</span>
+            </button>
+            <a class="board-link" href="/sounds/cartoon-snore/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="bubble-pop" aria-label="Play Bubble Pop">
+              <span class="board-name">▶ Bubble Pop</span>
+              <span class="board-meta">0.35 s · pop bubble click blip</span>
+            </button>
+            <a class="board-link" href="/sounds/bubble-pop/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="popcorn-pop" aria-label="Play Popcorn Pop">
+              <span class="board-name">▶ Popcorn Pop</span>
+              <span class="board-meta">1.6 s · popcorn pop movie snack burst</span>
+            </button>
+            <a class="board-link" href="/sounds/popcorn-pop/">Open sound page ↗</a>
+          </li>
+      </ul>
+      <p class="muted">Every pad plays instantly in your browser and every MP3 download is free — no sign-up. Browse the <a href="/">full soundboard</a> with all 83 sounds, or jump to <a href="/soundboard-sounds/">soundboard sounds</a>, <a href="/soundboard-buttons/">soundboard buttons</a>, the <a href="/fart-soundboard/">fart soundboard</a>, <a href="/funny-soundboard/">funny soundboard</a>, <a href="/meme-soundboard/">meme soundboard</a> and <a href="/dog-barking-soundboard/">dog barking soundboard</a>.</p>
+    </section>
+
+    <section class="section">
+      <h2>Picking the right fart for the moment</h2>
+      <p>Fart comedy is timing comedy, and different farts do different jobs. The classic <a href="/sounds/fart/">fart</a> is a one-second toot: quick, deniable, perfect for punctuating a sentence. The <a href="/sounds/long-fart/">long fart</a> runs over two seconds and keeps going after the laugh starts, which is the whole joke. The <a href="/sounds/wet-fart/">wet fart</a> adds a squelch for maximum gross-out. And the <a href="/sounds/whoopee-cushion/">whoopee cushion</a> is the prank classic — the sound of someone sitting down at exactly the wrong moment.</p>
+      <p>All four are original effects synthesized live in your browser, so they play the instant you tap, with no file to load and no sign-up. The rest of this board rounds out the prank toolkit: rubber duck squeak, cartoon slip, clown horn and squeaky toy. For a wider comedy bench, see the <a href="/funny-soundboard/">funny soundboard</a>.</p>
+    </section>
+
+    <section class="section">
+      <h2>Prank etiquette and using fart sounds elsewhere</h2>
+      <p>A fart button is funniest when the target can laugh too. In a voice channel, drop one after a boast or a dramatic pause; in a video edit, cut it under a character sitting down or bending over. Download the MP3 from any sound page to add it to a Discord server soundboard — the <a href="/discord-soundboard/">Discord guide</a> shows how — or to drop into an edit timeline.</p>
+      <p>Volume is part of the gag but also the risk: a fart at full blast through classroom speakers stops being a joke and starts being a disciplinary event. Test quietly first, and maybe skip the wet fart during a work presentation. Each sound page lists source and license details if you are publishing the result.</p>
+    </section>
+
+    <section class="section">
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        <div>
+          <dt>Are the fart sounds free to download?</dt>
+          <dd>Yes. Every pad plays instantly and every MP3 download is free, with no sign-up.</dd>
+        </div>
+        <div>
+          <dt>Which fart sound is the longest?</dt>
+          <dd>The long fart, at about 2.4 seconds. The classic fart is about 1 second and the wet fart about 1.4 seconds.</dd>
+        </div>
+        <div>
+          <dt>Can I add a fart sound to Discord?</dt>
+          <dd>Yes. Download the MP3 from the sound page and add it to your server following the Discord soundboard guide.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="/">Soundboard</a> · <a href="/categories/">Categories</a> · <a href="/soundboard-sounds/">Sounds</a> · <a href="/soundboard-buttons/">Buttons</a> · <a href="/fart-soundboard/">Fart</a> · <a href="/funny-soundboard/">Funny</a> · <a href="/meme-soundboard/">Meme</a> · <a href="/dog-barking-soundboard/">Dog barking</a> · <a href="/discord-soundboard/">Discord guide</a> · <a href="/about/">About</a> · <a href="/legal/">Legal &amp; licensing</a> · <a href="/legal/#privacy">Privacy</a> · <a href="/legal/#terms">Terms</a> · <a href="/contact/">Contact</a></p>
+    <p><button type="button" class="btn btn-ghost" data-copy-link>Copy share link for this page</button></p>
+    <p class="muted">Every sound on this site is an original synthesized effect. Source and license details are listed on each sound page.</p>
+  </footer>
+
+  <script src="/assets/catalog.js"></script>
+  <script src="/scripts/soundboard.js"></script>
+</body>
+</html>
