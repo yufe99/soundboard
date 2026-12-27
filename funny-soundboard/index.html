@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funny Soundboard — Free Funny Sounds & Comedy Buttons</title>
+  <meta name="description" content="Funny soundboard with free funny sounds: laugh track, rimshot, crickets, clown horn, whoopee cushion and more. Tap to play or download MP3s for jokes and streams.">
+  <link rel="canonical" href="https://soundboard.guru/funny-soundboard/">
+  <meta property="og:title" content="Funny Soundboard — Free Funny Sounds & Comedy Buttons">
+  <meta property="og:description" content="Funny soundboard with free funny sounds: laugh track, rimshot, crickets, clown horn, whoopee cushion and more. Tap to play or download MP3s for jokes and streams.">
+  <meta property="og:url" content="https://soundboard.guru/funny-soundboard/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/styles.css">
+<script src="/scripts/site-settings.js"></script>
+<script defer data-domain="soundboard.guru" src="https://plausible.shipsolo.io/js/script.js"></script>
+<script>
+  /* Clarity loads from the site's own settings (scripts/site-settings.js). */
+  (function () {
+    'use strict';
+    var clarityId = window.__siteSettings__ && window.__siteSettings__.analyticsTags && window.__siteSettings__.analyticsTags.clarity;
+    if (!clarityId) { return; }
+    window.clarity = window.clarity || function () {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+    var s = document.createElement('script');
+    s.src = 'https://www.clarity.ms/tag/' + clarityId;
+    s.async = true;
+    document.head.appendChild(s);
+  })();
+</script>
+<script src="/scripts/site-events.js"></script>
+<script>
+  /* Events go through the site's one helper (window.siteEvents.record) at
+     the moment each happens; key events are never reported on page load. */
+  (function () {
+    'use strict';
+    function send(name, props) {
+      if (window.siteEvents && typeof window.siteEvents.record === 'function') {
+        window.siteEvents.record(name, props || {});
+      }
+    }
+    /* page_view: once, when the page is viewed. */
+    function pageView() {
+      var nav = (performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null) || {};
+      var ref = document.referrer || '';
+      var same = false;
+      if (ref) { try { same = new URL(ref, location.href).origin === location.origin; } catch (e) {} }
+      var props = {};
+      if ((!ref || !same) && nav.type !== 'reload') {
+        props.entrance = true;
+        if (ref && !same) { try { props.referrer = new URL(ref).hostname; } catch (e) {} }
+      }
+      try { var u = new URL(location.href).searchParams.get('utm_source'); if (u) { props.utm_source = u; } } catch (e) {}
+      send('page_view', props);
+    }
+    /* checkout: when a checkout action happens (a buy/upgrade press or the
+       selling funnel's CTA) — at the moment of the press, never on page
+       load; quiet on this site, which sells no plan. */
+    document.addEventListener('click', function (ev) {
+      var el = ev.target && ev.target.closest
+        ? ev.target.closest('[data-shipsite-cta],a[href*="/api/pay/checkout"],a[href*="/pricing"]')
+        : null;
+      if (el) { send('checkout', {}); }
+    });
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', pageView); }
+    else { pageView(); }
+  })();
+</script>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-PCK8W79XBE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PCK8W79XBE');</script><meta name="google-adsense-account" content="ca-pub-4907271903690620">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <p class="brand"><a href="/">Soundboard</a></p>
+    <nav class="scene-nav" aria-label="Browse by category">
+      <a href="/categories/meme/">Meme</a>
+      <a href="/categories/funny/">Funny</a>
+      <a href="/categories/discord/">Discord</a>
+      <a href="/categories/gaming/">Gaming</a>
+      <a href="/categories/classroom/">Classroom</a>
+      <a href="/categories/horror/">Horror</a>
+      <a href="/discord-soundboard/">Discord guide</a>
+      <a href="/soundboard-unblocked/">Unblocked</a>
+      <a href="/soundboard-sounds/">Sounds</a>
+      <a href="/soundboard-buttons/">Buttons</a>
+      <a href="/fart-soundboard/">Fart</a>
+      <a href="/funny-soundboard/">Funny</a>
+      <a href="/meme-soundboard/">Meme</a>
+      <a href="/dog-barking-soundboard/">Dog barking</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="breadcrumb"><a href="/">Home</a> / Funny Soundboard</p>
+      <h1>Funny Soundboard</h1>
+      <p class="hero-sub">A funny soundboard for punchlines, awkward silences and cartoon chaos. Tap a pad — laugh track, rimshot, crickets, clown horn — and it plays instantly. Free, no sign-up, MP3 files on every sound page.</p>
+      <ul id="board-list" class="board-list">
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="applause" aria-label="Play Applause">
+              <span class="board-name">▶ Applause</span>
+              <span class="board-meta">3 s · clap applause crowd cheering ovation</span>
+            </button>
+            <a class="board-link" href="/sounds/applause/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="laugh" aria-label="Play Laugh Track">
+              <span class="board-name">▶ Laugh Track</span>
+              <span class="board-meta">2.4 s · laugh haha laughing funny sitcom</span>
+            </button>
+            <a class="board-link" href="/sounds/laugh/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="crickets" aria-label="Play Crickets">
+              <span class="board-name">▶ Crickets</span>
+              <span class="board-meta">2.8 s · crickets silence awkward joke bombed</span>
+            </button>
+            <a class="board-link" href="/sounds/crickets/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="drumroll" aria-label="Play Drumroll">
+              <span class="board-name">▶ Drumroll</span>
+              <span class="board-meta">2.4 s · drumroll suspense announcement reveal</span>
+            </button>
+            <a class="board-link" href="/sounds/drumroll/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="rimshot" aria-label="Play Rimshot">
+              <span class="board-name">▶ Rimshot</span>
+              <span class="board-meta">1 s · rimshot ba dum tss joke drum</span>
+            </button>
+            <a class="board-link" href="/sounds/rimshot/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="slide-whistle" aria-label="Play Slide Whistle">
+              <span class="board-name">▶ Slide Whistle</span>
+              <span class="board-meta">1.5 s · slide whistle cartoon fall up down</span>
+            </button>
+            <a class="board-link" href="/sounds/slide-whistle/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="party-horn" aria-label="Play Party Horn">
+              <span class="board-name">▶ Party Horn</span>
+              <span class="board-meta">1.2 s · party horn celebration birthday kazoo</span>
+            </button>
+            <a class="board-link" href="/sounds/party-horn/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="duck-squeak" aria-label="Play Rubber Duck">
+              <span class="board-name">▶ Rubber Duck</span>
+              <span class="board-meta">0.6 s · duck squeak rubber toy bath</span>
+            </button>
+            <a class="board-link" href="/sounds/duck-squeak/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="clown-horn" aria-label="Play Clown Horn">
+              <span class="board-name">▶ Clown Horn</span>
+              <span class="board-meta">1 s · clown horn honk circus awooga</span>
+            </button>
+            <a class="board-link" href="/sounds/clown-horn/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="bubble-pop" aria-label="Play Bubble Pop">
+              <span class="board-name">▶ Bubble Pop</span>
+              <span class="board-meta">0.35 s · pop bubble click blip</span>
+            </button>
+            <a class="board-link" href="/sounds/bubble-pop/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="squeaky-toy" aria-label="Play Squeaky Toy">
+              <span class="board-name">▶ Squeaky Toy</span>
+              <span class="board-meta">0.7 s · squeak toy dog pet cute</span>
+            </button>
+            <a class="board-link" href="/sounds/squeaky-toy/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="whoopee-cushion" aria-label="Play Whoopee Cushion">
+              <span class="board-name">▶ Whoopee Cushion</span>
+              <span class="board-meta">1.0 s · whoopee cushion prank raspberry funny</span>
+            </button>
+            <a class="board-link" href="/sounds/whoopee-cushion/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="cartoon-snore" aria-label="Play Cartoon Snore">
+              <span class="board-name">▶ Cartoon Snore</span>
+              <span class="board-meta">2.4 s · snore sleep cartoon boring tired</span>
+            </button>
+            <a class="board-link" href="/sounds/cartoon-snore/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="popcorn-pop" aria-label="Play Popcorn Pop">
+              <span class="board-name">▶ Popcorn Pop</span>
+              <span class="board-meta">1.6 s · popcorn pop movie snack burst</span>
+            </button>
+            <a class="board-link" href="/sounds/popcorn-pop/">Open sound page ↗</a>
+          </li>
+          <li class="board-item" data-scene="funny">
+            <button type="button" class="board-btn" data-play-sound="dog-bark" aria-label="Play Dog Bark">
+              <span class="board-name">▶ Dog Bark</span>
+              <span class="board-meta">1.2 s · dog bark barking woof pet puppy</span>
+            </button>
+            <a class="board-link" href="/sounds/dog-bark/">Open sound page ↗</a>
+          </li>
+      </ul>
+      <p class="muted">Every pad plays instantly in your browser and every MP3 download is free — no sign-up. Browse the <a href="/">full soundboard</a> with all 83 sounds, or jump to <a href="/soundboard-sounds/">soundboard sounds</a>, <a href="/soundboard-buttons/">soundboard buttons</a>, the <a href="/fart-soundboard/">fart soundboard</a>, <a href="/funny-soundboard/">funny soundboard</a>, <a href="/meme-soundboard/">meme soundboard</a> and <a href="/dog-barking-soundboard/">dog barking soundboard</a>.</p>
+    </section>
+
+    <section class="section">
+      <h2>The comedy toolkit, by job</h2>
+      <p>Funny sounds split into a few reliable jobs. Approval: applause and the laugh track tell a room a joke landed. Punctuation: the rimshot (ba dum tss) underlines a punchline, and the slide whistle turns a fall or a failure into slapstick. Awkwardness: crickets fill a silence that a joke just created, and the cartoon snore says boring without a word. Chaos: clown horn, rubber duck, squeaky toy, whoopee cushion and popcorn pops are pure cartoon noise for pranks and pet comedy.</p>
+      <p>Every effect here is an original sound synthesized live in your browser, so pads play the instant you tap them. If the moment is more meme than cartoon, the <a href="/meme-soundboard/">meme soundboard</a> has the reaction stings; if it is specifically flatulence, the <a href="/fart-soundboard/">fart soundboard</a> goes deeper. The <a href="/categories/funny/">funny category</a> lists the same set with descriptions.</p>
+    </section>
+
+    <section class="section">
+      <h2>Timing tips from people who overuse these</h2>
+      <p>The laugh track works well a half-second after the punchline, not over it. Crickets need a beat of real silence first or they just sound like a nature documentary. A rimshot after your own joke is confident; after someone else's joke it is commentary. And the clown horn is funnier the less often it appears — save it.</p>
+      <p>To use a funny sound beyond your own speakers, download its MP3 from the sound page and add it to a Discord server, a stream deck or a video edit. The <a href="/discord-soundboard/">Discord guide</a> covers server setup. Each sound page lists source, license and attribution details for publishing.</p>
+    </section>
+
+    <section class="section">
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        <div>
+          <dt>Are the funny sounds free?</dt>
+          <dd>Yes. Every pad plays instantly in your browser and every MP3 download is free, with no sign-up.</dd>
+        </div>
+        <div>
+          <dt>What is the most-used funny sound?</dt>
+          <dd>Applause, the laugh track and the rimshot are the everyday workhorses; crickets are the go-to for a joke that bombed.</dd>
+        </div>
+        <div>
+          <dt>Can I use these in a stream or video?</dt>
+          <dd>Yes. Download the MP3 from the sound page; source and license details are listed on each page.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="/">Soundboard</a> · <a href="/categories/">Categories</a> · <a href="/soundboard-sounds/">Sounds</a> · <a href="/soundboard-buttons/">Buttons</a> · <a href="/fart-soundboard/">Fart</a> · <a href="/funny-soundboard/">Funny</a> · <a href="/meme-soundboard/">Meme</a> · <a href="/dog-barking-soundboard/">Dog barking</a> · <a href="/discord-soundboard/">Discord guide</a> · <a href="/about/">About</a> · <a href="/legal/">Legal &amp; licensing</a> · <a href="/legal/#privacy">Privacy</a> · <a href="/legal/#terms">Terms</a> · <a href="/contact/">Contact</a></p>
+    <p><button type="button" class="btn btn-ghost" data-copy-link>Copy share link for this page</button></p>
+    <p class="muted">Every sound on this site is an original synthesized effect. Source and license details are listed on each sound page.</p>
+  </footer>
+
+  <script src="/assets/catalog.js"></script>
+  <script src="/scripts/soundboard.js"></script>
+</body>
+</html>
