@@ -30,6 +30,34 @@
 </script>
 <script src="/scripts/site-events.js"></script>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-PCK8W79XBE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PCK8W79XBE');</script><meta name="google-adsense-account" content="ca-pub-4907271903690620">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Soundboard",
+  "url": "https://soundboard.guru/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free online soundboard with 83 instant-play meme, funny, Discord, gaming, classroom and horror sounds, synthesized live in your browser. No signup, no subscription, nothing to install.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is the soundboard really free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every sound plays instantly in your browser and every MP3 download is free. There is no paid plan and no signup. The site is free to use. Advertising may be shown below the board in future to cover hosting costs; ads will never block the play controls." } },
+    { "@type": "Question", "name": "Do I need to install anything?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The sounds are synthesized live with the Web Audio API, so the board works in any modern browser on desktop or mobile." } },
+    { "@type": "Question", "name": "How do I add a sound to my Discord server?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Open the sound page, download the MP3, then follow the Discord soundboard guide to upload it in your server settings." } },
+    { "@type": "Question", "name": "What format can I download?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Each sound page offers an MP3 download plus a copyable share link, so you can drop the file into Discord, a stream deck or a video editor." } }
+  ]
+}
+</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -64,6 +92,13 @@
         <input type="search" id="site-search" name="q" placeholder="Try airhorn, bruh, ping or buzzer" autocomplete="off">
         <button type="submit" class="btn">Search</button>
       </form>
+      <ul class="trust-chips" aria-label="Free to use">
+        <li>Free forever</li>
+        <li>No signup</li>
+        <li>No subscription</li>
+        <li>Nothing to install</li>
+        <li>Your own files are never uploaded</li>
+      </ul>
       <p id="search-status" class="search-status" hidden></p>
       <ul id="search-results" class="sound-list" hidden></ul>
 
@@ -745,6 +780,7 @@
     <section class="section" id="back-to-board-section" aria-labelledby="back-title">
       <h2 id="back-title">Back to the board</h2>
       <p>Ready to make some noise? <a class="btn" href="#board">Back to the soundboard ↑</a></p>
+      <p class="muted">Want a heads-up when new sounds land? <a href="mailto:hello@soundboard.guru?subject=New%20sounds%20updates">Email us to join the update list</a> — optional, and the board stays free either way.</p>
     </section>
   </main>
 
