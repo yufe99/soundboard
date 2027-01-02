@@ -780,9 +780,51 @@
     <section class="section" id="back-to-board-section" aria-labelledby="back-title">
       <h2 id="back-title">Back to the board</h2>
       <p>Ready to make some noise? <a class="btn" href="#board">Back to the soundboard ↑</a></p>
-      <p class="muted">Want a heads-up when new sounds land? <a href="mailto:hello@soundboard.guru?subject=New%20sounds%20updates">Email us to join the update list</a> — optional, and the board stays free either way.</p>
+      <section data-lead-form style="max-width:640px;margin:28px auto;padding:18px;border:1px solid #ddd;border-radius:14px;text-align:center">
+<h2 style="font-size:20px;margin:0 0 6px">Get a heads-up when new sounds land</h2>
+<p style="margin:0 0 12px;opacity:.85">Optional update list — the board stays free either way, no account needed.</p>
+<form onsubmit="event.preventDefault();var f=this;fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:f.email.value,source:'soundboard-home'})}).then(function(r){f.innerHTML=r.ok?'<p><strong>You are on the list.</strong> Watch your inbox.</p>':'<p>Please enter a valid email address.</p>';}).catch(function(){f.innerHTML='<p>Something went wrong — please try again.</p>';});">
+<input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="padding:11px 14px;border:1px solid #bbb;border-radius:10px;min-width:min(280px,80%);font-size:16px">
+<button type="submit" style="padding:11px 20px;border:0;border-radius:10px;background:#111;color:#fff;font-weight:700;cursor:pointer;font-size:16px">Join free</button>
+</form>
+<p style="font-size:13px;opacity:.7;margin:10px 0 0">Occasional tips only. Unsubscribe anytime. We never sell your email.</p>
+</section>
     </section>
-  </main>
+  <section class="section editorial" aria-labelledby="editorial-home-title">
+  <h2 id="editorial-home-title">Choosing a sound for the moment</h2>
+  <p>A soundboard solves a timing problem. The joke, reveal, wrong answer or jump scare is happening now, and searching a folder of files takes too long. This board puts short effects on pads you can play immediately in the browser, then download as MP3s for a Discord server, stream deck, lesson or video timeline. It is about reaching the right cue while the moment matters, without wondering whether you may use it.</p>
+
+  <h3>How these sounds are made and licensed</h3>
+  <p>Every effect in the catalog is recorded in <code>data/sounds.json</code> with the license <strong>self-authored</strong>. Each sound was synthesized for Soundboard rather than sampled from a film, game, show or another creator&rsquo;s upload. Oscillators, filtered noise and pitch envelopes are shaped with the Web Audio API into an <a href="/sounds/airhorn/">airhorn</a>, a <a href="/sounds/coin/">coin chime</a> or a <a href="/sounds/creaky-door/">creaky door</a>; even the laugh effects are generated tones, not recorded voices. The same definitions are rendered into the downloadable MP3s, so the preview matches the file. You may use the sounds in videos, streams, lessons, games and Discord servers, including monetized projects, without attribution. The narrow limits are stated on the <a href="/legal/">legal and licensing page</a>: do not resell the files as a standalone library, and do not claim you created them.</p>
+
+  <h3>A practical way to pick by scene</h3>
+  <p>Start with the job, not the name. For a reaction, choose something recognizable in under two seconds from <a href="/categories/meme/">Meme</a> or <a href="/categories/funny/">Funny</a>. For a voice channel, favor short, clean cues from <a href="/categories/discord/">Discord</a> that will not talk over people. In a classroom, pair contrasting signals — a <a href="/sounds/ding/">correct ding</a> against a <a href="/sounds/buzzer/">wrong buzzer</a> — so the meaning needs no explanation; <a href="/categories/classroom/">Classroom</a> is built around that idea. For games, match the cue to the event: pickup, damage, checkpoint, victory. For horror, longer, quieter sounds usually build more tension than a sudden sting, so browse <a href="/categories/horror/">Horror</a> at your actual playback volume.</p>
+  <p>Then check duration, how abruptly the sound starts, and how it feels on repetition. A long applause track is generous once and tedious the fifth time; a sting that is funny on headphones can startle a room. A small set of familiar cues, used consistently, usually lands harder than a new noise every time.</p>
+
+  <h3>How this differs from a download archive</h3>
+  <p>Download archives suit people who already know the exact file they want. This site works the other way around: play first, decide, then download. Each sound has its own page with duration, tags, category and license record, and the <a href="/soundboard-sounds/">full sound list</a> and <a href="/categories/">category pages</a> let you audition neighboring effects before saving anything. No account, nothing to install; the <a href="/discord-soundboard/">Discord guide</a> covers uploading an MP3 into a server.</p>
+
+  <h3>Questions people ask before using a sound</h3>
+  <dl class="faq">
+    <div>
+      <dt>Can I use a sound in a monetized video or stream?</dt>
+      <dd>Yes. The self-authored license covers monetized projects without attribution, within the limits on the <a href="/legal/">legal page</a>.</dd>
+    </div>
+    <div>
+      <dt>Why does a synthesized effect sound different from a clip?</dt>
+      <dd>It is built from tones and noise rather than lifted from a recording, which keeps its origin clear and its availability independent of someone else&rsquo;s upload.</dd>
+    </div>
+    <div>
+      <dt>What if a sound is too long for my edit?</dt>
+      <dd>Download the MP3 and trim or fade it in your editor, or choose a shorter cue from the same category.</dd>
+    </div>
+    <div>
+      <dt>Can I suggest a missing moment?</dt>
+      <dd>Yes — describe the moment you would use it for via the <a href="/contact/">contact page</a>. A clear use case is more helpful than a name alone.</dd>
+    </div>
+  </dl>
+</section>
+</main>
 
   <footer class="site-footer">
     <p><a href="/">Soundboard</a> · <a href="/categories/">Categories</a> · <a href="/discord-soundboard/">Discord guide</a> · <a href="/about/">About</a> · <a href="/legal/">Legal &amp; licensing</a> · <a href="/legal/#privacy">Privacy</a> · <a href="/legal/#terms">Terms</a> · <a href="/contact/">Contact</a></p>
